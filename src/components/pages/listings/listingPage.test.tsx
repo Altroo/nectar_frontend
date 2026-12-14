@@ -144,6 +144,30 @@ describe('ListingPage', () => {
 		expect(cards.map((card) => Boolean(card.querySelector('.property-album')))).toEqual([false, false, true]);
 	});
 
+	it('keeps all shops on request when an old URL includes a budget', () => {
+		render(
+			<ListingPage
+				transaction="sale"
+				propertyType="commercial"
+				title="Sale"
+				kicker="Sale kicker"
+				description="Sale description"
+				sectionTitle="Properties"
+				sectionDescription="Available properties"
+				initialFilters={{ district: 'Aouama', budget: '3000000', availableOnly: true }}
+				properties={projectListings.filter((p) => p.property_type === 'commercial')}
+				contact={fallbackContent.contact}
+			/>,
+		);
+		const cards = screen.getAllByRole('article');
+		expect(cards).toHaveLength(3);
+		for (const card of cards) {
+			expect(card.querySelector('.cta')).toHaveTextContent('listing.requestPrice');
+			expect(card.querySelector('.price, .price-note')).toBeNull();
+		}
+		expect(screen.queryByPlaceholderText('MAD')).not.toBeInTheDocument();
+	});
+
 	it('toggles favorites and opens a property album', async () => {
 		render(
 			<ListingPage

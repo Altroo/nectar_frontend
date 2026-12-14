@@ -300,7 +300,7 @@ export const translations = {
 			pages: {
 				sale: {
 					apartment: ['Appartements à vendre à Tanger', 'Vente · Appartement', 'Découvrez nos appartements à vendre à Tanger, situés dans des emplacements privilégiés et sécurisés, au cœur de quartiers agréables à vivre.', 'Biens disponibles', 'Trouvez le bien qui correspond à vos critères : quartier, surface et budget.'],
-					commercial: ['Locaux à vendre à Tanger', 'Vente · Local commercial', 'Découvrez nos locaux commerciaux à vendre à Tanger.', 'Biens disponibles', 'Trouvez le bien qui correspond à vos critères : quartier, surface et budget.'],
+					commercial: ['Locaux à vendre à Tanger', 'Vente · Local commercial', 'Découvrez nos locaux commerciaux à vendre à Tanger.', 'Biens disponibles', 'Trouvez le bien qui correspond à vos critères : quartier et surface.'],
 				},
 				rent: {
 					apartment: ['Appartements à louer à Tanger', 'Location · Appartement', 'Découvrez nos appartements à louer au centre-ville de Tanger, avec vue sur la Méditerranée. Profitez d’un séjour sécurisé, confortable et inoubliable, pensé pour vivre pleinement votre expérience à Tanger.', 'Appartements disponibles à la location', 'Utilisez les filtres pour trouver rapidement un appartement par résidence ou nombre de chambres.'],
@@ -645,7 +645,7 @@ export const translations = {
 			pages: {
 				sale: {
 					apartment: ['شقق للبيع في طنجة', 'بيع · شقة', 'اكتشف شققنا للبيع في طنجة، الواقعة في مواقع مميزة وآمنة داخل أحياء مريحة ومناسبة للعيش.', 'العقارات المتوفرة', 'اعثر على العقار الذي يناسبك حسب الحي والمساحة والميزانية.'],
-					commercial: ['محلات للبيع في طنجة', 'بيع · محل تجاري', 'تصفح المحلات التجارية المعروضة للبيع، مع بحث حسب الحي والمساحة.', 'العقارات المتوفرة', 'اعثر على العقار الذي يناسبك حسب الحي والمساحة والميزانية.'],
+					commercial: ['محلات للبيع في طنجة', 'بيع · محل تجاري', 'تصفح المحلات التجارية المعروضة للبيع، مع بحث حسب الحي والمساحة.', 'العقارات المتوفرة', 'اعثر على العقار الذي يناسبك حسب الحي والمساحة.'],
 				},
 				rent: {
 					apartment: ['شقق للكراء في طنجة', 'كراء · شقة', 'اكتشف شققنا للكراء في وسط مدينة طنجة، بإطلالة على البحر الأبيض المتوسط. استمتع بإقامة آمنة ومريحة ولا تنسى، مصممة لتعيش تجربتك في طنجة بالكامل.', 'الشقق المتوفرة للكراء', 'استعمل الفلاتر للوصول بسرعة إلى شقة حسب الإقامة أو عدد الغرف.'],
@@ -990,7 +990,7 @@ export const translations = {
 			pages: {
 				sale: {
 					apartment: ['Apartments for sale in Tangier', 'Sale · Apartment', 'Discover our apartments for sale in Tangier, set in privileged, secure locations at the heart of pleasant residential districts.', 'Available properties', 'Find a property that matches your preferred neighborhood, floor area and budget.'],
-					commercial: ['Retail units for sale in Tangier', 'Sale · Retail unit', 'Explore the retail units for sale at Purple Pearl in Tangier.', 'Available properties', 'Find a property that matches your preferred neighborhood, floor area and budget.'],
+					commercial: ['Retail units for sale in Tangier', 'Sale · Retail unit', 'Explore the retail units for sale at Purple Pearl in Tangier.', 'Available properties', 'Find a property that matches your preferred neighborhood and floor area.'],
 				},
 				rent: {
 					apartment: ['Apartments for rent in Tangier', 'Rental · Apartment', 'Discover our apartments for rent in central Tangier, with Mediterranean views. Enjoy a secure, comfortable and unforgettable stay designed to help you fully experience Tangier.', 'Rental availability', 'Use the filters to quickly find an apartment by residence or number of bedrooms.'],
@@ -1335,7 +1335,7 @@ export const translations = {
 			pages: {
 				sale: {
 					apartment: ['Apartamentos en venta en Tánger', 'Venta · Apartamento', 'Descubra nuestros apartamentos en venta en Tánger, situados en ubicaciones privilegiadas y seguras, en barrios agradables para vivir.', 'Propiedades disponibles', 'Encuentre un inmueble que se ajuste a sus preferencias de zona, superficie y presupuesto.'],
-					commercial: ['Locales en venta en Tánger', 'Venta · Local comercial', 'Descubra los locales en venta en Purple Pearl, Tánger.', 'Propiedades disponibles', 'Encuentre un inmueble que se ajuste a sus preferencias de zona, superficie y presupuesto.'],
+					commercial: ['Locales en venta en Tánger', 'Venta · Local comercial', 'Descubra los locales en venta en Purple Pearl, Tánger.', 'Propiedades disponibles', 'Encuentre un inmueble que se ajuste a sus preferencias de zona y superficie.'],
 				},
 				rent: {
 					apartment: ['Apartamentos en alquiler en Tánger', 'Alquiler · Apartamento', 'Descubra nuestros apartamentos en alquiler en el centro de Tánger, con vistas al Mediterráneo. Disfrute de una estancia segura, cómoda e inolvidable, pensada para vivir plenamente su experiencia en Tánger.', 'Disponibilidad de alquiler', 'Use los filtros para encontrar rápidamente un apartamento por residencia o número de habitaciones.'],

@@ -1,13 +1,11 @@
 import type { LanguageCode } from '@/translations';
 import type { Property } from '@/types/siteTypes';
 
-// Résidence Purple Pearl, price schedule dated 12 December 2026, pp. 9 and 10.
-// Only the shops publish tax-inclusive prices. Apartments are quoted on request.
+// Résidence Purple Pearl, lot areas from the 12 December 2026 brochure, pp. 9 and 10.
 export type Lot = {
 	code: string;
 	level: number;
 	area: number;
-	price?: number;
 	rooms: number;
 	baths: number;
 	suite?: boolean;
@@ -44,9 +42,9 @@ export const apartments: Lot[] = [
 	{ code: 'A30', level: 6, rooms: 2, baths: 1, lounge: true, area: 62.63 },
 ];
 export const shops: Lot[] = [
-	{ code: 'M1', level: 0, rooms: 0, baths: 0, area: 168.99, mezzanine: 52.79, price: 3907700 },
-	{ code: 'M2', level: 0, rooms: 0, baths: 0, area: 125.61, mezzanine: 30.89, price: 2821100 },
-	{ code: 'M3', level: 0, rooms: 0, baths: 0, area: 180.66, mezzanine: 42.83, price: 4041500 },
+	{ code: 'M1', level: 0, rooms: 0, baths: 0, area: 168.99, mezzanine: 52.79 },
+	{ code: 'M2', level: 0, rooms: 0, baths: 0, area: 125.61, mezzanine: 30.89 },
+	{ code: 'M3', level: 0, rooms: 0, baths: 0, area: 180.66, mezzanine: 42.83 },
 ];
 export const lots = [...apartments, ...shops];
 
@@ -85,12 +83,6 @@ export const lotCopy = (language: LanguageCode) => {
 					: lot.mezzanine
 						? l('Mezzanine', 'Mezzanine', 'Entreplanta', 'الميزانين')
 						: '',
-		date: l(
-			'Prix TTC au 12 décembre 2026',
-			'Prices incl. tax as of December 12, 2026',
-			'Precios con impuestos al 12 de diciembre de 2026',
-			'الأثمنة شاملة للضرائب بتاريخ 12 دجنبر 2026',
-		),
 		rooms: [
 			'',
 			l('1 chambre', '1 bedroom', '1 dormitorio', 'غرفة واحدة'),
@@ -166,7 +158,7 @@ export const projectListings: Property[] = lots.map((lot, index) => ({
 	surface_sold: '',
 	mezzanine: '',
 	project_label: '',
-	price: lot.price?.toString() ?? '',
+	price: '',
 	price_note: '',
 	cta_label: '',
 }));
@@ -187,8 +179,8 @@ export const localizeLot = (property: Property, lot: Lot, language: LanguageCode
 		...property,
 		description: composition(lot, language),
 		floor: labels.floor(lot.level),
-		price: lot.price === undefined ? '' : money(lot.price, language),
-		price_note: lot.price === undefined ? '' : labels.date,
+		price: '',
+		price_note: '',
 		address: l(
 			'Aouama, Bni Makada, Tanger',
 			'Aouama, Bni Makada, Tangier',

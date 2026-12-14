@@ -43,10 +43,10 @@ export const generateLocalizedMetadata = async (
 		'/vente-appartement': translate(language, 'listing.pages.sale.apartment.2'),
 		'/location-appartement': translate(language, 'listing.pages.rent.apartment.2'),
 		'/vente-local': l(
-			'Comparez les trois magasins avec mezzanine de Purple Pearl à Aouama, Tanger. Consultez les surfaces et les prix TTC de chaque lot.',
-			'Compare the floor areas and tax-inclusive prices of three Purple Pearl retail units with mezzanines in Aouama, Tangier.',
-			'Compare las superficies y los precios con impuestos de los tres locales con entreplanta de Purple Pearl en Aouama, Tánger.',
-			'قارن مساحات وأثمنة ثلاثة محلات تجارية مع ميزانين بمشروع Purple Pearl بالعوامة في طنجة.',
+			'Comparez les trois magasins avec mezzanine de Purple Pearl à Aouama, Tanger. Consultez les surfaces de chaque lot.',
+			'Compare the floor areas of three Purple Pearl retail units with mezzanines in Aouama, Tangier.',
+			'Compare las superficies de los tres locales con entreplanta de Purple Pearl en Aouama, Tánger.',
+			'قارن مساحات ثلاثة محلات تجارية مع ميزانين بمشروع Purple Pearl بالعوامة في طنجة.',
 		),
 		'/location-local': l(
 			'Découvrez les locaux à louer à Erasmus Tower sur la route de Malabata à Tanger. Comparez les surfaces et demandez une visite.',

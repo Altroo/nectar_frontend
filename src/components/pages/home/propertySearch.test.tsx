@@ -14,6 +14,7 @@ it('only suggests districts with inventory and sends the selected transaction an
 	fireEvent.change(type, { target: { value: 'commercial' } });
 	expect(district).toHaveValue('');
 	expect(district).toHaveTextContent('Aouama');
+	expect(screen.getByRole('spinbutton')).toBeDisabled();
 	expect(container.querySelector('form')).toHaveAttribute('action', '/en/vente-local#resultats');
 	fireEvent.change(transaction, { target: { value: 'rent' } });
 	expect(district).toHaveTextContent('Malabata');
