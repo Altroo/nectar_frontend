@@ -2,8 +2,6 @@
 
 import { FloatingNewsletter, PurplePearlVisitForm } from '@/components/forms/websiteForms';
 import { PurpleHeader, PurplePearlFooter } from '@/components/layouts/siteLayout';
-import { ProjectCatalog } from './projectCatalog';
-import { copyFor } from '@/data/purplePearl';
 import { PurplePlans } from '@/components/pages/purplePearl/purplePlans';
 import { useTranslation } from '@/contexts/languageContext';
 import { translations } from '@/translations';
@@ -36,11 +34,7 @@ export const PurplePearlPage = ({ plans, contact }: { plans: PurplePearlPlan[]; 
 							</h1>
 							<p className="pp-hero-text">{t('purple.heroCopy')}</p>
 							<div className="pp-actions">
-								<a className="pp-btn pp-btn--primary" href="#appartements">
-									{copyFor(language)('Les appartements', 'Apartments', 'Apartamentos', 'الشقق')}{' '}
-									<span aria-hidden="true">{arrow}</span>
-								</a>
-								<a className="pp-btn pp-btn--secondary" href="#voir-projet">
+								<a className="pp-btn pp-btn--primary" href="#voir-projet">
 									{t('purple.viewProject')} <span aria-hidden="true">{arrow}</span>
 								</a>
 								<a className="pp-btn pp-btn--secondary" href="#plans">
@@ -72,7 +66,6 @@ export const PurplePearlPage = ({ plans, contact }: { plans: PurplePearlPlan[]; 
 						</div>
 					</div>
 				</section>
-				<ProjectCatalog />
 				<section className="pp-section pp-section--compact pp-location-section" id="adresse">
 					<div className="pp-container pp-location-grid">
 						<div className="pp-card pp-info-card">

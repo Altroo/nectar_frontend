@@ -89,13 +89,6 @@ export const lotCopy = (language: LanguageCode) => {
 			l('2 chambres', '2 bedrooms', '2 dormitorios', 'غرفتان'),
 			l('3 chambres', '3 bedrooms', '3 dormitorios', '3 غرف'),
 		],
-		images: [
-			l('Salon', 'Living room', 'Salón', 'الصالون'),
-			l('Salle à manger', 'Dining room', 'Comedor', 'غرفة الطعام'),
-			l('Plan d’aménagement', 'Floor plan', 'Plano de distribución', 'تصميم التهيئة'),
-			l('Cuisine', 'Kitchen', 'Cocina', 'المطبخ'),
-			l('Chambre parentale', 'Main bedroom', 'Dormitorio principal', 'غرفة النوم الرئيسية'),
-		],
 	};
 };
 export const composition = (lot: Lot, language: LanguageCode) => {
@@ -132,8 +125,6 @@ export const composition = (lot: Lot, language: LanguageCode) => {
 		.filter(Boolean)
 		.join(language === 'ar' ? '، ' : ', ');
 };
-export const modelImage = (model: number, index: number) =>
-	'/assets/purple-pearl/type-' + model + '-' + index + '.webp';
 export const facade = '/assets/purple-pearl-building-new.jpg';
 export const projectListings: Property[] = lots.map((lot, index) => ({
 	id: -(index + 1),
@@ -150,7 +141,7 @@ export const projectListings: Property[] = lots.map((lot, index) => ({
 	bedrooms: lot.rooms || null,
 	surface_total: lot.area,
 	sort_order: 1000 + index,
-	image: lot.model ? modelImage(lot.model, 0) : facade,
+	image: facade,
 	photos: [],
 	tag: '',
 	description: '',
@@ -165,16 +156,6 @@ export const projectListings: Property[] = lots.map((lot, index) => ({
 export const localizeLot = (property: Property, lot: Lot, language: LanguageCode): Property => {
 	const labels = lotCopy(language);
 	const l = copyFor(language);
-	const model = lot.model;
-	const photos = model
-		? labels.images.map((title, i) => ({
-				id: i,
-				title,
-				alt_text: 'Purple Pearl · ' + lot.code + ' · ' + title,
-				image: modelImage(model, i),
-				sort_order: i,
-			}))
-		: [];
 	return {
 		...property,
 		description: composition(lot, language),
@@ -187,6 +168,6 @@ export const localizeLot = (property: Property, lot: Lot, language: LanguageCode
 			'Aouama, Bni Makada, Tánger',
 			'العوامة، بني مكادة، طنجة',
 		),
-		photos,
+		photos: [],
 	};
 };

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { ListingPage } from '@/components/pages/listings/listingPage';
 import { fallbackContent } from '@/data/fallbackContent';
-import { projectListings } from '@/data/purplePearl';
+import { facade, projectListings } from '@/data/purplePearl';
 import type { LanguageCode } from '@/translations';
 
 let mockLanguage: LanguageCode = 'fr';
@@ -113,7 +113,7 @@ describe('ListingPage', () => {
 		]);
 	});
 
-	it('keeps the same fact positions for apartments with and without a balcony or album', () => {
+	it('keeps fact positions and uses only the façade for Purple Pearl apartments', () => {
 		render(
 			<ListingPage
 				transaction="sale"
@@ -139,9 +139,10 @@ describe('ListingPage', () => {
 			expect(card.querySelector('.meta > :nth-child(4) small')).toHaveTextContent('Surface habitable');
 			expect(card.querySelector('.cta')).toHaveTextContent('listing.requestPrice');
 			expect(card.querySelector('.price, .price-note, a[href*="#tarifs"]')).toBeNull();
+			expect(card.querySelector<HTMLElement>('.card-img')?.style.backgroundImage).toContain(facade);
+			expect(card.querySelector('.property-album')).toBeNull();
 		}
 		expect(screen.queryByPlaceholderText('MAD')).not.toBeInTheDocument();
-		expect(cards.map((card) => Boolean(card.querySelector('.property-album')))).toEqual([false, false, true]);
 	});
 
 	it('keeps all shops on request when an old URL includes a budget', () => {

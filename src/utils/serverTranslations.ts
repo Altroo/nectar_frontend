@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { defaultLanguage, isLanguageCode, languages, localizedPageTitle, translate } from '@/translations';
-import { copyFor } from '@/data/purplePearl';
+import { copyFor, facade } from '@/data/purplePearl';
 import { localizedPath } from '@/utils/locale';
 import { getSiteRoot } from '@/utils/routes';
 
@@ -21,10 +21,10 @@ const images: Record<string, string> = {
 	'/evenement': '/event-photos/share.jpg',
 	'/vente-appartement': '/assets/share-sale.jpg',
 	'/location-appartement': '/assets/share-rent.jpg',
-	'/vente-local': '/assets/purple-pearl-building-new.jpg',
+	'/vente-local': facade,
 	'/location-local': '/assets/share-erasmus.jpg',
 	'/guide-tanger': '/assets/share-guide.jpg',
-	'/purple-pearl': '/assets/purple-pearl/share.jpg',
+	'/purple-pearl': facade,
 };
 
 export const generateLocalizedMetadata = async (
@@ -62,10 +62,10 @@ export const generateLocalizedMetadata = async (
 		),
 		'/evenement': translate(language, 'event.copy'),
 		'/purple-pearl': l(
-			'Résidence Purple Pearl à Aouama, Tanger. Découvrez les appartements, leurs surfaces, les plans et les perspectives intérieures.',
-			'Explore apartments at Purple Pearl in Aouama, Tangier. Compare living areas, floor plans and interior renderings.',
-			'Descubra los apartamentos de Purple Pearl en Aouama, Tánger. Compare superficies, planos e imágenes de los interiores.',
-			'اكتشف شقق إقامة Purple Pearl بالعوامة في طنجة، وقارن بين المساحات والتصاميم والصور الداخلية.',
+			'Découvrez la résidence Purple Pearl à Aouama, Tanger. Consultez les plans du projet et demandez une visite.',
+			'Discover the Purple Pearl development in Aouama, Tangier. View the project plans and request a viewing.',
+			'Descubra la residencia Purple Pearl en Aouama, Tánger. Consulte los planos del proyecto y solicite una visita.',
+			'اكتشف إقامة Purple Pearl بالعوامة في طنجة. اطلع على تصاميم المشروع واطلب زيارة.',
 		),
 	};
 	const title = detail?.title || localizedPageTitle(language, path);
@@ -86,10 +86,10 @@ export const generateLocalizedMetadata = async (
 			images: [{
 				url: image,
 				alt: title,
-				...(!detail?.image || detail.image === images['/vente-local'] ? {
+				...(!detail?.image || detail.image === facade ? {
 					type: 'image/jpeg',
-					width: image.endsWith('/purple-pearl-building-new.jpg') ? 925 : 1200,
-					height: image.endsWith('/purple-pearl-building-new.jpg') ? 730 : 630,
+					width: image.endsWith(facade) ? 925 : 1200,
+					height: image.endsWith(facade) ? 730 : 630,
 				} : {}),
 			}],
 		},

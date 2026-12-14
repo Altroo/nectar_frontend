@@ -441,7 +441,9 @@ export const PropertyCard = ({
 							/>
 							<Meta label={t('listing.meta.rdc')} value={measure(property.project_label)} />
 							<Meta label={t('listing.meta.mezzanine')} value={measure(property.mezzanine)} />
-							<Meta label={commercialRentalCopies[language].weightedSurface} value={measure(property.surface_sold)} />
+							{property.transaction === 'sale' && (
+								<Meta label={commercialRentalCopies[language].weightedSurface} value={measure(property.surface_sold)} />
+							)}
 						</>
 					) : (
 						<>

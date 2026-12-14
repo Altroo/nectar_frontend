@@ -14,7 +14,6 @@ import { useFavorites } from '@/utils/favorites';
 const favoriteStorageKey = 'nectar-location-local-favorites';
 
 const unitCode = (property: Property) => property.title.match(/\b([AB]\d+)\b/i)?.[1]?.toUpperCase() ?? '';
-const unitType = (property: Property) => property.rental_category ?? '';
 const unitCardImage = (property: Property) => {
 	const code = unitCode(property);
 	return code ? `/assets/erasmus/units/${code}.jpg` : property.image.replace(/-(large|card|thumb)\.jpg$/, '-card.jpg') || '/assets/erasmus/erasmus-tower-building.jpg';
@@ -31,7 +30,6 @@ export const CommercialRentalPage = ({ properties,contact,initialFilters }: Comm
 
 	const carouselRef = useRef<HTMLDivElement>(null);
 	const [query, setQuery] = useState(districtLabel(initialFilters?.district??'',language));
-	const [type, setType] = useState('');
 	const [residence, setResidence] = useState('');
 	const [minimumSurface, setMinimumSurface] = useState('');
 	const [gallery, setGallery] = useState<{ title: string; photos: PropertyPhoto[]; index: number } | null>(null);
@@ -63,7 +61,6 @@ export const CommercialRentalPage = ({ properties,contact,initialFilters }: Comm
 		const searchText = [property.title, property.residence, property.district, districtLabel(property.district,language), property.address, property.unit_number].join(' ').toLowerCase();
 		return (
 			(!availableOnly || available(property)) && (!favoritesOnly || favoriteIds?.has(property.id)) && (!query || searchText.includes(query.trim().toLowerCase())) &&
-			(!type || unitType(property) === type) &&
 			(!residence || property.residence === residence) &&
 			(!minimumSurface || (property.surface_total ?? 0) >= Number(minimumSurface))
 		);
@@ -170,14 +167,6 @@ export const CommercialRentalPage = ({ properties,contact,initialFilters }: Comm
 								</div>
 							</label>
 							<label className="cr-filter">
-								<span>{copy.type}</span>
-								<select value={type} onChange={(event) => setType(event.target.value)}>
-									<option value="">{copy.allTypes}</option>
-									<option value="A">{copy.type} A</option>
-									<option value="B">{copy.type} B</option>
-								</select>
-							</label>
-							<label className="cr-filter">
 								<span>{copy.residence}</span>
 								<select value={residence} onChange={(event) => setResidence(event.target.value)}>
 									<option value="">{copy.allResidences}</option>
@@ -259,9 +248,6 @@ export const CommercialRentalPage = ({ properties,contact,initialFilters }: Comm
 														<PropertyMeta label={copy.totalSurface} value={surfaceLabel(property.surface_total)} />
 														<PropertyMeta label={copy.rdc} value={measurementLabel(property.project_label)} />
 														<PropertyMeta label={copy.mezzanine} value={measurementLabel(property.mezzanine)} />
-														<PropertyMeta label={copy.weightedSurface} value={measurementLabel(property.surface_sold)} />
-														<PropertyMeta label={copy.surfaceCategory} value={property.surface_category ? copy.surfaceCategories[property.surface_category] : '—'} />
-														<PropertyMeta label={copy.type} value={property.rental_category || '—'} />
 													</div>
 													<div className="cr-property-card__actions">
 														{property.is_rented ? (

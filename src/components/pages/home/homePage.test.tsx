@@ -33,7 +33,9 @@ describe('HomePage', () => {
 		expect(screen.getByRole('link', { name: 'Avis d’Audrey sur Booking.com' })).toHaveAttribute(
 			'href', 'https://www.booking.com/hotel/ma/apartment-hilton-tangier-ndeg11.html',
 		);
-		expect(screen.getByTitle('Plan d’accès à l’agence')).toHaveAttribute('loading','lazy');
+		const map = screen.getByTitle('Plan d’accès à l’agence');
+		expect(map).toHaveAttribute('loading', 'lazy');
+		expect(map).toHaveAttribute('src', 'https://www.google.com/maps?cid=15502985162704666238&z=17&output=embed&hl=fr');
 		expect(screen.getByText('Voir sur Google Maps')).toHaveAttribute('href', 'https://www.google.com/maps?cid=15502985162704666238');
 		expect(screen.getByText('10:00 - 14:00')).toBeInTheDocument();
 		expect(screen.getByText('Newsletter')).toBeInTheDocument();

@@ -61,24 +61,22 @@ describe('CommercialRentalPage', () => {
 		expect(screen.getByText('Aucun local ne correspond aux filtres sélectionnés.')).toBeInTheDocument();
 	});
 
-	it('filters by rental category independently of the building block', () => {
+	it('filters by minimum surface and omits the rental category selector', () => {
 		render(<CommercialRentalPage properties={commercialProperties} contact={fallbackContent.contact} />);
-		fireEvent.change(screen.getByLabelText('Catégorie locative'), { target: { value: 'A' } });
-		expect(screen.getAllByRole('article').filter((card) => card.classList.contains('cr-property-card')).map((card) => card.querySelector('h3')?.textContent)).toEqual([
-			'Local A1', 'Local A2', 'Local A3', 'Local A4', 'Local B1', 'Local B2', 'Local B3',
-		]);
+		expect(screen.queryByLabelText('Catégorie locative')).not.toBeInTheDocument();
 		fireEvent.change(screen.getByLabelText('Surface minimum'), { target: { value: '400' } });
 		expect(screen.getAllByRole('article').filter((card) => card.classList.contains('cr-property-card')).map((card) => card.querySelector('h3')?.textContent)).toEqual(['Local B3']);
 	});
 
-	it('shows the revised measurements and supplied size classification', () => {
+	it('displays only the total, ground floor and mezzanine areas', () => {
 		const property = commercialProperties.find((property) => property.unit_number === 'B7')!;
 		render(<CommercialRentalPage properties={[property]} contact={fallbackContent.contact} />);
 		expect(screen.getByText('351 m²')).toBeInTheDocument();
 		expect(screen.getByText('163 m²')).toBeInTheDocument();
 		expect(screen.getByText('188 m²')).toBeInTheDocument();
-		expect(screen.getByText('257 m²')).toBeInTheDocument();
-		expect(screen.getByText('Grande')).toBeInTheDocument();
+		expect(screen.queryByText('257 m²')).not.toBeInTheDocument();
+		expect(screen.queryByText('Catégorie de surface')).not.toBeInTheDocument();
+		expect(screen.queryByText('Catégorie locative')).not.toBeInTheDocument();
 	});
 
 	it.each(['A1', 'A5', 'B2'])('shows %s as available and opens its gallery', (unitNumber) => {

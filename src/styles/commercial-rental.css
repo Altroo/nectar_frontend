@@ -48,7 +48,7 @@
 .cr-feature h3{margin:1px 0 7px;color:#332c27;font-size:14px;line-height:1.25}
 .cr-feature p{margin:0;color:#837a73;font-size:11px;line-height:1.45}
 .cr-main{padding:0 0 76px}
-.cr-filters{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr auto;gap:13px;margin:0 0 26px;padding:16px 18px;background:rgba(255,253,250,.92);border:1px solid var(--cr-border);border-radius:8px;box-shadow:0 12px 34px rgba(73,53,39,.04)}
+.cr-filters{display:grid;grid-template-columns:1.25fr 1fr 1fr auto;gap:13px;margin:0 0 26px;padding:16px 18px;background:rgba(255,253,250,.92);border:1px solid var(--cr-border);border-radius:8px;box-shadow:0 12px 34px rgba(73,53,39,.04)}
 .cr-filter{min-width:0;display:flex;flex-direction:column;gap:7px;padding:0 12px;border:1px solid var(--cr-border);border-radius:5px;background:#fffdfa}
 .cr-filter>span{padding-top:10px;color:#5f554f;font-size:10px;font-weight:600}
 .cr-filter select,.cr-filter input{min-width:0;width:100%;height:31px;padding:0 27px 8px 0;border:0;background:transparent;color:#4b413a;font:500 12px/1.2 'Manrope Variable',Arial,sans-serif;outline:none}
@@ -133,7 +133,7 @@ html[dir='rtl'] .cr-filter select{background-position:left 4px center;padding-le
 @media(max-width:1050px){
   .cr-intro__grid{grid-template-columns:minmax(300px,380px) 1fr;gap:28px}
   .cr-features{gap:10px}.cr-feature{padding:17px 12px;gap:10px}
-  .cr-filters{grid-template-columns:1.2fr 1fr 1fr 1fr}.cr-filter-button{min-height:48px;grid-column:1/-1}
+  .cr-filters{grid-template-columns:1.2fr 1fr 1fr}.cr-filter-button{min-height:48px;grid-column:1/-1}
   .cr-property-card{flex-basis:calc((100% - 16px)/2)}
   .cr-activity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -142,6 +142,7 @@ html[dir='rtl'] .cr-filter select{background-position:left 4px center;padding-le
   .cr-hero{min-height:500px;padding-top:126px;background-position:center 54%}
   .cr-intro__grid{grid-template-columns:1fr}.cr-intro__image{height:380px}
   .cr-filters{grid-template-columns:1fr 1fr}
+  .cr-filter--search{grid-column:1/-1}
 }
 @media(max-width:620px){
   .cr-container{width:calc(100% - 28px)}

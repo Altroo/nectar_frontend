@@ -148,8 +148,6 @@ export type CommercialRentalPageCopy = {
 	features: Array<{ title: string; description: string }>;
 	search: string;
 	searchPlaceholder: string;
-	type: string;
-	allTypes: string;
 	residence: string;
 	allResidences: string;
 	minimumSurface: string;
@@ -166,8 +164,6 @@ export type CommercialRentalPageCopy = {
 	rdc: string;
 	mezzanine: string;
 	weightedSurface: string;
-	surfaceCategory: string;
-	surfaceCategories: Record<'small' | 'medium' | 'large', string>;
 	block: string;
 	viewDetails: string;
 	requestAvailability: string;

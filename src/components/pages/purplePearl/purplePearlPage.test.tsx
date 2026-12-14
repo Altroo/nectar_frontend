@@ -28,6 +28,8 @@ describe('PurplePearlPage', () => {
 		render(<PurplePearlPage plans={fallbackContent.purplePearlPlans} contact={fallbackContent.contact} />);
 
 		expect(screen.getByRole('heading', { name: /Purple Pearl/i })).toBeInTheDocument();
+		expect(screen.queryByRole('heading', { name: 'Découvrir les appartements' })).not.toBeInTheDocument();
+		expect(screen.queryByRole('link', { name: 'Les appartements' })).not.toBeInTheDocument();
 		expect(screen.getByText(`Plans: ${fallbackContent.purplePearlPlans.length}`)).toBeInTheDocument();
 		expect(screen.getByRole('form', { name: 'visit-form' })).toBeInTheDocument();
 		expect(screen.getByText('Newsletter')).toBeInTheDocument();
