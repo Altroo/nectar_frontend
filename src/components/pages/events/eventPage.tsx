@@ -1,5 +1,6 @@
 'use client';
 
+import { localizedPath } from '@/utils/locale';
 import { LinkedFooter, MainHeader } from '@/components/layouts/siteLayout';
 import { useTranslation } from '@/contexts/languageContext';
 import { localizeEventIdea } from '@/translations';
@@ -7,7 +8,9 @@ import type { EventIdea, SiteContact } from '@/types/siteTypes';
 
 export const EventPage = ({ ideas, contact }: { ideas: EventIdea[]; contact: SiteContact }) => {
 	const { language, t } = useTranslation();
-	const localizedIdeas = [...ideas].sort((a, b) => a.sort_order - b.sort_order).map((idea) => localizeEventIdea(language, idea));
+	const localizedIdeas = [...ideas]
+		.sort((a, b) => a.sort_order - b.sort_order)
+		.map((idea) => localizeEventIdea(language, idea));
 
 	return (
 		<>
@@ -31,7 +34,12 @@ export const EventPage = ({ ideas, contact }: { ideas: EventIdea[]; contact: Sit
 					<div className="grid">
 						{localizedIdeas.map((idea) => (
 							<article className="event-card" key={idea.id}>
-								<div className="event-photo" style={{ backgroundImage: `url('${idea.image}')` }} />
+								<div
+									className="event-photo"
+									style={{
+										backgroundImage: `url('${idea.image.replace(/^\/event-photos\/(anniversaire|amoureux|bride-to-be|diner-prive)\.jpg$/, '/event-photos/$1.webp')}')`,
+									}}
+								/>
 								<div className="event-content">
 									<span>{idea.category}</span>
 									<h3>{idea.title}</h3>
@@ -41,6 +49,12 @@ export const EventPage = ({ ideas, contact }: { ideas: EventIdea[]; contact: Sit
 											<li key={item}>{item}</li>
 										))}
 									</ul>
+									<a
+										className="event-request"
+										href={localizedPath(language, '/?project=event&ref=' + encodeURIComponent(idea.title) + '#contact')}
+									>
+										{t('event.customCta')}
+									</a>
 								</div>
 							</article>
 						))}
@@ -52,7 +66,14 @@ export const EventPage = ({ ideas, contact }: { ideas: EventIdea[]; contact: Sit
 						</div>
 						<div>
 							<p>{t('event.customCopy')}</p>
-							<a href="/#contact">{t('event.customCta')}</a>
+							<a
+								href={localizedPath(
+									language,
+									'/?project=event&ref=' + encodeURIComponent(t('event.customCta')) + '#contact',
+								)}
+							>
+								{t('event.customCta')}
+							</a>
 						</div>
 					</div>
 					<div className="process">

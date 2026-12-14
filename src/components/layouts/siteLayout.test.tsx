@@ -15,21 +15,10 @@ describe('LanguageSwitcher', () => {
 		window.localStorage.setItem(languageCookieName, 'fr');
 	});
 
-	it('updates the active language and document direction', async () => {
-		const user = userEvent.setup();
-		render(
-			<I18nProvider initialLanguage="fr">
-				<LanguageSwitcher />
-			</I18nProvider>,
-		);
-
-		expect(screen.getByRole('button', { name: 'FR' })).toHaveAttribute('aria-pressed', 'true');
-
-		await user.click(screen.getByRole('button', { name: 'AR' }));
-
-		expect(screen.getByRole('button', { name: 'AR' })).toHaveAttribute('aria-pressed', 'true');
-		expect(document.documentElement).toHaveAttribute('lang', 'ar');
-		expect(document.documentElement).toHaveAttribute('dir', 'rtl');
+	it('links to the same page in all four languages',()=>{
+		render(<I18nProvider initialLanguage="fr" path="/vente-local"><LanguageSwitcher/></I18nProvider>);
+		expect(screen.getByRole('link',{name:'FR'})).toHaveAttribute('aria-current','page');
+		expect(screen.getByRole('link',{name:'AR'})).toHaveAttribute('href','/ar/vente-local');
 	});
 });
 
@@ -64,7 +53,7 @@ describe('site layout', () => {
 		const toggle = screen.getByRole('button', { name: 'Ouvrir le menu' });
 		const menu = screen.getByRole('navigation', { name: 'Navigation principale' });
 
-		expect(menu).toContainElement(screen.getByRole('button', { name: 'FR' }));
+		expect(menu).toContainElement(screen.getByRole('link', { name: 'FR' }));
 		await user.click(toggle);
 		expect(toggle).toHaveAttribute('aria-expanded', 'true');
 		await user.click(screen.getByRole('link', { name: 'Accueil' }));
@@ -78,7 +67,8 @@ describe('site layout', () => {
 			</I18nProvider>,
 		);
 
-		expect(screen.getByText(fallbackContent.contact.phone_display)).toBeInTheDocument();
+		expect(screen.getByText('06 75 59 92 56')).toHaveAttribute('href','tel:+212675599256');
+		expect(screen.getByText('07 73 86 35 85')).toHaveAttribute('href','tel:+212773863585');
 		expect(screen.getByRole('link', { name: /Instagram/i })).toHaveAttribute('target', '_blank');
 	});
 });

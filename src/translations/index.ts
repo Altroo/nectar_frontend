@@ -1,3 +1,4 @@
+import {copyFor,localizeLot} from '@/data/purplePearl';
 import type { EventIdea, GuidePlace, Property, PropertyPhoto, PurplePearlPlan, SiteContact, Testimonial } from '@/types/siteTypes';
 
 export type LanguageCode = 'fr' | 'ar' | 'en' | 'es';
@@ -23,7 +24,7 @@ const guidePlaces = {
 		'Borj Dar El Baroud — Fortifications': ['Borj Dar El Baroud — Fortifications', 'Ancien ouvrage défensif lié à l’histoire militaire de Tanger et à ses fortifications.'],
 		'Musée de la Légation américaine': ['Musée de la Légation américaine', 'La Légation américaine abrite un petit musée historique qui mérite une visite, notamment pour les personnes intéressées par les relations entre le Maroc et les États-Unis à travers les siècles. Située à proximité de la médina, elle se découvre facilement lors d’un détour pendant votre visite.'],
 		'Musée Dar Niaba': ['Musée Dar Niaba', 'Dar Niaba est un musée historique situé dans la médina de Tanger. Il retrace une partie de l’histoire diplomatique du Maroc et met en valeur le rôle de Tanger comme lieu d’échanges entre différentes cultures.'],
-		'Musée de la Kasbah — Espace d’art contemporain': ['Musée de la Kasbah — Espace d’art contemporain', 'Espace culturel dédié aux expositions temporaires, rencontres artistiques et à la création contemporaine.'],
+		'Musée de la Kasbah — Espace d’art contemporain': ['Musée de la Kasbah — Espace d’art contemporain', 'Espace culturel dédié aux expositions temporaires, aux rencontres artistiques et à la création contemporaine.'],
 		'Musée Villa Harris': ['Musée Villa Harris', 'Situé dans une élégante villa historique de Tanger, le Musée Villa Harris met en valeur l’art et le patrimoine culturel de la ville. Entouré d’un beau jardin, ce lieu offre aux visiteurs une expérience unique entre architecture, histoire et collections artistiques.'],
 		'Villa Perdicaris': ['Villa Perdicaris', 'Située au cœur du parc Perdicaris, la Villa Perdicaris est un lieu emblématique de Tanger, entouré d’une nature luxuriante et d’une atmosphère paisible. Ce site historique offre un cadre unique entre patrimoine, architecture et paysages verdoyants, idéal pour découvrir une autre facette de la ville.'],
 	},
@@ -44,21 +45,21 @@ const guidePlaces = {
 	en: {
 		'La Kasbah de Tanger': ['Tangier Kasbah', 'A historic fortified quarter above the city, known for its lanes, old gates and views over the medina and the strait.'],
 		'La Médina de Tanger': ['Tangier Medina', 'The old heart of the city: souks, narrow streets, traditional houses and a unique cultural atmosphere.'],
-		'Grand Socco — Place du 9 Avril 1947': ['Grand Socco — Place du 9 Avril 1947', 'An emblematic square between the modern city and the medina, often seen as the entrance to old Tangier.'],
+		'Grand Socco — Place du 9 Avril 1947': ['Grand Socco, April 9, 1947 Square', 'An emblematic square between the modern city and the medina, often seen as the entrance to old Tangier.'],
 		'Palais de la Kasbah — Dar El Makhzen': ['Kasbah Palace — Dar El Makhzen', 'A former sultan’s palace linked to Tangier’s cultural and architectural heritage.'],
 		'Cap Spartel et son phare': ['Cape Spartel and its lighthouse', 'A natural and historic site at the entrance to the Strait of Gibraltar, symbolic of Tangier’s maritime heritage.'],
 		'Les Grottes d’Hercule': ['Hercules Caves', 'A legendary site near Cape Spartel, famous for its natural opening facing the Atlantic Ocean.'],
 		'Borj Dar El Baroud — Fortifications': ['Borj Dar El Baroud — Fortifications', 'An old defensive structure linked to Tangier’s military history and fortifications.'],
 		'Musée de la Légation américaine': ['American Legation Museum', 'The American Legation houses a small historical museum worth visiting, especially for anyone interested in the long relationship between Morocco and the United States. Close to the medina, it is easy to add to a walk through the old city.'],
 		'Musée Dar Niaba': ['Dar Niaba Museum', 'Dar Niaba is a historical museum in Tangier’s medina. It presents part of Morocco’s diplomatic history and highlights Tangier’s role as a meeting place between cultures.'],
-		'Musée de la Kasbah — Espace d’art contemporain': ['Kasbah Museum — Contemporary Art Space', 'A cultural space for temporary exhibitions, artistic meetings and contemporary creation.'],
+		'Musée de la Kasbah — Espace d’art contemporain': ['Kasbah Museum — Contemporary Art Space', 'A cultural space for temporary exhibitions, art events and contemporary creation.'],
 		'Musée Villa Harris': ['Villa Harris Museum', 'Set in an elegant historic villa in Tangier, Villa Harris Museum highlights the city’s art and cultural heritage in a garden setting.'],
 		'Villa Perdicaris': ['Villa Perdicaris', 'A landmark inside Perdicaris Park, surrounded by lush nature and a peaceful atmosphere, ideal for discovering another side of Tangier.'],
 	},
 	es: {
 		'La Kasbah de Tanger': ['La Kasbah de Tánger', 'Antiguo barrio fortificado en altura, conocido por sus callejuelas, puertas antiguas y vistas sobre la medina y el estrecho.'],
 		'La Médina de Tanger': ['La Medina de Tánger', 'El corazón antiguo de la ciudad: zocos, callejuelas, casas tradicionales y una atmósfera cultural única.'],
-		'Grand Socco — Place du 9 Avril 1947': ['Grand Socco — Plaza del 9 de Abril de 1947', 'Plaza emblemática entre la ciudad moderna y la medina, considerada a menudo como la entrada al viejo Tánger.'],
+		'Grand Socco — Place du 9 Avril 1947': ['Zoco Grande, Plaza del 9 de Abril de 1947', 'Plaza emblemática entre la ciudad moderna y la medina, considerada a menudo como la entrada al viejo Tánger.'],
 		'Palais de la Kasbah — Dar El Makhzen': ['Palacio de la Kasbah — Dar El Makhzen', 'Antiguo palacio del sultán, ligado al patrimonio cultural y arquitectónico de Tánger.'],
 		'Cap Spartel et son phare': ['Cabo Espartel y su faro', 'Lugar natural e histórico en la entrada del Estrecho de Gibraltar, símbolo del patrimonio marítimo tangerino.'],
 		'Les Grottes d’Hercule': ['Cuevas de Hércules', 'Sitio mítico cerca del Cabo Espartel, famoso por su apertura natural hacia el océano.'],
@@ -73,27 +74,27 @@ const guidePlaces = {
 
 const eventIdeas = {
 	fr: {
-		Anniversaire: ['Anniversaire', 'Birthday apartment setup', 'Une décoration chaleureuse avec ballons, gâteau, bougies, message personnalisé et coin photo.', ['Ballons premium et arche légère', 'Table surprise avec gâteau', 'Message personnalisé au prénom']],
-		Amoureux: ['Amoureux', 'Romantic night', 'Une ambiance douce pour couples : pétales, bougies LED, lumière tamisée et détails raffinés.', ['Chemin de pétales et bougies', 'Plateau gourmand ou fleurs', 'Option demande / surprise']],
-		'Bride to be': ['Bride to be', 'Bridal suite decor', 'Une mise en scène chic pour bride to be, photos entre amies et préparation avant mariage.', ['Ballons blancs, dorés ou rose gold', 'Lettrage Bride to Be', 'Coin photo élégant']],
-		'Dîner privé': ['Dîner privé', 'Private dinner', 'Une table intime dans l’appartement avec décoration florale, lumière chaude et service sur demande.', ['Dressage de table premium', 'Fleurs et ambiance lumineuse', 'Option chef / pâtisserie locale']],
+		Anniversaire: ['Anniversaire', 'Décoration d’anniversaire', 'Une décoration chaleureuse avec ballons, gâteau, bougies, message personnalisé et coin photo.', ['Ballons premium et arche légère', 'Table surprise avec gâteau', 'Message personnalisé avec le prénom']],
+		Amoureux: ['Amoureux', 'Soirée romantique', 'Une ambiance douce pour couples : pétales, bougies LED, lumière tamisée et détails raffinés.', ['Chemin de pétales et bougies', 'Plateau gourmand ou fleurs', 'Option demande en mariage ou surprise']],
+		'Bride to be': ['Future mariée', 'Décoration future mariée', 'Une mise en scène chic pour la future mariée, photos entre amies et préparation avant mariage.', ['Ballons blancs, dorés ou or rose', 'Lettrage personnalisé', 'Coin photo élégant']],
+		'Dîner privé': ['Dîner privé', 'Dîner privé', 'Une table intime dans l’appartement avec décoration florale, lumière chaude et service sur demande.', ['Dressage de table premium', 'Fleurs et ambiance lumineuse', 'Option chef / pâtisserie locale']],
 	},
 	ar: {
-		Anniversaire: ['عيد ميلاد', 'تجهيز شقة لعيد ميلاد', 'ديكور دافئ بالبالونات والحلوى والشموع ورسالة شخصية وركن للصور.', ['بالونات راقية وقوس خفيف', 'طاولة مفاجأة مع حلوى', 'رسالة شخصية بالاسم']],
-		Amoureux: ['للأحبة', 'ليلة رومانسية', 'أجواء هادئة للأزواج مع بتلات ورد وشموع LED وإضاءة خافتة وتفاصيل أنيقة.', ['مسار بتلات و شموع', 'طبق ضيافة أو ورود', 'خيار طلب زواج أو مفاجأة']],
-		'Bride to be': ['Bride to be', 'ديكور العروس', 'تجهيز أنيق للعروس وصور مع الصديقات قبل الزفاف.', ['بالونات بيضاء أو ذهبية أو روز غولد', 'كتابة Bride to Be', 'ركن تصوير أنيق']],
+		Anniversaire: ['عيد ميلاد', 'تجهيز شقة لعيد ميلاد', 'ديكور دافئ بالبالونات والكعكة والشموع ورسالة شخصية وركن للصور.', ['بالونات راقية وقوس خفيف', 'طاولة مفاجأة مع كعكة', 'رسالة شخصية بالاسم']],
+		Amoureux: ['للأحبة', 'ليلة رومانسية', 'أجواء هادئة للأزواج مع بتلات ورد وشموع LED وإضاءة خافتة وتفاصيل أنيقة.', ['مسار بتلات وشموع', 'طبق ضيافة أو ورود', 'خيار طلب زواج أو مفاجأة']],
+		'Bride to be': ['العروس', 'ديكور العروس', 'تجهيز أنيق للعروس وصور مع الصديقات قبل الزفاف.', ['بالونات بيضاء أو ذهبية أو ذهبية وردية', 'عبارة خاصة بالعروس', 'ركن تصوير أنيق']],
 		'Dîner privé': ['عشاء خاص', 'عشاء خاص', 'طاولة حميمة داخل الشقة مع ديكور زهري وإضاءة دافئة وخدمة عند الطلب.', ['تجهيز طاولة راق', 'ورود وأجواء مضيئة', 'خيار شيف أو حلويات محلية']],
 	},
 	en: {
 		Anniversaire: ['Birthday', 'Birthday apartment setup', 'A warm setup with balloons, cake, candles, a personalized message and a photo corner.', ['Premium balloons and light arch', 'Surprise table with cake', 'Personalized name message']],
 		Amoureux: ['Romantic', 'Romantic night', 'A soft setting for couples: petals, LED candles, warm lighting and refined details.', ['Petal and candle pathway', 'Gourmet tray or flowers', 'Proposal / surprise option']],
-		'Bride to be': ['Bride to be', 'Bridal suite decor', 'A chic setup for a bride-to-be, photos with friends and wedding preparation moments.', ['White, gold or rose-gold balloons', 'Bride to Be lettering', 'Elegant photo corner']],
+		'Bride to be': ['Bride-to-be', 'Bridal suite decor', 'A chic setup for a bride-to-be, photos with friends and wedding preparation moments.', ['White, gold or rose-gold balloons', 'Bride-to-be lettering', 'Elegant photo corner']],
 		'Dîner privé': ['Private dinner', 'Private dinner', 'An intimate apartment table with floral decoration, warm lighting and service on request.', ['Premium table setting', 'Flowers and warm lighting', 'Chef / local pastry option']],
 	},
 	es: {
 		Anniversaire: ['Cumpleaños', 'Decoración de apartamento para cumpleaños', 'Una decoración cálida con globos, tarta, velas, mensaje personalizado y rincón de fotos.', ['Globos premium y arco ligero', 'Mesa sorpresa con tarta', 'Mensaje personalizado con nombre']],
-		Amoureux: ['Romántico', 'Noche romántica', 'Un ambiente suave para parejas: pétalos, velas LED, luz cálida y detalles refinados.', ['Camino de pétalos y velas', 'Bandeja gourmet o flores', 'Opción propuesta / sorpresa']],
-		'Bride to be': ['Bride to be', 'Decoración para novia', 'Una puesta en escena chic para bride to be, fotos con amigas y preparación antes de la boda.', ['Globos blancos, dorados o rose gold', 'Letras Bride to Be', 'Rincón de fotos elegante']],
+		Amoureux: ['Romántico', 'Noche romántica', 'Un ambiente suave para parejas: pétalos, velas LED, luz cálida y detalles refinados.', ['Camino de pétalos y velas', 'Bandeja gourmet o flores', 'Opción de pedida de mano o sorpresa']],
+		'Bride to be': ['Despedida de soltera', 'Decoración para novia', 'Una puesta en escena chic para una despedida de soltera, fotos con amigas y preparación antes de la boda.', ['Globos blancos, dorados o oro rosa', 'Letras personalizadas', 'Rincón de fotos elegante']],
 		'Dîner privé': ['Cena privada', 'Cena privada', 'Una mesa íntima en el apartamento con decoración floral, luz cálida y servicio bajo petición.', ['Montaje de mesa premium', 'Flores y ambiente luminoso', 'Opción chef / pastelería local']],
 	},
 } as const;
@@ -102,7 +103,7 @@ export const translations = {
 	fr: {
 		meta: {
 			titles: {
-				home: 'Nectar immobilière',
+				home: 'Nectar Immobilière | Agence immobilière à Tanger, vente, location et programmes neufs',
 				saleApartment: 'Appartements à vendre à Tanger - Nectar immobilière',
 				saleCommercial: 'Locaux à vendre à Tanger - Nectar immobilière',
 				rentApartment: 'Appartements à louer à Tanger - Nectar immobilière',
@@ -144,7 +145,7 @@ export const translations = {
 			purpleLine: 'Promotion immobilière à Tanger avec appartements modernes et magasins pratiques dans un cadre harmonieux.',
 			description: 'À propos',
 			address: 'Adresse',
-			proximities: 'Proximités',
+			proximities: 'À proximité',
 			plans: 'Plans',
 			visit: 'Planifier une visite',
 			purpleRights: '© 2026 Purple Pearl. Tous droits réservés.',
@@ -158,7 +159,7 @@ export const translations = {
 			searchTransaction: 'Transaction',
 			searchDistrict: 'Quartier',
 			searchBudget: 'Budget',
-			searchPlaceholder: 'Écrire votre budget',
+			searchPlaceholder: 'Indiquez votre budget',
 			searchButton: 'Rechercher',
 			all: 'Tous',
 			buy: 'Achat',
@@ -203,7 +204,7 @@ export const translations = {
 			directCopy: 'Appelez-nous, écrivez-nous ou prenez rendez-vous directement avec l’agence Nectar immobilière à Tanger.',
 			address: 'Adresse',
 			phone: 'Téléphone',
-			email: 'Email',
+			email: 'E-mail',
 			testimonialsKicker: 'Recommandations clients',
 				testimonialsTitle: 'Des séjours appréciés par nos clients',
 				testimonialsCopy: 'Découvrez les avis de voyageurs ayant séjourné dans nos appartements Hilton et City Center Tangier, pour des moments de confort, de tranquillité et de découverte à Tanger.',
@@ -248,7 +249,7 @@ export const translations = {
 				fullName: 'Nom complet',
 				namePlaceholder: 'Votre nom',
 				phone: 'Téléphone',
-				email: 'Email',
+				email: 'E-mail',
 				emailPlaceholder: 'nom@email.com',
 				project: 'Projet',
 				propertyType: 'Type de bien',
@@ -263,11 +264,11 @@ export const translations = {
 				messagePlaceholder: 'Décrivez votre besoin, le quartier souhaité ou votre bien à vendre/louer.',
 				submit: 'Envoyer ma demande',
 				projects: ['Achat', 'Vente', 'Location', 'Finalisation & suivi'],
-				propertyTypes: ['Appartement', 'Villa', 'Bureau de luxe', 'Magasin de luxe', 'Local commercial'],
+				propertyTypes: ['Appartement', 'Villa', 'Bureau', 'Magasin', 'Local commercial'],
 				modes: ['Appel téléphonique', 'Visioconférence', 'Rendez-vous à l’agence', 'Visite du bien'],
 			},
 			newsletter: {
-				placeholder: 'VOTRE EMAIL',
+				placeholder: 'VOTRE E-MAIL',
 				submit: 'S’inscrire',
 				close: 'Fermer la newsletter',
 				eyebrow: 'NEWSLETTER PRIVÉE',
@@ -298,12 +299,12 @@ export const translations = {
 		listing: {
 			pages: {
 				sale: {
-					apartment: ['Appartements à vendre à Tanger', 'Vente · Appartement', 'Découvrez nos appartements à vendre à Tanger, situés dans des emplacements privilégiés et sécurisés, au cœur de quartiers agréables à vivre.', 'Biens disponibles', 'Utilisez les filtres pour trouver rapidement le bien qui correspond au quartier, à la surface et au projet du client.'],
-					commercial: ['Locaux à vendre à Tanger', 'Vente · Local commercial', 'Une page dédiée aux locaux commerciaux disponibles à la vente, avec filtres par type et superficie.', 'Biens disponibles', 'Utilisez les filtres pour trouver rapidement le bien qui correspond au quartier, à la surface et au projet du client.'],
+					apartment: ['Appartements à vendre à Tanger', 'Vente · Appartement', 'Découvrez nos appartements à vendre à Tanger, situés dans des emplacements privilégiés et sécurisés, au cœur de quartiers agréables à vivre.', 'Biens disponibles', 'Trouvez le bien qui correspond à vos critères de quartier, de surface et de budget.'],
+					commercial: ['Locaux à vendre à Tanger', 'Vente · Local commercial', 'Découvrez nos locaux commerciaux à vendre à Tanger.', 'Biens disponibles', 'Trouvez le bien qui correspond à vos critères de quartier, de surface et de budget.'],
 				},
 				rent: {
-					apartment: ['Appartements à louer à Tanger', 'Location · Appartement', 'Découvrez nos appartements à louer au centre-ville de Tanger, avec vue sur la Méditerranée. Profitez d’un séjour sécurisé, confortable et inoubliable, pensé pour vivre pleinement votre expérience à Tanger.', 'Disponibilités location', 'Utilisez les filtres pour trouver rapidement un appartement par résidence, nombre de chambres ou budget maximum.'],
-					commercial: ['Location de locaux commerciaux', 'Location · Local', 'Découvrez les locaux commerciaux disponibles à la location avec surfaces RDC, mezzanine et superficies totales.', 'Biens disponibles', 'Utilisez les filtres pour trouver rapidement le bien qui correspond au quartier, à la surface et au projet du client.'],
+					apartment: ['Appartements à louer à Tanger', 'Location · Appartement', 'Découvrez nos appartements à louer au centre-ville de Tanger, avec vue sur la Méditerranée. Profitez d’un séjour sécurisé, confortable et inoubliable, pensé pour vivre pleinement votre expérience à Tanger.', 'Appartements disponibles à la location', 'Utilisez les filtres pour trouver rapidement un appartement par résidence ou nombre de chambres.'],
+					commercial: ['Location de locaux commerciaux', 'Location · Local', 'Découvrez les locaux commerciaux disponibles à la location avec surfaces RDC, mezzanine et superficies totales.', 'Biens disponibles', 'Trouvez le bien qui correspond à vos critères de quartier, de surface et de budget.'],
 				},
 			},
 			video: {
@@ -338,11 +339,11 @@ export const translations = {
 				floorPrefix: 'Étage',
 				residence: 'Résidence',
 				unit: 'N° Appt',
-				globalSurface: 'Surface globale',
+				globalSurface: 'Surface totale',
 				rdc: 'RDC',
 				mezzanine: 'Mezzanine',
 				totalSurface: 'Surface totale',
-				soldSurface: 'Surface',
+				soldSurface: 'Surface habitable',
 			},
 			tags: {
 				apartmentForSale: 'Appartement à vendre',
@@ -353,10 +354,8 @@ export const translations = {
 			descriptions: {
 				saleApartment: '{address}. Un appartement clair et bien situé pour résidence principale, investissement ou pied-à-terre à Tanger.',
 				rentApartment: '{address}. Appartement disponible à la location, sélectionné pour un séjour confortable à Tanger.',
-				commercial: 'RTE MALABATA RESD ERASMUS. Local visible et modulable, adapté showroom, commerce premium, cabinet ou activité de service.',
+				commercial: 'Erasmus Tower, route de Malabata à Tanger. Ce local modulable convient à un commerce, à un cabinet ou à un espace d’exposition.',
 			},
-				priceNoteMonth: 'Prix indiqué pour juillet.',
-				priceNoteOctober2026: 'Prix indiqué pour octobre 2026.',
 			requestPrice: 'Demander le prix →',
 			requestAvailability: 'Demander la disponibilité →',
 			request: 'Faire une demande →',
@@ -387,13 +386,13 @@ export const translations = {
 		event: {
 			kicker: 'Événements privés',
 			title: 'Décorations d’appartement à Tanger',
-			copy: 'Des mises en scène élégantes pour transformer un appartement en moment inoubliable : anniversaire, surprise romantique, demande, bride to be ou dîner privé.',
+			copy: 'Des mises en scène élégantes pour transformer un appartement en moment inoubliable : anniversaire, surprise romantique, demande en mariage, préparation de la mariée ou dîner privé.',
 			ideasKicker: 'Nos idées',
 			ideasTitle: 'Des ambiances personnalisées, prêtes à vivre.',
 			ideasCopy: 'Chaque décoration est pensée selon le profil du client, le type de séjour et l’effet recherché : émotion, surprise, photo souvenir et confort premium.',
 			customKicker: 'Sur mesure',
 			customTitle: 'Une idée spéciale ? Nous créons l’ambiance.',
-			customCopy: 'Pour un anniversaire, une surprise amoureuse, une demande, un séjour famille ou un week-end entre amies, Nectar immobilière peut préparer une décoration adaptée à l’appartement et au budget.',
+			customCopy: 'Pour un anniversaire, une surprise amoureuse, une demande en mariage, un séjour en famille ou un week-end entre amies, Nectar immobilière peut préparer une décoration adaptée à l’appartement et au budget.',
 			customCta: 'Demander une décoration',
 			steps: ['Choix du thème, couleurs, message et date d’arrivée.', 'Préparation discrète de l’appartement avant l’arrivée du client.', 'Décoration prête, photos possibles et coordination jusqu’à la remise des clés.'],
 		},
@@ -403,12 +402,12 @@ export const translations = {
 			viewProject: 'Découvrir le projet',
 			viewPlans: 'Voir les plans',
 			description: 'À propos',
-			descriptionCopy: 'Purple Pearl allie architecture contemporaine, appartements bien agencés et espaces pensés pour le confort du quotidien. Le projet propose plusieurs typologies de logements, adaptées à différents besoins, avec des espaces extérieurs ou fonctionnels tels que cour, terrasse, balcon ou buanderie. Il comprend également des magasins à vendre, pensés pour accueillir des activités commerciales dans un cadre pratique et accessible.',
-			surfaceValue: '59 à 125,96 m²',
+			descriptionCopy: 'La résidence compte 30 appartements de 1 à 3 chambres, du rez-de-chaussée au quatrième étage et sur deux étages en retrait. Les terrasses privatives vont de 22,19 à 41,05 m². Deux ascenseurs desservent tous les niveaux, y compris le parking en sous-sol.',
+			surfaceValue: '53,88 à 107,88 m²',
 			surfaceLabel: 'Surfaces disponibles',
 			yearLabel: 'Année de construction',
 			address: 'Adresse',
-			addressPlace: 'Tanger, Maroc',
+			addressPlace: 'Aouama, Bni Makada, Tanger',
 			addressCopy: 'L’adresse détaillée peut être précisée lors de la demande de visite.',
 			city: 'Ville',
 			cityValue: 'Tanger',
@@ -418,7 +417,7 @@ export const translations = {
 			drive: 'En voiture',
 			plans: 'Plans',
 			video: 'Vidéo du projet',
-			videoIntro: 'Découvrez Purple Pearl, une nouvelle promotion immobilière située à Al Aouama, Tanger.',
+			videoIntro: 'Découvrez Purple Pearl, une nouvelle promotion immobilière située à Aouama, Tanger.',
 			videoDescription: 'Le projet propose des appartements modernes et lumineux ainsi que des magasins à vendre, avec des espaces fonctionnels pensés pour le confort du quotidien. Grâce à son architecture contemporaine et à son emplacement stratégique à proximité des principales commodités, Purple Pearl représente une belle opportunité pour habiter ou investir à Tanger.',
 			visit: 'Planifier une visite',
 			proximityWalk: [
@@ -449,7 +448,7 @@ export const translations = {
 	ar: {
 		meta: {
 			titles: {
-				home: 'نكتار للعقار',
+				home: 'نكتار للعقار | البيع والكراء والمشاريع العقارية الجديدة في طنجة',
 				saleApartment: 'شقق للبيع في طنجة - نكتار للعقار',
 				saleCommercial: 'محلات للبيع في طنجة - نكتار للعقار',
 				rentApartment: 'شقق للكراء في طنجة - نكتار للعقار',
@@ -491,7 +490,7 @@ export const translations = {
 			purpleLine: 'مشروع سكني وتجاري في طنجة يضم شققا عصرية ومحلات عملية للبيع.',
 			description: 'نبذة عن المشروع',
 			address: 'العنوان',
-			proximities: 'القرب',
+			proximities: 'الجوار',
 			plans: 'التصاميم',
 			visit: 'حجز زيارة',
 			purpleRights: '© 2026 Purple Pearl. جميع الحقوق محفوظة.',
@@ -580,7 +579,7 @@ export const translations = {
 				steps: [
 					['الحاجة والمعايير', 'نحدد نوع العقار والحي والميزانية ومدة الكراء والأولويات حتى يكون البحث موجها من البداية.'],
 					['اختيار وزيارات', 'نقترح عقارات مناسبة أو ملفات جدية، ثم ننظم الزيارات مع كل المعلومات الضرورية.'],
-					['ملف وشروط', 'نوضح الإيجار والضمان والمصاريف والتواريخ والشروط حتى تكون الصورة واضحة قبل الالتزام.'],
+					['ملف وشروط', 'نوضح سومة الكراء والضمان والمصاريف والتواريخ والشروط حتى تكون الصورة واضحة قبل الالتزام.'],
 					['عقد وتسليم المفاتيح', 'نرافق إعداد العقد ومحضر الحالة وتسليم المفاتيح لضمان بداية مريحة.'],
 				],
 			},
@@ -633,12 +632,12 @@ export const translations = {
 				fullName: 'الاسم الكامل',
 				namePlaceholder: 'أدخل اسمك الكامل',
 				phone: 'رقم الهاتف',
-				phonePlaceholder: '06 75 59 92 56',
+				phonePlaceholder: '06 00 00 00 00',
 				email: 'البريد الإلكتروني',
 				emailPlaceholder: 'أدخل بريدك الإلكتروني',
 				message: 'رسالة',
 				messagePlaceholder: 'اكتب نوع الشقة التي تبحث عنها، ميزانيتك أو الأوقات المناسبة لك.',
-				consent: 'بإرسال هذا النموذج، أوافق على أن تتواصل معي Nectar immobilière.',
+				consent: 'بإرسال هذا النموذج، أوافق على أن تتواصل معي نكتار للعقار.',
 				submit: 'إرسال طلب الزيارة',
 			},
 		},
@@ -646,10 +645,10 @@ export const translations = {
 			pages: {
 				sale: {
 					apartment: ['شقق للبيع في طنجة', 'بيع · شقة', 'اكتشف شققنا للبيع في طنجة، الواقعة في مواقع مميزة وآمنة داخل أحياء مريحة ومناسبة للعيش.', 'العقارات المتوفرة', 'استعمل الفلاتر للوصول بسرعة إلى العقار الذي يناسب الموقع والمساحة والميزانية.'],
-					commercial: ['محلات للبيع في طنجة', 'بيع · محل تجاري', 'تصفح المحلات التجارية المعروضة للبيع، مع بحث حسب النوع والمساحة.', 'العقارات المتوفرة', 'استعمل الفلاتر للوصول بسرعة إلى المحل المناسب حسب النشاط والمساحة والموقع.'],
+					commercial: ['محلات للبيع في طنجة', 'بيع · محل تجاري', 'تصفح المحلات التجارية المعروضة للبيع، مع بحث حسب الحي والمساحة.', 'العقارات المتوفرة', 'استعمل الفلاتر للوصول بسرعة إلى المحل المناسب حسب النشاط والمساحة والموقع.'],
 				},
 				rent: {
-					apartment: ['شقق للكراء في طنجة', 'كراء · شقة', 'اكتشف شققنا للكراء في وسط مدينة طنجة، بإطلالة على البحر الأبيض المتوسط. استمتع بإقامة آمنة ومريحة ولا تنسى، مصممة لتعيش تجربتك في طنجة بالكامل.', 'الشقق المتوفرة للكراء', 'استعمل الفلاتر للوصول بسرعة إلى شقة حسب الإقامة أو عدد الغرف أو الميزانية القصوى.'],
+					apartment: ['شقق للكراء في طنجة', 'كراء · شقة', 'اكتشف شققنا للكراء في وسط مدينة طنجة، بإطلالة على البحر الأبيض المتوسط. استمتع بإقامة آمنة ومريحة ولا تنسى، مصممة لتعيش تجربتك في طنجة بالكامل.', 'الشقق المتوفرة للكراء', 'استعمل الفلاتر للوصول بسرعة إلى شقة حسب الإقامة أو عدد الغرف.'],
 					commercial: ['محلات تجارية للكراء', 'كراء · محل', 'اكتشف المحلات التجارية المتوفرة للكراء مع تفاصيل المساحات في الطابق الأرضي والميزانين.', 'العقارات المتوفرة', 'استعمل الفلاتر للوصول بسرعة إلى المحل المناسب حسب النشاط والمساحة والموقع.'],
 				},
 			},
@@ -689,7 +688,7 @@ export const translations = {
 				rdc: 'الطابق الأرضي',
 				mezzanine: 'ميزانين',
 				totalSurface: 'المساحة الكلية',
-				soldSurface: 'المساحة',
+				soldSurface: 'المساحة السكنية',
 			},
 			tags: {
 				apartmentForSale: 'شقة للبيع',
@@ -700,13 +699,11 @@ export const translations = {
 			descriptions: {
 				saleApartment: '{address}. شقة في موقع مناسب تصلح للسكن الرئيسي أو للاستثمار في طنجة.',
 				rentApartment: '{address}. شقة مختارة بعناية لكراء مريح في طنجة.',
-				commercial: 'RTE MALABATA RESD ERASMUS. محل واضح وقابل للتكييف، مناسب لعرض المنتجات أو التجارة أو مكتب أو نشاط خدماتي.',
+				commercial: 'برج إيراسموس على طريق مالاباطا بطنجة. محل في موقع بارز قابل للتهيئة كمتجر أو مكتب أو قاعة عرض.',
 			},
-				priceNoteMonth: 'السعر المشار إليه خاص بشهر يوليوز.',
-				priceNoteOctober2026: 'السعر المشار إليه خاص بشهر أكتوبر 2026.',
-			requestPrice: 'طلب السعر →',
-			requestAvailability: 'طلب التوفر →',
-			request: 'إرسال طلب →',
+			requestPrice: 'طلب السعر ←',
+			requestAvailability: 'طلب التوفر ←',
+			request: 'إرسال طلب ←',
 			album: 'ألبوم الصور',
 			openAlbum: 'فتح ألبوم صور {title}',
 			photos: 'صور',
@@ -742,7 +739,7 @@ export const translations = {
 			customTitle: 'فكرة خاصة؟ نحن نصنع الأجواء.',
 			customCopy: 'سواء كان الطلب عيد ميلاد، مفاجأة رومانسية، إقامة عائلية أو عطلة مع الصديقات، يمكن لنكتار للعقار تجهيز ديكور يناسب الشقة والميزانية.',
 			customCta: 'طلب ديكور',
-			steps: ['اختيار الثيم والألوان والرسالة وتاريخ الوصول.', 'تحضير الشقة بسرية قبل وصول العميل.', 'ديكور جاهز، صور ممكنة وتنسيق إلى غاية تسليم المفاتيح.'],
+			steps: ['اختيار الموضوع والألوان والرسالة وتاريخ الوصول.', 'تحضير الشقة بسرية قبل وصول العميل.', 'ديكور جاهز، صور ممكنة وتنسيق إلى غاية تسليم المفاتيح.'],
 		},
 		purple: {
 			heroLabel: 'مشروع عقاري',
@@ -750,12 +747,12 @@ export const translations = {
 			viewProject: 'اكتشف المشروع',
 			viewPlans: 'الاطلاع على التصاميم',
 			description: 'نبذة عن المشروع',
-			descriptionCopy: 'يجمع Purple Pearl بين هندسة معمارية عصرية وشقق مدروسة المساحات ومرافق مهيأة لراحة الحياة اليومية. يوفر المشروع عدة أنواع من الشقق تناسب احتياجات مختلفة، مع فضاءات خارجية أو عملية مثل الفناء أو الشرفة أو البلكون أو غرفة الغسيل. كما يضم محلات للبيع في موقع عملي وسهل الولوج، مناسب للأنشطة التجارية.',
-			surfaceValue: 'من 59 إلى 125,96 م²',
+			descriptionCopy: 'تضم الإقامة 30 شقة من غرفة واحدة إلى ثلاث غرف موزعة على الطابق الأرضي وأربعة طوابق وطابقين متراجعين. تتراوح مساحة التراسات الخاصة بين 22,19 و41,05 م². يخدم مصعدان جميع الطوابق بما فيها مرأب السيارات بالطابق السفلي.',
+			surfaceValue: 'من 53,88 إلى 107,88 م²',
 			surfaceLabel: 'المساحات المتاحة',
 			yearLabel: 'سنة البناء',
 			address: 'العنوان',
-			addressPlace: 'طنجة، المغرب',
+			addressPlace: 'العوامة، بني مكادة، طنجة',
 			addressCopy: 'تتم مشاركة العنوان المفصل عند طلب الزيارة.',
 			city: 'المدينة',
 			cityValue: 'طنجة',
@@ -765,12 +762,12 @@ export const translations = {
 			drive: 'بالسيارة',
 			plans: 'التصاميم',
 			video: 'فيديو المشروع',
-			videoIntro: 'اكتشف Purple Pearl، مشروعًا عقاريًا جديدًا يقع في العوامة، طنجة.',
-			videoDescription: 'يقدم المشروع شققًا عصرية ومضيئة، بالإضافة إلى محلات تجارية للبيع، مع مساحات عملية مصممة لراحة الحياة اليومية. وبفضل هندسته المعمارية المعاصرة وموقعه الاستراتيجي بالقرب من أهم المرافق، يمثل Purple Pearl فرصة مميزة للسكن أو الاستثمار في طنجة.',
+			videoIntro: 'اكتشف Purple Pearl، مشروعا عقاريا جديدا يقع في العوامة، طنجة.',
+			videoDescription: 'يقدم المشروع شققا عصرية ومضيئة، بالإضافة إلى محلات تجارية للبيع، مع مساحات عملية مصممة لراحة الحياة اليومية. وبفضل هندسته المعمارية المعاصرة وموقعه الاستراتيجي بالقرب من أهم المرافق، يمثل Purple Pearl فرصة مميزة للسكن أو الاستثمار في طنجة.',
 			visit: 'حجز زيارة',
 			proximityWalk: [
 				['محلات قريبة', '2–5 دقائق'],
-				['مقاهي ومطاعم', '3–5 دقائق'],
+				['مقاهٍ ومطاعم', '3–5 دقائق'],
 				['صيدلية', '3 دقائق'],
 				['مسجد', '4–5 دقائق'],
 				['مدرسة', '5–7 دقائق'],
@@ -796,7 +793,7 @@ export const translations = {
 	en: {
 		meta: {
 			titles: {
-				home: 'Nectar immobilière',
+				home: 'Nectar | Tangier real estate agency, sales, rentals and new developments',
 				saleApartment: 'Apartments for sale in Tangier - Nectar immobilière',
 				saleCommercial: 'Retail units for sale in Tangier - Nectar immobilière',
 				rentApartment: 'Apartments for rent in Tangier - Nectar immobilière',
@@ -875,7 +872,7 @@ export const translations = {
 			purpleCopy: 'Discover Purple Pearl, a residential and retail development in Tangier built around modern comfort, practical layouts and easy access to daily amenities. The project offers quality apartments and retail units for sale, with clear professional guidance from the first visit through to signing.',
 			purpleCta: 'Request details',
 			guideKicker: 'Tourist guide',
-			guideTitle: 'Museums & Historical Monuments in Tangier',
+			guideTitle: 'Museums & historic monuments of Tangier',
 			guideCopy: 'Discover the emblematic places that tell the story and cultural identity of Tangier. From historic monuments and museums to the medina and architectural heritage, this guide offers a simple, inspiring way to explore the city.',
 			guideCta: 'View full guide',
 			guideItineraryTitle: 'Cultural walk in Tangier',
@@ -913,7 +910,7 @@ export const translations = {
 				copy: 'Sell your property with confidence, from the first valuation through to contract signing, with clear and professional guidance.',
 				aria: 'Sale process with Nectar immobilière',
 				steps: [
-					['Valuation & strategy', 'We analyze the property, its location, surface area and Tangier market to define a coherent price and clear sale strategy.'],
+					['Valuation & strategy', 'We analyze the property, its location, floor area and the Tangier market to set a consistent price and a clear sales strategy.'],
 					['Presentation', 'We prepare a strong listing with photos, clear copy, key selling points and the right channels to reach serious buyers.'],
 					['Qualified visits', 'We screen serious profiles, organize visits and provide the key information buyers need to decide.'],
 					['Negotiation & signing', 'We guide the offer, negotiation and paperwork until the sale is completed transparently.'],
@@ -952,13 +949,13 @@ export const translations = {
 				bookSlot: 'Book a time slot',
 				date: 'Preferred date',
 				time: 'Preferred time',
-				mode: 'Appointment mode',
+				mode: 'Appointment type',
 				message: 'Message',
 				messagePlaceholder: 'Tell us what you are looking for, your preferred area, or the property you want to sell or rent out.',
 				submit: 'Send my request',
 				projects: ['Purchase', 'Sale', 'Rental', 'Completion & follow-up'],
 				propertyTypes: ['Apartment', 'Villa', 'Office', 'Shop', 'Retail unit'],
-				modes: ['Phone call', 'Video call', 'Agency appointment', 'Property visit'],
+				modes: ['Phone call', 'Video call', 'Meeting at the agency', 'Property viewing'],
 			},
 			newsletter: {
 				placeholder: 'YOUR EMAIL',
@@ -973,7 +970,7 @@ export const translations = {
 				type: 'Visit type',
 				select: 'Select',
 				projectVisit: 'Project visit',
-				consultation: 'Advisory appointment',
+				consultation: 'Consultation',
 				infoRequest: 'Information request',
 				date: 'Date',
 				time: 'Time',
@@ -993,11 +990,11 @@ export const translations = {
 			pages: {
 				sale: {
 					apartment: ['Apartments for sale in Tangier', 'Sale · Apartment', 'Discover our apartments for sale in Tangier, set in privileged, secure locations at the heart of pleasant residential districts.', 'Available properties', 'Use the filters to quickly find a property that matches the area, size and budget you need.'],
-					commercial: ['Retail units for sale in Tangier', 'Sale · Retail unit', 'Browse retail units available for sale, with filters by type and surface area.', 'Available properties', 'Use the filters to quickly find a unit that fits the activity, size and location you need.'],
+					commercial: ['Retail units for sale in Tangier', 'Sale · Retail unit', 'Explore the retail units for sale at Purple Pearl in Tangier.', 'Available properties', 'Use the filters to quickly find a unit that fits the activity, size and location you need.'],
 				},
 				rent: {
-					apartment: ['Apartments for rent in Tangier', 'Rental · Apartment', 'Discover our apartments for rent in central Tangier, with Mediterranean views. Enjoy a secure, comfortable and unforgettable stay designed to help you fully experience Tangier.', 'Rental availability', 'Use the filters to quickly find an apartment by residence, number of bedrooms or maximum budget.'],
-					commercial: ['Retail units for rent', 'Rental · Retail unit', 'Discover retail units available for rent with ground-floor, mezzanine and total surface details.', 'Available properties', 'Use the filters to quickly find a unit that fits the activity, size and location you need.'],
+					apartment: ['Apartments for rent in Tangier', 'Rental · Apartment', 'Discover our apartments for rent in central Tangier, with Mediterranean views. Enjoy a secure, comfortable and unforgettable stay designed to help you fully experience Tangier.', 'Rental availability', 'Use the filters to quickly find an apartment by residence or number of bedrooms.'],
+					commercial: ['Retail units for rent', 'Rental · Retail unit', 'Discover retail units available for rent with ground-floor, mezzanine and total area details.', 'Available properties', 'Use the filters to quickly find a unit that fits the activity, size and location you need.'],
 				},
 			},
 			video: {
@@ -1017,7 +1014,7 @@ export const translations = {
 			bedroom: 'bedroom',
 			bedroomsUnit: 'bedrooms',
 			budgetMax: 'Max budget',
-			minSurface: 'Minimum surface',
+			minSurface: 'Minimum area',
 			filter: 'Filter',
 			forRent: 'For rent',
 			forSale: 'For sale',
@@ -1032,11 +1029,11 @@ export const translations = {
 				floorPrefix: 'Floor',
 				residence: 'Residence',
 				unit: 'Apt. No.',
-				globalSurface: 'Global surface',
+				globalSurface: 'Total area',
 				rdc: 'Ground floor',
 				mezzanine: 'Mezzanine',
-				totalSurface: 'Total surface',
-				soldSurface: 'Surface area',
+				totalSurface: 'Total area',
+				soldSurface: 'Living area',
 			},
 			tags: {
 				apartmentForSale: 'Apartment for sale',
@@ -1047,10 +1044,8 @@ export const translations = {
 			descriptions: {
 				saleApartment: '{address}. A well-located apartment suitable as a main home or an investment in Tangier.',
 				rentApartment: '{address}. A carefully selected apartment for a comfortable rental stay in Tangier.',
-				commercial: 'RTE MALABATA RESD ERASMUS. A visible, adaptable unit suitable for retail, showroom, office or service activity.',
+				commercial: 'Erasmus Tower on Malabata Road, Tangier. This retail unit can accommodate a store, an office or a showroom.',
 			},
-				priceNoteMonth: 'Price indicated for July.',
-				priceNoteOctober2026: 'Price indicated for October 2026.',
 			requestPrice: 'Request price →',
 			requestAvailability: 'Request availability →',
 			request: 'Send a request →',
@@ -1071,17 +1066,17 @@ export const translations = {
 			museumsNav: 'Museums',
 			itineraryNav: 'Route idea',
 			monumentsKicker: 'Historical monuments',
-			monumentsTitle: 'Tangier’s emblematic places',
+			monumentsTitle: 'Tangier’s landmarks',
 			museumsKicker: 'Museums',
 			museumsTitle: 'Culture, memory and art',
-			museumsCopy: 'Cultural addresses to understand Tangier’s history, Mediterranean identity and international role.',
+			museumsCopy: 'Cultural venues to understand Tangier’s history, Mediterranean identity and international role.',
 			itineraryTitle: 'Route idea',
 			itineraryCopy: 'Start at Grand Socco, enter the Medina, climb toward the Kasbah and Dar El Makhzen Palace, then end the day at Cape Spartel and Hercules Caves for sunset.',
 		},
 		event: {
 			kicker: 'Private events',
 			title: 'Apartment decorations in Tangier',
-			copy: 'Elegant setups to transform an apartment into an unforgettable moment: birthday, romantic surprise, proposal, bride to be or private dinner.',
+			copy: 'Elegant setups to transform an apartment into an unforgettable moment: birthday, romantic surprise, proposal, bride-to-be or private dinner.',
 			ideasKicker: 'Our ideas',
 			ideasTitle: 'Personalized settings, ready to enjoy.',
 			ideasCopy: 'Each setup is designed around the occasion, the stay and the feeling you want to create: emotion, surprise and memorable photos.',
@@ -1097,12 +1092,12 @@ export const translations = {
 			viewProject: 'Discover the project',
 			viewPlans: 'Explore the plans',
 			description: 'About',
-			descriptionCopy: 'Purple Pearl brings together contemporary architecture, well-planned apartments and spaces designed for daily comfort. The project offers several apartment layouts for different needs, with outdoor or practical features such as a courtyard, terrace, balcony or laundry room. It also includes shops for sale in an accessible setting suited to commercial activity.',
-			surfaceValue: '59 to 125.96 m²',
-			surfaceLabel: 'Available surfaces',
+			descriptionCopy: 'The residence has 30 apartments with one to three bedrooms across the ground floor, four main floors and two setback floors. Private terraces range from 22.19 to 41.05 m². Two elevators serve every level, including the basement parking garage.',
+			surfaceValue: '53.88 to 107.88 m²',
+			surfaceLabel: 'Available sizes',
 			yearLabel: 'Construction year',
 			address: 'Address',
-			addressPlace: 'Tangier, Morocco',
+			addressPlace: 'Aouama, Bni Makada, Tangier',
 			addressCopy: 'Full address details can be shared when you request a visit.',
 			city: 'City',
 			cityValue: 'Tangier',
@@ -1112,7 +1107,7 @@ export const translations = {
 			drive: 'By car',
 			plans: 'Plans',
 			video: 'Project video',
-			videoIntro: 'Discover Purple Pearl, a new property development located in Al Aouama, Tangier.',
+			videoIntro: 'Discover Purple Pearl, a new property development located in Aouama, Tangier.',
 			videoDescription: 'The project offers modern, bright apartments as well as shops for sale, with functional spaces designed for everyday comfort. With its contemporary architecture and strategic location close to key amenities, Purple Pearl is an excellent opportunity to live or invest in Tangier.',
 			visit: 'Schedule a visit',
 			proximityWalk: [
@@ -1126,7 +1121,7 @@ export const translations = {
 			proximityDrive: [
 				['Tangier city center', '10–15 min'],
 				['Corniche', '12–15 min'],
-				['Tangier Ville TGV station', '10–15 min'],
+				['Tanger Ville high-speed train station', '10–15 min'],
 				['Main roads', '2 min'],
 				['Tangier Marina', '15 min'],
 				['Ibn Battouta Airport', '20–25 min'],
@@ -1143,7 +1138,7 @@ export const translations = {
 	es: {
 		meta: {
 			titles: {
-				home: 'Nectar immobilière',
+				home: 'Nectar | Agencia inmobiliaria en Tánger, venta, alquiler y obra nueva',
 				saleApartment: 'Apartamentos en venta en Tánger - Nectar immobilière',
 				saleCommercial: 'Locales en venta en Tánger - Nectar immobilière',
 				rentApartment: 'Apartamentos en alquiler en Tánger - Nectar immobilière',
@@ -1185,7 +1180,7 @@ export const translations = {
 			purpleLine: 'Promoción residencial y comercial en Tánger con apartamentos modernos y locales prácticos en venta.',
 			description: 'Acerca de',
 			address: 'Dirección',
-			proximities: 'Cercanías',
+			proximities: 'Entorno',
 			plans: 'Planos',
 			visit: 'Planificar una visita',
 			purpleRights: '© 2026 Purple Pearl. Todos los derechos reservados.',
@@ -1226,10 +1221,10 @@ export const translations = {
 			guideCopy: 'Descubra los lugares emblemáticos que cuentan la historia y la identidad cultural de Tánger. Entre monumentos históricos, museos, medina y patrimonio arquitectónico, esta guía le acompaña en un descubrimiento sencillo e inspirador de la ciudad.',
 			guideCta: 'Ver guía completa',
 			guideItineraryTitle: 'Paseo cultural por Tánger',
-			guideItineraryCopy: 'Una idea de recorrido simple: medina, Kasbah, museo, Grand Socco y puesta de sol en Cabo Espartel.',
+			guideItineraryCopy: 'Una idea de recorrido simple: medina, Kasbah, museo, Zoco Grande y puesta de sol en Cabo Espartel.',
 			recMonumentsLabel: 'Monumentos',
 			recMonumentsTitle: 'Patrimonio histórico',
-			recMonumentsCopy: 'Kasbah, Medina, Grand Socco, Petit Socco, Cabo Espartel, Cuevas de Hércules y antiguas fortificaciones.',
+			recMonumentsCopy: 'Kasbah, Medina, Zoco Grande, Zoco Chico, Cabo Espartel, Cuevas de Hércules y antiguas fortificaciones.',
 			recMuseumsLabel: 'Museos',
 			recMuseumsTitle: 'Cultura y memoria',
 			recMuseumsCopy: 'Museo de la Kasbah, Dar Niaba, Legación Americana y centro de interpretación de las fortificaciones.',
@@ -1239,12 +1234,12 @@ export const translations = {
 			contactKicker: 'Contacto',
 			contactTitle: 'Contáctenos',
 			contactCopy: '¿Quiere vender, alquilar o encontrar una propiedad en Tánger? Envíenos su solicitud y nuestro equipo le responderá rápidamente con asesoramiento claro y personalizado.',
-			directKicker: 'Datos directos',
+			directKicker: 'Contacto directo',
 			directTitle: 'Contactar',
 			directCopy: 'Llámenos, escríbanos o pida cita directamente con la agencia Nectar immobilière en Tánger.',
 			address: 'Dirección',
 			phone: 'Teléfono',
-			email: 'Email',
+			email: 'Correo electrónico',
 			testimonialsKicker: 'Recomendaciones de clientes',
 				testimonialsTitle: 'Estancias apreciadas por nuestros clientes',
 				testimonialsCopy: 'Descubra las opiniones de viajeros que se alojaron en nuestros apartamentos Hilton y City Center Tangier, para momentos de confort, tranquilidad y descubrimiento en Tánger.',
@@ -1289,26 +1284,26 @@ export const translations = {
 				fullName: 'Nombre completo',
 				namePlaceholder: 'Su nombre',
 				phone: 'Teléfono',
-				email: 'Email',
+				email: 'Correo electrónico',
 				emailPlaceholder: 'nombre@email.com',
 				project: 'Proyecto',
 				propertyType: 'Tipo de propiedad',
 				budget: 'Presupuesto',
 				budgetPlaceholder: 'Ej. 3 000 000 MAD',
 				appointment: 'Cita',
-				bookSlot: 'Reservar una franja',
+				bookSlot: 'Reservar una franja horaria',
 				date: 'Fecha deseada',
 				time: 'Hora deseada',
-				mode: 'Modo de cita',
+				mode: 'Tipo de cita',
 				message: 'Mensaje',
 				messagePlaceholder: 'Cuéntenos qué busca, la zona que prefiere o la propiedad que desea vender o alquilar.',
 				submit: 'Enviar mi solicitud',
 				projects: ['Compra', 'Venta', 'Alquiler', 'Finalización y seguimiento'],
 				propertyTypes: ['Apartamento', 'Villa', 'Oficina', 'Tienda', 'Local comercial'],
-				modes: ['Llamada telefónica', 'Videoconferencia', 'Cita en la agencia', 'Visita del bien'],
+				modes: ['Llamada telefónica', 'Videoconferencia', 'Cita en la agencia', 'Visita del inmueble'],
 			},
 			newsletter: {
-				placeholder: 'SU EMAIL',
+				placeholder: 'SU CORREO ELECTRÓNICO',
 				submit: 'Suscribirse',
 				close: 'Cerrar newsletter',
 				eyebrow: 'NEWSLETTER PRIVADA',
@@ -1340,10 +1335,10 @@ export const translations = {
 			pages: {
 				sale: {
 					apartment: ['Apartamentos en venta en Tánger', 'Venta · Apartamento', 'Descubra nuestros apartamentos en venta en Tánger, situados en ubicaciones privilegiadas y seguras, en barrios agradables para vivir.', 'Propiedades disponibles', 'Use los filtros para encontrar rápidamente una propiedad que encaje con la zona, superficie y presupuesto que necesita.'],
-					commercial: ['Locales en venta en Tánger', 'Venta · Local comercial', 'Explore los locales disponibles en venta, con filtros por tipo y superficie.', 'Propiedades disponibles', 'Use los filtros para encontrar rápidamente un local que encaje con la actividad, superficie y ubicación que necesita.'],
+					commercial: ['Locales en venta en Tánger', 'Venta · Local comercial', 'Descubra los locales en venta en Purple Pearl, Tánger.', 'Propiedades disponibles', 'Use los filtros para encontrar rápidamente un local que encaje con la actividad, superficie y ubicación que necesita.'],
 				},
 				rent: {
-					apartment: ['Apartamentos en alquiler en Tánger', 'Alquiler · Apartamento', 'Descubra nuestros apartamentos en alquiler en el centro de Tánger, con vistas al Mediterráneo. Disfrute de una estancia segura, cómoda e inolvidable, pensada para vivir plenamente su experiencia en Tánger.', 'Disponibilidad de alquiler', 'Use los filtros para encontrar rápidamente un apartamento por residencia, número de habitaciones o presupuesto máximo.'],
+					apartment: ['Apartamentos en alquiler en Tánger', 'Alquiler · Apartamento', 'Descubra nuestros apartamentos en alquiler en el centro de Tánger, con vistas al Mediterráneo. Disfrute de una estancia segura, cómoda e inolvidable, pensada para vivir plenamente su experiencia en Tánger.', 'Disponibilidad de alquiler', 'Use los filtros para encontrar rápidamente un apartamento por residencia o número de habitaciones.'],
 					commercial: ['Locales comerciales en alquiler', 'Alquiler · Local', 'Descubra locales disponibles en alquiler con detalles de planta baja, entreplanta y superficie total.', 'Propiedades disponibles', 'Use los filtros para encontrar rápidamente un local que encaje con la actividad, superficie y ubicación que necesita.'],
 				},
 			},
@@ -1372,18 +1367,18 @@ export const translations = {
 			addFavorite: 'Añadir a favoritos',
 			removeFavorite: 'Quitar de favoritos',
 			apartmentsShown: 'apartamentos mostrados',
-			noResults: 'Ningún bien corresponde a los filtros seleccionados.',
+			noResults: 'Ningún inmueble coincide con los filtros seleccionados.',
 			meta: {
 				bedrooms: 'Habitaciones',
 				floor: 'Planta',
 				floorPrefix: 'Planta',
 				residence: 'Residencia',
 				unit: 'N.º apto.',
-				globalSurface: 'Superficie global',
+				globalSurface: 'Superficie total',
 				rdc: 'Planta baja',
 				mezzanine: 'Entrepiso',
 				totalSurface: 'Superficie total',
-				soldSurface: 'Superficie',
+				soldSurface: 'Superficie habitable',
 			},
 			tags: {
 				apartmentForSale: 'Apartamento en venta',
@@ -1394,10 +1389,8 @@ export const translations = {
 			descriptions: {
 				saleApartment: '{address}. Apartamento bien ubicado, adecuado como vivienda principal o inversión en Tánger.',
 				rentApartment: '{address}. Apartamento seleccionado para una estancia cómoda en alquiler en Tánger.',
-				commercial: 'RTE MALABATA RESD ERASMUS. Local visible y adaptable, adecuado para tienda, showroom, oficina o actividad de servicios.',
+				commercial: 'Erasmus Tower, carretera de Malabata, Tánger. Este local se adapta a una tienda, una oficina o una sala de exposición.',
 			},
-				priceNoteMonth: 'Precio indicado para julio.',
-				priceNoteOctober2026: 'Precio indicado para octubre de 2026.',
 			requestPrice: 'Solicitar precio →',
 			requestAvailability: 'Solicitar disponibilidad →',
 			request: 'Enviar solicitud →',
@@ -1421,14 +1414,14 @@ export const translations = {
 			monumentsTitle: 'Los lugares emblemáticos de Tánger',
 			museumsKicker: 'Museos',
 			museumsTitle: 'Cultura, memoria y arte',
-			museumsCopy: 'Direcciones culturales para entender la historia, identidad mediterránea y papel internacional de Tánger.',
+			museumsCopy: 'Lugares culturales para entender la historia, identidad mediterránea y papel internacional de Tánger.',
 			itineraryTitle: 'Idea de recorrido',
-			itineraryCopy: 'Comience por Grand Socco, entre en la Medina, suba hacia la Kasbah y el Palacio Dar El Makhzen, y termine el día en Cabo Espartel y las Cuevas de Hércules para la puesta de sol.',
+			itineraryCopy: 'Comience por Zoco Grande, entre en la Medina, suba hacia la Kasbah y el Palacio Dar El Makhzen, y termine el día en Cabo Espartel y las Cuevas de Hércules para la puesta de sol.',
 		},
 		event: {
 			kicker: 'Eventos privados',
 			title: 'Decoraciones de apartamentos en Tánger',
-			copy: 'Puestas en escena elegantes para transformar un apartamento en un momento inolvidable: cumpleaños, sorpresa romántica, propuesta, bride to be o cena privada.',
+			copy: 'Puestas en escena elegantes para transformar un apartamento en un momento inolvidable: cumpleaños, sorpresa romántica, pedida de mano, despedida de soltera o cena privada.',
 			ideasKicker: 'Nuestras ideas',
 			ideasTitle: 'Ambientes personalizados, listos para vivir.',
 			ideasCopy: 'Cada montaje se diseña según la ocasión, la estancia y la emoción que se quiere crear: sorpresa, detalle y fotos memorables.',
@@ -1444,12 +1437,12 @@ export const translations = {
 			viewProject: 'Descubrir el proyecto',
 			viewPlans: 'Ver los planos',
 			description: 'Acerca de',
-			descriptionCopy: 'Purple Pearl combina arquitectura contemporánea, apartamentos bien distribuidos y espacios pensados para el confort diario. El proyecto ofrece varias tipologías de vivienda, adaptadas a distintas necesidades, con espacios exteriores o funcionales como patio, terraza, balcón o lavadero. También incluye locales en venta, diseñados para acoger actividades comerciales en un entorno práctico y accesible.',
-			surfaceValue: '59 a 125,96 m²',
+			descriptionCopy: 'La residencia cuenta con 30 apartamentos de uno a tres dormitorios distribuidos en planta baja, cuatro plantas y dos retranqueos. Las terrazas privadas miden entre 22,19 y 41,05 m². Dos ascensores comunican todos los niveles, incluido el aparcamiento en el sótano.',
+			surfaceValue: '53,88 a 107,88 m²',
 			surfaceLabel: 'Superficies disponibles',
 			yearLabel: 'Año de construcción',
 			address: 'Dirección',
-			addressPlace: 'Tánger, Marruecos',
+			addressPlace: 'Aouama, Bni Makada, Tánger',
 			addressCopy: 'La dirección detallada puede confirmarse al solicitar una visita.',
 			city: 'Ciudad',
 			cityValue: 'Tánger',
@@ -1459,7 +1452,7 @@ export const translations = {
 			drive: 'En coche',
 			plans: 'Planos',
 			video: 'Vídeo del proyecto',
-			videoIntro: 'Descubra Purple Pearl, una nueva promoción inmobiliaria situada en Al Aouama, Tánger.',
+			videoIntro: 'Descubra Purple Pearl, una nueva promoción inmobiliaria situada en Aouama, Tánger.',
 			videoDescription: 'El proyecto ofrece apartamentos modernos y luminosos, además de locales en venta, con espacios funcionales pensados para el confort diario. Gracias a su arquitectura contemporánea y a su ubicación estratégica cerca de los principales servicios, Purple Pearl representa una excelente oportunidad para vivir o invertir en Tánger.',
 			visit: 'Planificar una visita',
 			proximityWalk: [
@@ -1472,10 +1465,10 @@ export const translations = {
 			],
 			proximityDrive: [
 				['Centro de Tánger', '10–15 min'],
-				['Corniche', '12–15 min'],
-				['Estación TGV Tanger Ville', '10–15 min'],
-				['Grandes ejes viales', '2 min'],
-				['Marina Tanger', '15 min'],
+				['Paseo marítimo', '12–15 min'],
+				['Estación de alta velocidad Tanger Ville', '10–15 min'],
+				['Principales vías de acceso', '2 min'],
+				['Marina de Tánger', '15 min'],
 				['Aeropuerto Ibn Battouta', '20–25 min'],
 			],
 			planLabels: {
@@ -1509,7 +1502,8 @@ const interpolate = (value: string, params?: Record<string, string | number>) =>
 
 export const translate = (language: LanguageCode, key: string, fallback = '', params?: Record<string, string | number>) => {
 	const value = nestedValue(translations[language] as TranslationValue, key) ?? nestedValue(translations[defaultLanguage] as TranslationValue, key);
-	return typeof value === 'string' ? interpolate(value, params) : fallback;
+	const text=typeof value === 'string' ? interpolate(value, params) : fallback;
+	return language==='fr'?text.replace(/ (?=[!?;:])/g,'\u00a0'):text;
 };
 
 const localizedTuple = (items: Record<LanguageCode, Record<string, readonly unknown[]>>, language: LanguageCode, key: string) => items[language][key] ?? items[defaultLanguage][key];
@@ -1549,24 +1543,38 @@ export const localizeContact = (language: LanguageCode, contact: SiteContact): S
 });
 
 const localizeFloorValue = (language: LanguageCode, value: string) => {
-	const floorNumber = value.match(/(?:ETAGE|Etage)\s*(\d+)/i)?.[1];
+	const floorNumber = Number(value.match(/[EÉ]tage\s*(\d+)/i)?.[1]);
 	if (floorNumber) {
-		return textMap(language, { ar: `الطابق ${floorNumber}`, en: `Floor ${floorNumber}`, es: `Planta ${floorNumber}` }, value);
+		return textMap(language, { ar: `الطابق ${floorNumber}`, en: `Floor ${floorNumber}`, es: `Planta ${floorNumber}` }, 'Étage '+floorNumber);
 	}
 	return value
 		.replace(/^RDC\s*/i, textMap(language, { ar: 'الطابق الأرضي ', en: 'Ground floor ', es: 'Planta baja ' }, 'RDC '))
 		.replace(/\svendu$/i, textMap(language, { ar: ' مباع', en: ' sold', es: ' vendido' }, ' vendu'));
 };
 
-const localizeNumberMarker = (language: LanguageCode, value: string) => value.replace(/N°\s*/g, textMap(language, { ar: 'رقم ', en: 'No. ', es: 'N.º ' }, 'N°'));
+const localizeNumberMarker = (language: LanguageCode, value: string) => value.replace(/N°\s*/g, textMap(language, { ar: 'رقم ', en: 'No. ', es: 'N.º ' }, 'N° '));
 
 const localizePhotoText = (language: LanguageCode, value: string) => {
-	const replacements: Array<[RegExp, string]> = [
+	const l=copyFor(language);
+	value=value.replace(/Vue (sur la Méditerranée )?depuis l['’]appartement ([^ ]+)/g,(_,sea,name)=>l('Vue '+(sea??'')+'depuis l’appartement '+name,(sea?'Mediterranean view':'View')+' from '+name+' apartment','Vista '+(sea?'al Mediterráneo ':'')+'desde el apartamento '+name,'إطلالة '+(sea?'على البحر الأبيض المتوسط ':'')+'من شقة '+name));
+	const replacements: Array<[RegExp,string]> = [
+		[/Hall de la résidence/g,l('Hall de la résidence','Residence lobby','Vestíbulo de la residencia','بهو الإقامة')],
+		[/Porte /g,l('Porte ','Front door ','Puerta de entrada ','باب ')],
+		[/Chambre parentale/g,l('Chambre parentale','Main bedroom','Dormitorio principal','غرفة النوم الرئيسية')],
+		[/Toilette parentale/g,l('Toilette parentale','En suite bathroom','Baño privado','حمام خاص')],
+		[/Salle de bain/g,l('Salle de bain','Bathroom','Baño','حمام')],
+		[/Deuxième toilette/g,l('Deuxième toilette','Second bathroom','Segundo baño','الحمام الثاني')],
+		[/Terrasse/g,l('Terrasse','Terrace','Terraza','تراس')],
+		[/Balcon de la chambre/g,l('Balcon de la chambre','Bedroom balcony','Balcón del dormitorio','شرفة الغرفة')],
+		[/Balcon de la cuisine/g,l('Balcon de la cuisine','Kitchen balcony','Balcón de la cocina','شرفة المطبخ')],
+		[/Local /g,l('Local ','Retail unit ','Local ','محل ')],
+
 		[/Salle à manger/g, textMap(language, { ar: 'غرفة الطعام', en: 'Dining area', es: 'Comedor' }, 'Salle à manger')],
 		[/Meuble TV/g, textMap(language, { ar: 'خزانة التلفاز', en: 'TV unit', es: 'Mueble TV' }, 'Meuble TV')],
 		[/Coffre-fort/g, textMap(language, { ar: 'خزنة', en: 'Safe', es: 'Caja fuerte' }, 'Coffre-fort')],
 		[/Balcon chambre/g, textMap(language, { ar: 'شرفة الغرفة', en: 'Bedroom balcony', es: 'Balcón del dormitorio' }, 'Balcon chambre')],
 		[/Balcon cuisine/g, textMap(language, { ar: 'شرفة المطبخ', en: 'Kitchen balcony', es: 'Balcón de la cocina' }, 'Balcon cuisine')],
+		[/Balcon/g,l('Balcon','Balcony','Balcón','شرفة')],
 		[/Séjour/g, textMap(language, { ar: 'فضاء الجلوس', en: 'Living area', es: 'Sala de estar' }, 'Séjour')],
 		[/Salon/g, textMap(language, { ar: 'الصالون', en: 'Living room', es: 'Salón' }, 'Salon')],
 		[/Chambre/g, textMap(language, { ar: 'غرفة', en: 'Bedroom', es: 'Dormitorio' }, 'Chambre')],
@@ -1615,7 +1623,8 @@ const localizePropertyTitle = (language: LanguageCode, property: Property) => {
 		return textMap(language, { ar: 'شقة City Center Ra1 رقم B', en: 'City Center Ra1 Apartment No. B', es: 'Apartamento City Center Ra1 N.º B' }, value);
 	}
 
-	return language === 'fr' ? value : localizeNumberMarker(language, value);
+	const block=copyFor(language)('BLOC','BLOCK','BLOQUE','العمارة');
+	return localizeNumberMarker(language,value.replace('BLOC',block));
 };
 
 const localizePropertyTag = (language: LanguageCode, property: Property) => {
@@ -1626,82 +1635,82 @@ const localizePropertyTag = (language: LanguageCode, property: Property) => {
 		return `${property.district} · ${translate(language, 'listing.tags.apartmentForSale')}`;
 	}
 	return property.tag
-		.replace(/Etage\s*(\d+)/i, textMap(language, { ar: 'الطابق $1', en: 'Floor $1', es: 'Planta $1' }, 'Etage $1'))
-			.replace(/N°\s*/g, textMap(language, { ar: 'رقم ', en: 'No. ', es: 'N.º ' }, 'N°'));
+		.replace(/Etage\s*0*(\d+)/i, textMap(language, { ar: 'الطابق $1', en: 'Floor $1', es: 'Planta $1' }, 'Etage $1'))
+			.replace(/N°\s*/g, textMap(language, { ar: 'رقم ', en: 'No. ', es: 'N.º ' }, 'N° '));
 };
 
 const propertyDescriptionOverrides: Record<string, Partial<Record<LanguageCode, string>>> = {
 	'MARINA BLOC B · N°302': {
-		fr: "Offrez-vous une adresse privilégiée à Tanger Marina Bay. Spacieux et baigné de lumière, cet appartement bénéficie d’une superbe vue sur la Méditerranée. Une belle occasion de concrétiser votre projet immobilier, pour y vivre, investir ou séjourner à Tanger.",
-		en: "Enjoy a prime address at Tangier Marina Bay. Spacious and filled with light, this apartment offers a superb view of the Mediterranean. A wonderful opportunity to bring your property plans to life, whether to live, invest or stay in Tangier.",
-		ar: "اختر عنواناً مميزاً في طنجة مارينا باي. تتميز هذه الشقة بمساحتها الواسعة وإضاءتها الطبيعية، وتتمتع بإطلالة رائعة على البحر الأبيض المتوسط. فرصة جميلة لتحقيق مشروعك العقاري، سواء للسكن أو الاستثمار أو الإقامة في طنجة.",
-		es: "Disfrute de una dirección privilegiada en Tánger Marina Bay. Amplio y lleno de luz, este apartamento ofrece unas magníficas vistas al Mediterráneo. Una excelente oportunidad para hacer realidad su proyecto inmobiliario, ya sea para vivir, invertir o alojarse en Tánger.",
+		fr: "Offrez-vous une adresse privilégiée à Tanja Marina Bay. Spacieux et baigné de lumière, cet appartement bénéficie d’une superbe vue sur la Méditerranée. Une belle occasion de concrétiser votre projet immobilier, pour y vivre, investir ou séjourner à Tanger.",
+		en: "Enjoy a prime address at Tanja Marina Bay. Spacious and filled with light, this apartment offers a superb view of the Mediterranean. A wonderful opportunity to bring your property plans to life, whether to live, invest or stay in Tangier.",
+		ar: "اختر عنوانا مميزا في طنجة مارينا باي. تتميز هذه الشقة بمساحتها الواسعة وإضاءتها الطبيعية، وتتمتع بإطلالة رائعة على البحر الأبيض المتوسط. فرصة جميلة لتحقيق مشروعك العقاري، سواء للسكن أو الاستثمار أو الإقامة في طنجة.",
+		es: "Disfrute de una dirección privilegiada en Tanja Marina Bay. Amplio y lleno de luz, este apartamento ofrece unas magníficas vistas al Mediterráneo. Una excelente oportunidad para hacer realidad su proyecto inmobiliario, ya sea para vivir, invertir o alojarse en Tánger.",
 	},
 	'MARINA BLOC B · N°303': {
-		fr: "À Tanger Marina Bay, cet appartement séduit par ses beaux volumes, sa luminosité et sa magnifique vue sur la Méditerranée. Un cadre idéal pour s’installer à Tanger ou profiter d’une résidence secondaire face à la mer.",
-		en: "At Tangier Marina Bay, this apartment charms with its generous spaces, natural light and magnificent view of the Mediterranean. An ideal setting to settle in Tangier or enjoy a second home overlooking the sea.",
-		ar: "في طنجة مارينا باي، تأسر هذه الشقة الأنظار بمساحاتها الرحبة وإضاءتها الطبيعية وإطلالتها الرائعة على البحر الأبيض المتوسط. بيئة مثالية للاستقرار في طنجة أو للاستمتاع بمسكن ثانٍ أمام البحر.",
-		es: "En Tánger Marina Bay, este apartamento cautiva por sus amplios espacios, su luminosidad y sus magníficas vistas al Mediterráneo. Un entorno ideal para instalarse en Tánger o disfrutar de una segunda residencia frente al mar.",
+		fr: "À Tanja Marina Bay, cet appartement séduit par ses beaux volumes, sa luminosité et sa magnifique vue sur la Méditerranée. Un cadre idéal pour s’installer à Tanger ou profiter d’une résidence secondaire face à la mer.",
+		en: "At Tanja Marina Bay, this apartment charms with its generous spaces, natural light and magnificent view of the Mediterranean. An ideal setting to settle in Tangier or enjoy a second home overlooking the sea.",
+		ar: "في طنجة مارينا باي، تأسر هذه الشقة الأنظار بمساحاتها الرحبة وإضاءتها الطبيعية وإطلالتها الرائعة على البحر الأبيض المتوسط. بيئة مثالية للاستقرار في طنجة أو للاستمتاع بمسكن ثان أمام البحر.",
+		es: "En Tanja Marina Bay, este apartamento cautiva por sus amplios espacios, su luminosidad y sus magníficas vistas al Mediterráneo. Un entorno ideal para instalarse en Tánger o disfrutar de una segunda residencia frente al mar.",
 	},
 	'MARINA BLOC B · N°306': {
-		fr: "Découvrez cet appartement spacieux et lumineux situé à Tanger Marina Bay. Sa vue exceptionnelle sur la Méditerranée et son emplacement privilégié en font une belle opportunité pour une résidence principale, un investissement ou un pied-à-terre à Tanger.",
-		en: "Discover this spacious, bright apartment at Tangier Marina Bay. Its exceptional view of the Mediterranean and prime location make it a wonderful opportunity for a main residence, an investment or a second home in Tangier.",
+		fr: "Découvrez cet appartement spacieux et lumineux situé à Tanja Marina Bay. Sa vue exceptionnelle sur la Méditerranée et son emplacement privilégié en font une belle opportunité pour une résidence principale, un investissement ou un pied-à-terre à Tanger.",
+		en: "Discover this spacious, bright apartment at Tanja Marina Bay. Its exceptional view of the Mediterranean and prime location make it a wonderful opportunity for a main residence, an investment or a second home in Tangier.",
 		ar: "اكتشف هذه الشقة الواسعة والمضيئة في طنجة مارينا باي. إطلالتها الاستثنائية على البحر الأبيض المتوسط وموقعها المميز يجعلان منها فرصة جميلة للسكن الرئيسي أو الاستثمار أو لامتلاك مسكن للإقامة أثناء زياراتك إلى طنجة.",
-		es: "Descubra este apartamento amplio y luminoso en Tánger Marina Bay. Sus excepcionales vistas al Mediterráneo y su ubicación privilegiada lo convierten en una excelente oportunidad como residencia principal, inversión o vivienda para sus estancias en Tánger.",
+		es: "Descubra este apartamento amplio y luminoso en Tanja Marina Bay. Sus excepcionales vistas al Mediterráneo y su ubicación privilegiada lo convierten en una excelente oportunidad como residencia principal, inversión o vivienda para sus estancias en Tánger.",
 	},
 	'HILTON N° 1': {
-		fr: "Découvrez cet appartement d’exception situé à Hilton Résidence à Tanger. Offrant une vue imprenable sur la Méditerranée, un cadre sécurisé et une ambiance calme et luxueuse, ce bien représente une opportunité idéale pour un investissement de qualité ou une résidence élégante au cœur de la ville. Le parking est inclus dans le prix de vente.",
+		fr: "Découvrez cet appartement d’exception situé dans la résidence Hilton à Tanger. Offrant une vue imprenable sur la Méditerranée, un cadre sécurisé et une ambiance calme et luxueuse, ce bien représente une opportunité idéale pour un investissement de qualité ou une résidence élégante au cœur de la ville. Le parking est inclus dans le prix de vente.",
 		en: "Discover this exceptional apartment at Hilton Residence in Tangier. With breathtaking Mediterranean views, a secure setting and a calm, luxurious atmosphere, this property offers an ideal opportunity for a quality investment or an elegant home in the heart of the city. Parking is included in the sale price.",
 		ar: "اكتشف هذه الشقة الاستثنائية في إقامة Hilton بطنجة. تتمتع بإطلالة خلابة على البحر الأبيض المتوسط، وبيئة آمنة وأجواء هادئة وفاخرة، مما يجعلها فرصة مثالية لاستثمار عالي الجودة أو لإقامة أنيقة في قلب المدينة. موقف السيارات مشمول في سعر البيع.",
-		es: "Descubra este apartamento excepcional en Hilton Residencia, en Tánger. Con impresionantes vistas al Mediterráneo, un entorno seguro y un ambiente tranquilo y lujoso, esta propiedad representa una oportunidad ideal para una inversión de calidad o una residencia elegante en el corazón de la ciudad. El aparcamiento está incluido en el precio de venta.",
+		es: "Descubra este apartamento excepcional en Residencia Hilton, en Tánger. Con impresionantes vistas al Mediterráneo, un entorno seguro y un ambiente tranquilo y lujoso, esta propiedad representa una oportunidad ideal para una inversión de calidad o una residencia elegante en el corazón de la ciudad. El aparcamiento está incluido en el precio de venta.",
 	},
 	'HILTON · N°03': {
 		fr: 'À vendre, superbe appartement situé au 10ᵉ étage de la résidence Hilton, l’une des adresses les plus prestigieuses de Tanger. Offrant une vue panoramique exceptionnelle sur la Méditerranée, ce bien bénéficie d’un environnement sécurisé et d’un cadre élégant. Il constitue une excellente opportunité pour y vivre ou réaliser un investissement immobilier de qualité.',
 		ar: 'للبيع، شقة رائعة تقع في الطابق العاشر من إقامة Hilton، إحدى أرقى العناوين في طنجة. تتمتع بإطلالة بانورامية استثنائية على البحر الأبيض المتوسط، ضمن بيئة آمنة وإطار أنيق. وتشكل فرصة ممتازة للسكن أو لإنجاز استثمار عقاري عالي الجودة.',
-		en: 'For sale, a superb apartment on the 10th floor of the Hilton residence, one of Tangier’s most prestigious addresses. With an exceptional panoramic view of the Mediterranean, the property offers a secure environment and elegant setting. It is an excellent opportunity for a home or a high-quality real estate investment.',
+		en: 'For sale, a superb apartment on the 10th floor of the Hilton Residence, one of Tangier’s most prestigious addresses. With an exceptional panoramic view of the Mediterranean, the property offers a secure environment and elegant setting. It is an excellent opportunity for a home or a high-quality real estate investment.',
 		es: 'En venta, magnífico apartamento situado en la 10.ª planta de la residencia Hilton, una de las direcciones más prestigiosas de Tánger. Con una excepcional vista panorámica al Mediterráneo, la propiedad disfruta de un entorno seguro y un marco elegante. Es una excelente oportunidad para vivir o realizar una inversión inmobiliaria de calidad.',
 	},
 	'Appartement Hilton N°05': {
-		fr: "Profitez d’un séjour élégant dans cet appartement situé au sein de l’hôtel Hilton à Tanger. Avec sa vue imprenable sur la Méditerranée, son cadre sécurisé et son ambiance calme et luxueuse, il offre l’endroit idéal pour se détendre et vivre pleinement vos vacances.",
-		ar: 'استمتع بإقامة أنيقة في هذه الشقة الواقعة داخل فندق Hilton في طنجة. بإطلالتها الجميلة على البحر الأبيض المتوسط، وإطارها الآمن وأجوائها الهادئة والراقية، توفر مكانا مثاليا للاسترخاء والاستمتاع بعطلتك.',
-		en: 'Enjoy an elegant stay in this apartment within the Hilton hotel in Tangier. With its beautiful Mediterranean view, secure setting and calm refined atmosphere, it is an ideal place to relax and enjoy your holiday.',
-		es: 'Disfrute de una estancia elegante en este apartamento situado dentro del hotel Hilton en Tánger. Con su hermosa vista al Mediterráneo, su entorno seguro y su ambiente tranquilo y cuidado, ofrece el lugar ideal para relajarse y disfrutar de sus vacaciones.',
+		fr: "Profitez d’un séjour élégant dans cet appartement situé au sein de la résidence Hilton à Tanger. Avec sa vue imprenable sur la Méditerranée, son cadre sécurisé et son ambiance calme et luxueuse, il offre l’endroit idéal pour se détendre et vivre pleinement vos vacances.",
+		ar: 'استمتع بإقامة أنيقة في هذه الشقة الواقعة داخل إقامة Hilton في طنجة. بإطلالتها الجميلة على البحر الأبيض المتوسط، وإطارها الآمن وأجوائها الهادئة والراقية، توفر مكانا مثاليا للاسترخاء والاستمتاع بعطلتك.',
+		en: 'Enjoy an elegant stay in this apartment within the Hilton Residence in Tangier. With its beautiful Mediterranean view, secure setting and calm refined atmosphere, it is an ideal place to relax and enjoy your vacation.',
+		es: 'Disfrute de una estancia elegante en este apartamento situado dentro de la Residencia Hilton en Tánger. Con su hermosa vista al Mediterráneo, su entorno seguro y su ambiente tranquilo y cuidado, ofrece el lugar ideal para relajarse y disfrutar de sus vacaciones.',
 	},
 	'Appartement Hilton N°11': {
-		fr: "Profitez d’un séjour raffiné dans cet appartement situé au sein de l’hôtel Hilton à Tanger. Offrant une vue exceptionnelle sur la Méditerranée, un cadre sécurisé et une atmosphère calme et élégante, il réunit toutes les conditions pour des vacances reposantes et mémorables.",
-		ar: 'استمتع بإقامة راقية في هذه الشقة الواقعة داخل فندق Hilton في طنجة. بفضل إطلالتها الاستثنائية على البحر الأبيض المتوسط، وإطارها الآمن وأجوائها الهادئة والأنيقة، توفر كل ما يلزم لعطلة مريحة ولا تنسى.',
-		en: 'Enjoy a refined stay in this apartment within the Hilton hotel in Tangier. With an exceptional Mediterranean view, a secure setting and a calm elegant atmosphere, it has everything needed for a relaxing and memorable holiday.',
-		es: 'Disfrute de una estancia refinada en este apartamento situado dentro del hotel Hilton en Tánger. Con una vista excepcional al Mediterráneo, un entorno seguro y un ambiente tranquilo y elegante, reúne todo lo necesario para unas vacaciones relajantes y memorables.',
+		fr: "Profitez d’un séjour raffiné dans cet appartement situé au sein de la résidence Hilton à Tanger. Offrant une vue exceptionnelle sur la Méditerranée, un cadre sécurisé et une atmosphère calme et élégante, il réunit toutes les conditions pour des vacances reposantes et mémorables.",
+		ar: 'استمتع بإقامة راقية في هذه الشقة الواقعة داخل إقامة Hilton في طنجة. بفضل إطلالتها الاستثنائية على البحر الأبيض المتوسط، وإطارها الآمن وأجوائها الهادئة والأنيقة، توفر كل ما يلزم لعطلة مريحة ولا تنسى.',
+		en: 'Enjoy a refined stay in this apartment within the Hilton Residence in Tangier. With an exceptional Mediterranean view, a secure setting and a calm elegant atmosphere, it has everything needed for a relaxing and memorable vacation.',
+		es: 'Disfrute de una estancia refinada en este apartamento situado dentro de la Residencia Hilton en Tánger. Con una vista excepcional al Mediterráneo, un entorno seguro y un ambiente tranquilo y elegante, reúne todo lo necesario para unas vacaciones relajantes y memorables.',
 	},
 	'Appartement Hilton N°13': {
-		fr: "Séjournez dans un appartement élégant au cœur de l’hôtel Hilton à Tanger, où confort, sécurité et tranquillité se rencontrent. Sa vue imprenable sur la Méditerranée et son ambiance luxueuse en font l’adresse idéale pour profiter pleinement de votre séjour.",
-		ar: 'أقم في شقة أنيقة داخل فندق Hilton في طنجة، حيث يجتمع الراحة والأمان والهدوء. بإطلالتها الرائعة على البحر الأبيض المتوسط وأجوائها الراقية، تعد عنوانا مثاليا للاستمتاع الكامل بإقامتك.',
-		en: 'Stay in an elegant apartment at the heart of the Hilton hotel in Tangier, where comfort, security and tranquillity come together. Its stunning Mediterranean view and refined atmosphere make it an ideal address for enjoying your stay.',
-		es: 'Alójese en un apartamento elegante en el corazón del hotel Hilton en Tánger, donde se combinan comodidad, seguridad y tranquilidad. Su vista impresionante al Mediterráneo y su ambiente cuidado lo convierten en una dirección ideal para disfrutar plenamente de su estancia.',
+		fr: "Séjournez dans un appartement élégant au cœur de la résidence Hilton à Tanger, où confort, sécurité et tranquillité se rencontrent. Sa vue imprenable sur la Méditerranée et son ambiance luxueuse en font l’adresse idéale pour profiter pleinement de votre séjour.",
+		ar: 'أقم في شقة أنيقة داخل إقامة Hilton في طنجة، حيث تجتمع الراحة والأمان والهدوء. بإطلالتها الرائعة على البحر الأبيض المتوسط وأجوائها الراقية، تعد عنوانا مثاليا للاستمتاع الكامل بإقامتك.',
+		en: 'Stay in an elegant apartment at the heart of the Hilton Residence in Tangier, where comfort, security and tranquility come together. Its stunning Mediterranean view and refined atmosphere make it an ideal address for enjoying your stay.',
+		es: 'Alójese en un apartamento elegante en el corazón de la Residencia Hilton en Tánger, donde se combinan comodidad, seguridad y tranquilidad. Su vista impresionante al Mediterráneo y su ambiente cuidado lo convierten en una dirección ideal para disfrutar plenamente de su estancia.',
 	},
 	'Appartement Hilton N°11 - Etage 12': {
-		fr: "Vivez une expérience unique dans cet appartement situé au sein de l’hôtel Hilton à Tanger. Entre vue panoramique sur la Méditerranée, environnement sécurisé et ambiance paisible, ce lieu vous invite à la détente dans un cadre chic et confortable.",
-		ar: 'عش تجربة مميزة في هذه الشقة الواقعة داخل فندق Hilton في طنجة. بين الإطلالة البانورامية على البحر الأبيض المتوسط، والبيئة الآمنة والأجواء الهادئة، يدعوك هذا المكان إلى الاسترخاء في إطار أنيق ومريح.',
-		en: 'Experience a unique stay in this apartment within the Hilton hotel in Tangier. With panoramic Mediterranean views, a secure environment and a peaceful atmosphere, it invites you to unwind in a chic and comfortable setting.',
-		es: 'Viva una experiencia única en este apartamento situado dentro del hotel Hilton en Tánger. Entre la vista panorámica al Mediterráneo, el entorno seguro y el ambiente tranquilo, este lugar invita a relajarse en un marco elegante y cómodo.',
+		fr: "Vivez une expérience unique dans cet appartement situé au sein de la résidence Hilton à Tanger. Entre vue panoramique sur la Méditerranée, environnement sécurisé et ambiance paisible, ce lieu vous invite à la détente dans un cadre chic et confortable.",
+		ar: 'عش تجربة مميزة في هذه الشقة الواقعة داخل إقامة Hilton في طنجة. بين الإطلالة البانورامية على البحر الأبيض المتوسط، والبيئة الآمنة والأجواء الهادئة، يدعوك هذا المكان إلى الاسترخاء في إطار أنيق ومريح.',
+		en: 'Experience a unique stay in this apartment within the Hilton Residence in Tangier. With panoramic Mediterranean views, a secure environment and a peaceful atmosphere, it invites you to unwind in a chic and comfortable setting.',
+		es: 'Viva una experiencia única en este apartamento situado dentro de la Residencia Hilton en Tánger. Entre la vista panorámica al Mediterráneo, el entorno seguro y el ambiente tranquilo, este lugar invita a relajarse en un marco elegante y cómodo.',
 	},
 	'Appartement City Center Ra1 N°B': {
 		fr: 'Situé en plein centre-ville de Tanger, à proximité de la gare TGV, cet appartement offre une vue sur la ville et un cadre confortable, idéal pour un séjour pratique et agréable.',
 		ar: 'تقع هذه الشقة في قلب وسط مدينة طنجة، بالقرب من محطة القطار فائق السرعة. توفر إطلالة على المدينة وإطارا مريحا، مثاليا لإقامة عملية وممتعة.',
-		en: 'Located in the heart of Tangier city center near the high-speed train station, this apartment offers city views and a comfortable setting, ideal for a practical and pleasant stay.',
+		en: 'Located in the heart of Tangier city center near Tanger Ville high-speed train station, this apartment offers city views and a comfortable setting, ideal for a practical and pleasant stay.',
 		es: 'Situado en pleno centro de Tánger, cerca de la estación de tren de alta velocidad, este apartamento ofrece vistas a la ciudad y un entorno cómodo, ideal para una estancia práctica y agradable.',
 	},
 	'HILTON · N°11': {
-		fr: "Découvrez cet appartement d’exception situé au sein de l’hôtel Hilton à Tanger. Offrant une vue imprenable sur la Méditerranée, un cadre sécurisé et une ambiance calme et luxueuse, ce bien représente une opportunité idéale pour un investissement de qualité ou une résidence élégante au cœur de la ville.",
-		ar: 'اكتشف هذه الشقة المميزة الواقعة داخل فندق Hilton في طنجة. بإطلالتها الرائعة على البحر الأبيض المتوسط، وإطارها الآمن وأجوائها الهادئة والراقية، تمثل فرصة مثالية لاستثمار نوعي أو إقامة أنيقة في قلب المدينة.',
-		en: 'Discover this exceptional apartment within the Hilton hotel in Tangier. With a stunning Mediterranean view, secure setting and calm refined atmosphere, it is an ideal opportunity for a quality investment or an elegant city residence.',
-		es: 'Descubra este apartamento excepcional situado dentro del hotel Hilton en Tánger. Con una vista impresionante al Mediterráneo, un entorno seguro y un ambiente tranquilo y cuidado, representa una oportunidad ideal para una inversión de calidad o una residencia elegante en el corazón de la ciudad.',
+		fr: "Découvrez cet appartement d’exception situé au sein de la résidence Hilton à Tanger. Offrant une vue imprenable sur la Méditerranée, un cadre sécurisé et une ambiance calme et luxueuse, ce bien représente une opportunité idéale pour un investissement de qualité ou une résidence élégante au cœur de la ville.",
+		ar: 'اكتشف هذه الشقة المميزة الواقعة داخل إقامة Hilton في طنجة. بإطلالتها الرائعة على البحر الأبيض المتوسط، وإطارها الآمن وأجوائها الهادئة والراقية، تمثل فرصة مثالية لاستثمار نوعي أو إقامة أنيقة في قلب المدينة.',
+		en: 'Discover this exceptional apartment within the Hilton Residence in Tangier. With a stunning Mediterranean view, secure setting and calm refined atmosphere, it is an ideal opportunity for a quality investment or an elegant city residence.',
+		es: 'Descubra este apartamento excepcional situado dentro de la Residencia Hilton en Tánger. Con una vista impresionante al Mediterráneo, un entorno seguro y un ambiente tranquilo y cuidado, representa una oportunidad ideal para una inversión de calidad o una residencia elegante en el corazón de la ciudad.',
 	},
 	'HILTON · N°13': {
-		fr: "À vendre, superbe appartement situé dans l’une des adresses les plus prestigieuses de Tanger, au sein de l’hôtel Hilton. Avec sa vue panoramique sur la Méditerranée, son environnement sécurisé et son cadre raffiné, ce bien allie confort, élégance et fort potentiel d’investissement.",
-		ar: 'للبيع، شقة رائعة تقع في أحد أكثر العناوين تميزا في طنجة، داخل فندق Hilton. تجمع هذه الشقة بين الراحة والأناقة وقيمة استثمارية قوية، بفضل إطلالتها البانورامية على البحر الأبيض المتوسط وبيئتها الآمنة وإطارها الراقي.',
-		en: 'For sale, a superb apartment in one of Tangier’s most prestigious addresses, within the Hilton hotel. With panoramic Mediterranean views, a secure environment and refined setting, it combines comfort, elegance and strong investment potential.',
-		es: 'En venta, magnífico apartamento situado en una de las direcciones más prestigiosas de Tánger, dentro del hotel Hilton. Con su vista panorámica al Mediterráneo, entorno seguro y marco refinado, combina comodidad, elegancia y gran potencial de inversión.',
+		fr: "À vendre, superbe appartement situé dans l’une des adresses les plus prestigieuses de Tanger, au sein de la résidence Hilton. Avec sa vue panoramique sur la Méditerranée, son environnement sécurisé et son cadre raffiné, ce bien allie confort, élégance et fort potentiel d’investissement.",
+		ar: 'للبيع، شقة رائعة تقع في أحد أكثر العناوين تميزا في طنجة، داخل إقامة Hilton. تجمع هذه الشقة بين الراحة والأناقة وقيمة استثمارية قوية، بفضل إطلالتها البانورامية على البحر الأبيض المتوسط وبيئتها الآمنة وإطارها الراقي.',
+		en: 'For sale, a superb apartment in one of Tangier’s most prestigious addresses, within the Hilton Residence. With panoramic Mediterranean views, a secure environment and refined setting, it combines comfort, elegance and strong investment potential.',
+		es: 'En venta, magnífico apartamento situado en una de las direcciones más prestigiosas de Tánger, dentro de la Residencia Hilton. Con su vista panorámica al Mediterráneo, entorno seguro y marco refinado, combina comodidad, elegancia y gran potencial de inversión.',
 	},
 };
 
@@ -1715,7 +1724,10 @@ const localizePropertyDescription = (language: LanguageCode, property: Property,
 };
 
 export const localizeProperty = (language: LanguageCode, property: Property): Property => {
-	const address = localizeAddressText(language, property.address);
+	if(property.lot) return localizeLot(property,property.lot,language);
+	const l=copyFor(language);
+	const rental=property.transaction==='rent'&&property.property_type==='apartment';
+	const address = localizeAddressText(language, property.address).replaceAll(', ',language==='ar'?'، ':', ');
 	const descriptionKey =
 		property.property_type === 'commercial'
 			? 'listing.descriptions.commercial'
@@ -1725,19 +1737,17 @@ export const localizeProperty = (language: LanguageCode, property: Property): Pr
 
 	return {
 		...property,
-		title: localizePropertyTitle(language, property),
-		tag: localizePropertyTag(language, property),
+		listingSlug: property.title,
+		title: localizeNumberMarker(language,localizePropertyTitle(language, property)).replace(/Etage 0?(\d+)/g,'Étage $1'),
+		tag: localizePropertyTag(language, property).replace(/Etage 0?(\d+)/g,'Étage $1'),
 		address,
-		description: localizePropertyDescription(language, property, address, descriptionKey),
+		description: property.is_sold ? address+' · '+translate(language,'listing.sold') : localizePropertyDescription(language, property, address, descriptionKey),
 		floor: localizeFloorValue(language, property.floor),
 		unit_number: localizeNumberMarker(language, property.unit_number),
 		project_label: localizeFloorValue(language, property.project_label),
-		surface_sold: localizeFloorValue(language, property.surface_sold),
-		price_note: property.price_note === 'Prix indiqué pour octobre 2026.'
-			? translate(language, 'listing.priceNoteOctober2026')
-			: property.price_note === 'Prix indiqué pour juillet.'
-				? translate(language, 'listing.priceNoteMonth')
-				: property.price_note,
+		surface_sold: localizeFloorValue(language, property.surface_sold).replace('m²',language==='ar'?'م²':'m²').replace(',',language==='en'?'.':','),
+		price:rental&&!property.is_sold?l('Tarif par nuit sur demande','Nightly rate on request','Tarifa por noche bajo consulta','ثمن الليلة عند الطلب'):rental?'':property.price,
+		price_note:rental?'':property.price_note,
 		cta_label: property.transaction === 'sale' ? translate(language, 'listing.requestPrice') : translate(language, 'listing.requestAvailability'),
 		photos: property.photos.map((photo) => localizePhoto(language, photo)),
 	};
@@ -1780,11 +1790,13 @@ const testimonialQuotes: Record<string, Partial<Record<LanguageCode, string>>> =
 			es: 'El apartamento es precioso, la ubicación es excelente y cercana a todos los servicios, y la atención de la Sra. Hajar fue muy amable y cortés.',
 		},
 		'Great place! Great location, very clean.': {
+			fr:'Superbe endroit ! Très bien situé et très propre.',
 			ar: 'مكان رائع! موقع ممتاز ونظيف جدا.',
 			en: 'Great place! Great location, very clean.',
 			es: 'Un lugar excelente. Muy buena ubicación y muy limpio.',
 		},
 		'Exceptionnel. I stayed for 7 days, it was worth the price, great place and stuff. Loved it and will return whenever I’m back in Tangier.': {
+			fr:'Exceptionnel. J’y ai passé sept jours et le séjour valait son prix. Le logement et le personnel étaient formidables. J’ai adoré et j’y reviendrai lors de mon prochain passage à Tanger.',
 			ar: 'استثنائي. أقمت لمدة 7 أيام وكان يستحق السعر، مكان رائع وخدمة جيدة. أحببته وسأعود إليه كلما رجعت إلى طنجة.',
 			en: 'Exceptional. I stayed for 7 days; it was worth the price, a great place and good service. I loved it and will return whenever I’m back in Tangier.',
 			es: 'Excepcional. Me alojé 7 días; valió la pena por el precio, un lugar excelente y buen servicio. Me encantó y volveré cuando regrese a Tánger.',
@@ -1806,8 +1818,8 @@ const localizeTestimonialDetails = (language: LanguageCode, value: string) => {
 		février: { ar: 'فبراير', en: 'February', es: 'febrero' },
 		juillet: { ar: 'يوليوز', en: 'July', es: 'julio' },
 		août: { ar: 'غشت', en: 'August', es: 'agosto' },
-		novembre: { ar: 'نوفمبر', en: 'November', es: 'noviembre' },
-		décembre: { ar: 'ديسمبر', en: 'December', es: 'diciembre' },
+		novembre: { ar: 'نونبر', en: 'November', es: 'noviembre' },
+		décembre: { ar: 'دجنبر', en: 'December', es: 'diciembre' },
 	};
 	const guestMap: Record<string, Partial<Record<LanguageCode, string>>> = {
 		Couple: { ar: 'زوجان', en: 'Couple', es: 'Pareja' },
@@ -1817,10 +1829,10 @@ const localizeTestimonialDetails = (language: LanguageCode, value: string) => {
 
 	let result = value
 		.replace(/Appartement Hilton (\d+) Chambre(s?)/g, (_, count) =>
-			textMap(language, { ar: `شقة Hilton - ${count} غرفة`, en: `Hilton Apartment - ${count} bedroom${Number(count) > 1 ? 's' : ''}`, es: `Apartamento Hilton - ${count} dormitorio${Number(count) > 1 ? 's' : ''}` }, `Appartement Hilton ${count} Chambre`),
+			textMap(language, { ar: `شقة Hilton - ${Number(count)===2?'غرفتان':'غرفة واحدة'}`, en: `Hilton Apartment - ${count} bedroom${Number(count) > 1 ? 's' : ''}`, es: `Apartamento Hilton - ${count} dormitorio${Number(count) > 1 ? 's' : ''}` }, `Appartement Hilton ${count} chambre${Number(count)>1?'s':''}`),
 		)
-		.replace(/Apartment in City Center Tangier/g, textMap(language, { ar: 'شقة في City Center Tanger', en: 'Apartment in City Center Tangier', es: 'Apartamento en City Center Tangier' }, 'Apartment in City Center Tangier'))
-		.replace(/(\d+) nuits/g, (_, count) => textMap(language, { ar: `${count} ليال`, en: `${count} nights`, es: `${count} noches` }, `${count} nuits`));
+		.replace(/Apartment in City Center Tangier/g, textMap(language, { ar: 'شقة في City Center Tangier', en: 'Apartment in City Center Tangier', es: 'Apartamento en City Center Tangier' }, 'Appartement au centre-ville de Tanger'))
+		.replace(/(\d+) nuits/g, (_, count) => textMap(language, { ar: `${Number(count)===2?'ليلتان':count+' ليال'}`, en: `${count} nights`, es: `${count} noches` }, `${count} nuits`));
 
 	Object.entries(countryMap).forEach(([source, values]) => {
 		result = result.replaceAll(source, textMap(language, values, source));
@@ -1831,12 +1843,12 @@ const localizeTestimonialDetails = (language: LanguageCode, value: string) => {
 	Object.entries(guestMap).forEach(([source, values]) => {
 		result = result.replaceAll(source, textMap(language, values, source));
 	});
-	return result;
+	return language==='ar'?result.replaceAll(',', '،'):result;
 };
 
 export const localizeTestimonial = (language: LanguageCode, testimonial: Testimonial): Testimonial => ({
 	...testimonial,
-	quote: textMap(language, testimonialQuotes[testimonial.quote] ?? {}, testimonial.quote),
+	quote: textMap(language, testimonialQuotes[testimonial.quote] ?? {}, testimonial.quote).replace('100%',language==='fr'?'100 %':'100%'),
 	details: localizeTestimonialDetails(language, testimonial.details),
 });
 
@@ -1858,6 +1870,9 @@ export const localizedPageTitle = (language: LanguageCode, pathname: string) => 
 
 const purplePlanTitles: Record<LanguageCode, Record<string, { button: string; title: string; description: string; image3dTitle?: string; image3dSecondaryTitle?: string }>> = {
 	fr: {
+		facade:{button:'Façade',title:'',description:'',image3dTitle:'Vue 3D',image3dSecondaryTitle:'Vue 3D'},
+		'plan-coupe':{button:'Plan de coupe',title:'Plan de coupe',description:''},
+		'plan-sous-sol':{button:'Plan du sous-sol',title:'Plan du sous-sol',description:''},
 		'plan-rdc-bas-magasins': { button: 'RDC bas : magasins', title: 'RDC bas : magasins', description: 'Plan RDC bas avec magasins.' },
 	},
 	ar: {
@@ -1885,7 +1900,7 @@ const purplePlanTitles: Record<LanguageCode, Record<string, { button: string; ti
 		'plan-coupe': { button: 'Plano de corte', title: 'Plano de corte', description: 'Corte arquitectónico del proyecto Purple Pearl.' },
 		'plan-sous-sol': { button: 'Plano del sótano', title: 'Plano del sótano', description: 'Plano del sótano del proyecto Purple Pearl.' },
 		'plan-rdc-bas-magasins': { button: 'Planta baja inferior: locales', title: 'Planta baja inferior: locales', description: 'Plano de la planta baja inferior con locales.' },
-		'plan-rdc-haut-app-mezzanine': { button: 'Planta baja superior: apartamento + entrepiso', title: 'Planta baja superior: apartamento + entrepiso', description: 'Plano de la planta baja superior: apartamento + entrepiso.' },
+		'plan-rdc-haut-app-mezzanine': { button: 'Planta baja superior: apartamento + entreplanta', title: 'Planta baja superior: apartamento + entreplanta', description: 'Plano de la planta baja superior: apartamento + entreplanta.' },
 		'plans-etages-1-2-3-4': { button: 'Plantas 1, 2, 3 y 4', title: 'Plantas 1, 2, 3 y 4', description: 'Planos de las plantas 1, 2, 3 y 4.' },
 		'plan-1er-retrait': { button: '1er retranqueo', title: '1er retranqueo', description: 'Plano del 1er retranqueo.' },
 		'plan-2eme-retrait': { button: '2º retranqueo', title: '2º retranqueo', description: 'Plano del 2º retranqueo.' },
@@ -1901,7 +1916,10 @@ export const localizePurplePlan = (language: LanguageCode, plan: PurplePearlPlan
 		button_label: localized?.button ?? plan.button_label,
 		title: localized?.title ?? plan.title,
 		description: localized?.description ?? plan.description,
-		image_3d_title: localized?.image3dTitle ?? plan3dLabel,
-		image_3d_secondary_title: localized?.image3dSecondaryTitle ?? secondary3dLabel,
+		alt_text:localized?.button??plan.alt_text,
+		image_3d_title: (localized?.image3dTitle ?? plan3dLabel)+(plan.image_3d_secondary?' 1':''),
+		image_3d_alt_text:(localized?.button??plan.button_label)+' · '+(localized?.image3dTitle??plan3dLabel)+' 1',
+		image_3d_secondary_title: (localized?.image3dSecondaryTitle ?? secondary3dLabel)+' 2',
+		image_3d_secondary_alt_text:(localized?.button??plan.button_label)+' · '+(localized?.image3dSecondaryTitle??secondary3dLabel)+' 2',
 	};
 };

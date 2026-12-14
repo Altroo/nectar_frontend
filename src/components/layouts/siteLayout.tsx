@@ -1,20 +1,25 @@
 'use client';
 
 import { useState } from 'react';
-import { setLanguage, useTranslation } from '@/contexts/languageContext';
+import {localizedPath} from '@/utils/locale';
+import {PhoneLinks} from './phoneLinks';
+import {copyFor} from '@/data/purplePearl';
+import { useTranslation } from '@/contexts/languageContext';
 import { contactEmail, socialLinks } from '@/data/rawData';
-import { localizeContact, type LanguageCode } from '@/translations';
+import { localizeContact } from '@/translations';
 import type { SiteContact } from '@/types/siteTypes';
 
 export const LanguageSwitcher = ({ className = 'nectar-lang-switcher' }: { className?: string }) => {
-	const { language, languages, t } = useTranslation();
+	const { language, path, languages, t } = useTranslation();
 
 	return (
 		<div aria-label={t('nav.language')} className={className}>
 			{languages.map((item) => (
-				<button aria-pressed={item.code === language} className={item.code === language ? 'is-active active' : ''} data-lang={item.code} key={item.code} type="button" onClick={() => setLanguage(item.code as LanguageCode)}>
+				<a aria-current={item.code === language ? 'page':undefined} hrefLang={item.code} className={item.code === language ? 'is-active active' : ''} data-lang={item.code} key={item.code}
+					href={localizedPath(item.code,path)}
+					onClick={event=>{event.currentTarget.href=localizedPath(item.code,path)+window.location.search+window.location.hash}}>
 					{item.short}
-				</button>
+				</a>
 			))}
 		</div>
 	);
@@ -58,21 +63,21 @@ const WhatsAppIcon = () => (
 
 
 export const MainHeader = () => {
-	const { t } = useTranslation();
+	const { language,t } = useTranslation();
 	const [mobileOpen, setMobileOpen] = useState(false);
 	const closeMobileMenu = () => setMobileOpen(false);
 
 	return (
 		<>
 			<header className={`sunset-nav nectar-fixed-navbar${mobileOpen ? ' is-mobile-open' : ''}`}>
-				<a aria-label="Nectar immobilière" className="sunset-logo nectar-fixed-logo" href="/#agence" onClick={closeMobileMenu}>
+				<a aria-label="Nectar immobilière" className="sunset-logo nectar-fixed-logo" href={localizedPath(language,'/#agence')} onClick={closeMobileMenu}>
 					<img alt="Logo Nectar immobilière" className="nectar-logo-image" src="/assets/nectar-logo-navbar.png" />
 				</a>
 				<nav id="nectar-main-menu" aria-label={t('nav.main')} className={`sunset-menu nectar-fixed-menu${mobileOpen ? ' is-open' : ''}`}>
-					<a href="/#agence" onClick={closeMobileMenu}>
+					<a href={localizedPath(language,'/#agence')} onClick={closeMobileMenu}>
 						{t('nav.home')}
 					</a>
-					<a href="/#apropos" onClick={closeMobileMenu}>
+					<a href={localizedPath(language,'/#apropos')} onClick={closeMobileMenu}>
 						{t('nav.about')}
 					</a>
 					<div className="nectar-dropdown">
@@ -80,9 +85,10 @@ export const MainHeader = () => {
 							{t('nav.sale')} <span>⌄</span>
 						</button>
 						<div className="nectar-dropdown-menu">
-							<a href="/vente-appartement" onClick={closeMobileMenu}>
+							<a href={localizedPath(language,'/vente-appartement')} onClick={closeMobileMenu}>
 								{t('nav.apartment')}
 							</a>
+							<a href={localizedPath(language,'/vente-local')} onClick={closeMobileMenu}>{t('nav.commercial')}</a>
 						</div>
 					</div>
 					<div className="nectar-dropdown">
@@ -90,14 +96,11 @@ export const MainHeader = () => {
 							{t('nav.rent')} <span>⌄</span>
 						</button>
 						<div className="nectar-dropdown-menu">
-							<a href="/location-appartement" onClick={closeMobileMenu}>
+							<a href={localizedPath(language,'/location-appartement')} onClick={closeMobileMenu}>
 								{t('nav.apartment')}
 							</a>
-							<a href="/location-local" onClick={closeMobileMenu}>
+							<a href={localizedPath(language,'/location-local')} onClick={closeMobileMenu}>
 								{t('nav.commercial')}
-							</a>
-							<a href="/evenement" onClick={closeMobileMenu}>
-								{t('nav.event')}
 							</a>
 						</div>
 					</div>
@@ -106,15 +109,16 @@ export const MainHeader = () => {
 							{t('nav.promotion')} <span>⌄</span>
 						</button>
 						<div className="nectar-dropdown-menu">
-							<a href="/purple-pearl" onClick={closeMobileMenu}>
+							<a href={localizedPath(language,'/purple-pearl')} onClick={closeMobileMenu}>
 								Purple Pearl
 							</a>
 						</div>
 					</div>
-					<a href="/guide-tanger" onClick={closeMobileMenu}>
+					<a href={localizedPath(language,'/evenement')} onClick={closeMobileMenu}>{t('nav.event')}</a>
+					<a href={localizedPath(language,'/guide-tanger')} onClick={closeMobileMenu}>
 						{t('nav.guide')}
 					</a>
-					<a href="/#contact" onClick={closeMobileMenu}>
+					<a href={localizedPath(language,'/#contact')} onClick={closeMobileMenu}>
 						{t('nav.contact')}
 					</a>
 					<LanguageSwitcher />
@@ -130,7 +134,7 @@ export const MainHeader = () => {
 };
 
 export const PurpleHeader = () => {
-	const { t } = useTranslation();
+	const { language,t } = useTranslation();
 	const [mobileOpen, setMobileOpen] = useState(false);
 	const closeMobileMenu = () => setMobileOpen(false);
 
@@ -138,14 +142,14 @@ export const PurpleHeader = () => {
 		<>
 			<header className={`site-header${mobileOpen ? ' is-mobile-open' : ''}`}>
 				<div className="container nav-wrap">
-					<a className="brand" href="/" onClick={closeMobileMenu}>
+					<a className="brand" href={localizedPath(language,'/')} onClick={closeMobileMenu}>
 						<img src="/assets/nectar-logo-navbar.png" alt="Nectar immobilière" />
 					</a>
 					<nav id="purple-main-menu" className={`main-nav${mobileOpen ? ' is-open' : ''}`} aria-label={t('nav.main')}>
-						<a href="/" onClick={closeMobileMenu}>
+						<a href={localizedPath(language,'/')} onClick={closeMobileMenu}>
 							{t('nav.home')}
 						</a>
-						<a href="/#apropos" onClick={closeMobileMenu}>
+						<a href={localizedPath(language,'/#apropos')} onClick={closeMobileMenu}>
 							{t('nav.about')}
 						</a>
 						<div className="nectar-dropdown">
@@ -153,10 +157,10 @@ export const PurpleHeader = () => {
 								{t('nav.sale')} <span>⌄</span>
 							</button>
 							<div className="nectar-dropdown-menu">
-								<a href="/vente-appartement" onClick={closeMobileMenu}>
+								<a href={localizedPath(language,'/vente-appartement')} onClick={closeMobileMenu}>
 									{t('nav.apartment')}
 								</a>
-								<a href="/vente-local" onClick={closeMobileMenu}>
+								<a href={localizedPath(language,'/vente-local')} onClick={closeMobileMenu}>
 									{t('nav.commercial')}
 								</a>
 							</div>
@@ -166,14 +170,11 @@ export const PurpleHeader = () => {
 								{t('nav.rent')} <span>⌄</span>
 							</button>
 							<div className="nectar-dropdown-menu">
-								<a href="/location-appartement" onClick={closeMobileMenu}>
+								<a href={localizedPath(language,'/location-appartement')} onClick={closeMobileMenu}>
 									{t('nav.apartment')}
 								</a>
-								<a href="/location-local" onClick={closeMobileMenu}>
+								<a href={localizedPath(language,'/location-local')} onClick={closeMobileMenu}>
 									{t('nav.commercial')}
-								</a>
-								<a href="/evenement" onClick={closeMobileMenu}>
-									{t('nav.event')}
 								</a>
 							</div>
 						</div>
@@ -182,15 +183,16 @@ export const PurpleHeader = () => {
 								{t('nav.promotion')} <span>⌄</span>
 							</button>
 							<div className="nectar-dropdown-menu">
-								<a href="/purple-pearl" onClick={closeMobileMenu}>
+								<a href={localizedPath(language,'/purple-pearl')} onClick={closeMobileMenu}>
 									Purple Pearl
 								</a>
 							</div>
 						</div>
-						<a href="/guide-tanger" onClick={closeMobileMenu}>
+						<a href={localizedPath(language,'/evenement')} onClick={closeMobileMenu}>{t('nav.event')}</a>
+					<a href={localizedPath(language,'/guide-tanger')} onClick={closeMobileMenu}>
 							{t('nav.guide')}
 						</a>
-						<a href="/#contact" onClick={closeMobileMenu}>
+						<a href={localizedPath(language,'/#contact')} onClick={closeMobileMenu}>
 							{t('nav.contact')}
 						</a>
 						<LanguageSwitcher className="lang-switch" />
@@ -216,7 +218,7 @@ export const LinkedFooter = ({ contact }: { contact: SiteContact }) => {
 				<div className="nectar-linked-footer__inner">
 					<div className="nectar-linked-footer__grid">
 						<div className="nectar-linked-footer__brand">
-							<a href="/#agence">
+							<a href={localizedPath(language,'/#agence')}>
 								<strong>Nectar</strong>
 								<span>Immobilière</span>
 							</a>
@@ -224,27 +226,29 @@ export const LinkedFooter = ({ contact }: { contact: SiteContact }) => {
 						</div>
 						<div className="nectar-linked-footer__col">
 							<h4>{t('footer.navigation')}</h4>
-							<a href="/#agence">{t('nav.home')}</a>
-							<a href="/#apropos">{t('nav.about')}</a>
-							<a href="/#processus">{t('footer.process')}</a>
-							<a href="/guide-tanger">{t('nav.guide')}</a>
-							<a href="/#contact">{t('nav.contact')}</a>
+							<a href={localizedPath(language,'/#agence')}>{t('nav.home')}</a>
+							<a href={localizedPath(language,'/#apropos')}>{t('nav.about')}</a>
+							<a href={localizedPath(language,'/#processus')}>{t('footer.process')}</a>
+							<a href={localizedPath(language,'/guide-tanger')}>{t('nav.guide')}</a>
+							<a href={localizedPath(language,'/evenement')}>{t('nav.event')}</a>
+							<a href={localizedPath(language,'/#contact')}>{t('nav.contact')}</a>
 						</div>
 						<div className="nectar-linked-footer__col">
 							<h4>{t('footer.saleRent')}</h4>
-							<a href="/vente-appartement">{t('footer.saleApartments')}</a>
-							<a href="/location-appartement">{t('footer.rentApartments')}</a>
-							<a href="/location-local">{t('footer.rentCommercial')}</a>
+							<a href={localizedPath(language,'/vente-appartement')}>{t('footer.saleApartments')}</a>
+							<a href={localizedPath(language,'/vente-local')}>{copyFor(language)('Locaux à vendre','Retail units for sale','Locales en venta','محلات للبيع')}</a>
+							<a href={localizedPath(language,'/location-appartement')}>{t('footer.rentApartments')}</a>
+							<a href={localizedPath(language,'/location-local')}>{t('footer.rentCommercial')}</a>
 						</div>
 						<div className="nectar-linked-footer__col">
 							<h4>{t('footer.promotion')}</h4>
-							<a href="/purple-pearl">Purple Pearl</a>
-							<a href="/#contact">{t('footer.requestInfo')}</a>
+							<a href={localizedPath(language,'/purple-pearl')}>Purple Pearl</a>
+							<a href={localizedPath(language,'/#contact')}>{t('footer.requestInfo')}</a>
 						</div>
 						<div className="nectar-linked-footer__col">
 							<h4>{t('footer.contact')}</h4>
 							<p>{localizedContact.address}</p>
-							<p dir="ltr">{localizedContact.phone_display}</p>
+							<PhoneLinks contact={localizedContact}/>
 							<a dir="ltr" href={`mailto:${contactEmail}`}>
 								{contactEmail}
 							</a>
@@ -267,7 +271,7 @@ export const LinkedFooter = ({ contact }: { contact: SiteContact }) => {
 					<div className="nectar-linked-footer__bottom">
 						<span>{t('footer.rights')}</span>
 						<span>
-							<a href="/purple-pearl">{t('footer.promotionLink')}</a> · <a href="/#contact">{t('footer.contactUs')}</a>
+							<a href={localizedPath(language,'/purple-pearl')}>{t('footer.promotionLink')}</a> · <a href={localizedPath(language,'/#contact')}>{t('footer.contactUs')}</a>
 						</span>
 					</div>
 				</div>
@@ -287,7 +291,7 @@ export const PurplePearlFooter = ({ contact }: { contact: SiteContact }) => {
 				<div className="nectar-linked-footer__inner">
 					<div className="nectar-linked-footer__grid">
 						<div className="nectar-linked-footer__brand">
-							<a href="/purple-pearl">
+							<a href={localizedPath(language,'/purple-pearl')}>
 								<strong>Purple Pearl</strong>
 								<span>Tanger</span>
 							</a>
@@ -295,28 +299,30 @@ export const PurplePearlFooter = ({ contact }: { contact: SiteContact }) => {
 						</div>
 						<div className="nectar-linked-footer__col">
 							<h4>{t('footer.navigation')}</h4>
-							<a href="/">{t('nav.home')}</a>
-							<a href="/#apropos">{t('nav.about')}</a>
-							<a href="/guide-tanger">{t('nav.guide')}</a>
-							<a href="/#contact">{t('nav.contact')}</a>
+							<a href={localizedPath(language,'/')}>{t('nav.home')}</a>
+							<a href={localizedPath(language,'/#apropos')}>{t('nav.about')}</a>
+							<a href={localizedPath(language,'/guide-tanger')}>{t('nav.guide')}</a>
+							<a href={localizedPath(language,'/evenement')}>{t('nav.event')}</a>
+							<a href={localizedPath(language,'/#contact')}>{t('nav.contact')}</a>
 						</div>
 						<div className="nectar-linked-footer__col">
 							<h4>Purple Pearl</h4>
-							<a href="/purple-pearl#voir-projet">{t('footer.description')}</a>
-							<a href="/purple-pearl#adresse">{t('footer.address')}</a>
-							<a href="/purple-pearl#proximite">{t('footer.proximities')}</a>
-							<a href="/purple-pearl#plans">{t('footer.plans')}</a>
+							<a href={localizedPath(language,'/purple-pearl#voir-projet')}>{t('footer.description')}</a>
+							<a href={localizedPath(language,'/purple-pearl#adresse')}>{t('footer.address')}</a>
+							<a href={localizedPath(language,'/purple-pearl#proximite')}>{t('footer.proximities')}</a>
+							<a href={localizedPath(language,'/purple-pearl#plans')}>{t('footer.plans')}</a>
 						</div>
 						<div className="nectar-linked-footer__col">
 							<h4>{t('footer.saleRent')}</h4>
-							<a href="/vente-appartement">{t('footer.saleApartments')}</a>
-							<a href="/location-appartement">{t('footer.rentApartments')}</a>
-							<a href="/location-local">{t('footer.rentCommercial')}</a>
+							<a href={localizedPath(language,'/vente-appartement')}>{t('footer.saleApartments')}</a>
+							<a href={localizedPath(language,'/vente-local')}>{copyFor(language)('Locaux à vendre','Retail units for sale','Locales en venta','محلات للبيع')}</a>
+							<a href={localizedPath(language,'/location-appartement')}>{t('footer.rentApartments')}</a>
+							<a href={localizedPath(language,'/location-local')}>{t('footer.rentCommercial')}</a>
 						</div>
 						<div className="nectar-linked-footer__col">
 							<h4>{t('footer.contact')}</h4>
 							<p>{localizedContact.address}</p>
-							<p dir="ltr">{localizedContact.phone_display}</p>
+							<PhoneLinks contact={localizedContact}/>
 							<a dir="ltr" href={`mailto:${contactEmail}`}>
 								{contactEmail}
 							</a>
@@ -336,7 +342,7 @@ export const PurplePearlFooter = ({ contact }: { contact: SiteContact }) => {
 					<div className="nectar-linked-footer__bottom">
 						<span>{t('footer.purpleRights')}</span>
 						<span>
-							<a href="/purple-pearl#visite">{t('footer.visit')}</a> · <a href="/#contact">{t('footer.contactUs')}</a>
+							<a href={localizedPath(language,'/purple-pearl#visite')}>{t('footer.visit')}</a> · <a href={localizedPath(language,'/#contact')}>{t('footer.contactUs')}</a>
 						</span>
 					</div>
 				</div>

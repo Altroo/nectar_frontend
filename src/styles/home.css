@@ -224,7 +224,7 @@
   color:#493425 !important;
   padding:0 !important;
   margin:0 !important;
-  font-family:'Manrope', Arial, sans-serif !important;
+  font-family:'Manrope Variable', Arial, sans-serif !important;
 }
 
 .contact-photo-wrap{
@@ -312,7 +312,7 @@
   border-bottom:1px solid rgba(73,52,37,.22) !important;
   border-radius:0 !important;
   color:#493425 !important;
-  font-family:'Manrope', Arial, sans-serif !important;
+  font-family:'Manrope Variable', Arial, sans-serif !important;
   font-size:18px !important;
   font-weight:300 !important;
   line-height:1.4 !important;
@@ -522,7 +522,7 @@
   color:#fff !important;
   background:
     linear-gradient(90deg, rgba(25,22,19,.78) 0%, rgba(25,22,19,.46) 42%, rgba(25,22,19,.22) 100%),
-    url('/hero-tanger-sunset.png') center center / cover no-repeat !important;
+    url('/hero-tanger-sunset.webp') center center / cover no-repeat !important;
 }
 
 .hero-only-content{
@@ -688,7 +688,7 @@
 .sunset-menu{display:flex!important;align-items:center!important;gap:42px!important}
 .sunset-menu a,.sunset-top-btn{color:#fff!important;text-decoration:none!important;font-family:Arial,sans-serif!important;font-size:16px!important}
 .sunset-top-btn{border:1px solid rgba(255,255,255,.85)!important;border-radius:999px!important;padding:15px 30px!important;white-space:nowrap!important}
-.sunset-hero{position:relative!important;height:900px!important;min-height:900px!important;overflow:visible!important;color:#fff!important;background:linear-gradient(90deg,rgba(22,22,22,.76) 0%,rgba(22,22,22,.34) 48%,rgba(22,22,22,.12) 100%),url('/hero-tanger-sunset.png') center center/cover no-repeat!important}
+.sunset-hero{position:relative!important;height:900px!important;min-height:900px!important;overflow:visible!important;color:#fff!important;background:linear-gradient(90deg,rgba(22,22,22,.76) 0%,rgba(22,22,22,.34) 48%,rgba(22,22,22,.12) 100%),url('/hero-tanger-sunset.webp') center center/cover no-repeat!important}
 .sunset-content{position:relative!important;z-index:2!important;padding-left:95px!important;padding-top:300px!important;max-width:860px!important}
 .sunset-kicker{margin:0 0 23px!important;color:#E8BE96!important;font-family:Arial,sans-serif!important;font-size:25px!important;line-height:1.2!important}
 .sunset-hero h1{margin:0!important;color:#fff!important;font-family:Georgia,'Times New Roman',serif!important;font-size:92px!important;line-height:.95!important;letter-spacing:-.04em!important;font-weight:400!important;text-transform:none!important}
@@ -713,7 +713,7 @@
 .hero {
   background:
     linear-gradient(90deg, rgba(22,22,22,.70) 0%, rgba(22,22,22,.35) 48%, rgba(22,22,22,.12) 100%),
-    url('/hero-tanger-sunset.png') center center / cover no-repeat !important;
+    url('/hero-tanger-sunset.webp') center center / cover no-repeat !important;
 }
 
 .property-filters,
@@ -1316,7 +1316,7 @@ button[type="submit"]{
   background:#12100d;
   color:#F5F1E8;
   padding:58px clamp(30px,5vw,72px) 34px;
-  font-family:'Manrope', Arial, sans-serif;
+  font-family:'Manrope Variable', Arial, sans-serif;
 }
 
 .refined-footer a{
@@ -1506,7 +1506,7 @@ button[type="submit"]{
   background:#12100d !important;
   color:#F5F1E8 !important;
   padding:64px clamp(30px,5vw,72px) 34px !important;
-  font-family:'Manrope', Arial, sans-serif !important;
+  font-family:'Manrope Variable', Arial, sans-serif !important;
 }
 
 .nf-footer a{
@@ -1631,7 +1631,7 @@ button[type="submit"]{
   background:#2f2017 !important;
   color:#f5f1e8 !important;
   padding:72px clamp(28px,5vw,72px) 42px !important;
-  font-family:'Manrope', Arial, sans-serif !important;
+  font-family:'Manrope Variable', Arial, sans-serif !important;
 }
 
 .nectar-final-footer a{
@@ -1773,7 +1773,7 @@ button[type="submit"]{
   background:#2f2017 !important;
   color:#F5F1E8 !important;
   padding:48px clamp(28px,5vw,72px) 24px !important;
-  font-family:'Manrope', Arial, sans-serif !important;
+  font-family:'Manrope Variable', Arial, sans-serif !important;
 }
 
 .nectar-clean-footer a{
@@ -2376,7 +2376,7 @@ button[type="submit"]{
     linear-gradient(180deg, rgba(22,14,10,.20), rgba(22,14,10,.28)),
     radial-gradient(circle at 70% 18%, rgba(151,95,44,.34), transparent 28%),
     radial-gradient(circle at 57% 72%, rgba(124,74,40,.18), transparent 26%),
-    url('/hero-tanger-sunset.png') center/cover no-repeat !important;
+    url('/hero-tanger-sunset.webp') center/cover no-repeat !important;
   filter:blur(0px) saturate(.88) brightness(.52) !important;
   transform:scale(1.04) !important;
   z-index:-2 !important;
@@ -2760,7 +2760,7 @@ input[type="email"]::placeholder{
   background:#F5F5F3 !important;
   color:#493425 !important;
   padding:96px clamp(24px,6vw,92px) !important;
-  font-family:'Manrope', Arial, sans-serif !important;
+  font-family:'Manrope Variable', Arial, sans-serif !important;
 }
 
 .guide-section__inner{
@@ -2849,7 +2849,7 @@ input[type="email"]::placeholder{
 }
 
 .guide-card--cafe::before{
-  background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=90') !important;
+  background-image:url('/guide-photos/monuments/la-medina-de-tanger.webp') !important;
 }
 
 .guide-card__content{
@@ -2952,7 +2952,7 @@ input[type="email"]::placeholder{
 .hero{
   background:
     linear-gradient(90deg, rgba(22,22,22,.70) 0%, rgba(22,22,22,.35) 48%, rgba(22,22,22,.12) 100%),
-    url('/hero-tanger-sunset.png') center center / cover no-repeat !important;
+    url('/hero-tanger-sunset.webp') center center / cover no-repeat !important;
 }
 
 .stay-photo,
@@ -3043,7 +3043,7 @@ input[type="email"]::placeholder{
   background:#F5F5F3 !important;
   color:#493425 !important;
   padding:110px clamp(24px,6vw,92px) !important;
-  font-family:'Manrope', Arial, sans-serif !important;
+  font-family:'Manrope Variable', Arial, sans-serif !important;
 }
 
 .about-premium__inner{
@@ -3217,7 +3217,7 @@ input[type="email"]::placeholder{
   background:#F5F5F3 !important;
   color:#493425 !important;
   padding:96px clamp(24px,6vw,92px) !important;
-  font-family:'Manrope', Arial, sans-serif !important;
+  font-family:'Manrope Variable', Arial, sans-serif !important;
 }
 .services#service > .section-kicker,
 .services#service > h2,
@@ -3408,7 +3408,7 @@ input[type="email"]::placeholder{
   background:#2F2118 !important;
   color:#F5F5F3 !important;
   padding:34px clamp(24px,6vw,92px) !important;
-  font-family:'Manrope', Arial, sans-serif !important;
+  font-family:'Manrope Variable', Arial, sans-serif !important;
 }
 .key-stats-band__inner{
   max-width:1240px !important;
@@ -3447,7 +3447,7 @@ input[type="email"]::placeholder{
   background:#F5F5F3 !important;
   color:#493425 !important;
   padding:92px clamp(24px,6vw,92px) !important;
-  font-family:'Manrope', Arial, sans-serif !important;
+  font-family:'Manrope Variable', Arial, sans-serif !important;
 }
 .process-section{padding-top:30px !important;}
 .testimonials-section{padding-top:56px !important;}
@@ -3856,7 +3856,7 @@ input[type="email"]::placeholder{
 }
 
 /* Sections Vente integrees dans un seul fichier HTML */
-.sale-onepage-section{background:#F5F5F3;color:#493425;padding:96px clamp(24px,6vw,92px);font-family:'Manrope',Arial,sans-serif;}
+.sale-onepage-section{background:#F5F5F3;color:#493425;padding:96px clamp(24px,6vw,92px);font-family:'Manrope Variable',Arial,sans-serif;}
 .sale-onepage-section.alt{background:#EDE9E3;}
 .sale-onepage-inner{max-width:1240px;margin:0 auto;}
 .sale-onepage-head{display:grid;grid-template-columns:.34fr 1fr;gap:clamp(30px,6vw,78px);align-items:start;margin-bottom:38px;}
@@ -4268,7 +4268,7 @@ body{padding-top:0!important;}
   border:0!important;
   background:transparent!important;
   color:#F5F5F3!important;
-  font-family:'Manrope',Arial,sans-serif!important;
+  font-family:'Manrope Variable',Arial,sans-serif!important;
   font-size:15px!important;
   font-weight:600!important;
   line-height:1!important;
@@ -4647,7 +4647,7 @@ html, body{
       background:transparent !important;
       color:#493425 !important;
       padding:13px 24px !important;
-      font-family:'Manrope',Arial,sans-serif !important;
+      font-family:'Manrope Variable',Arial,sans-serif !important;
       font-size:12px !important;
       letter-spacing:.16em !important;
       text-transform:uppercase !important;
@@ -4688,7 +4688,7 @@ html, body{
       .process-filtered .process-tab{flex:1 !important;padding:12px 10px !important;font-size:11px !important;}
     }
 
-.purple-pearl-section{background:#2f2017;color:#F5F5F3;padding:95px clamp(24px,6vw,92px);font-family:Manrope,Arial,sans-serif;}
+.purple-pearl-section{background:#2f2017;color:#F5F5F3;padding:95px clamp(24px,6vw,92px);font-family:'Manrope Variable',Arial,sans-serif;}
 .purple-pearl-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:.34fr 1fr;gap:clamp(30px,6vw,78px);align-items:start;}
 .purple-pearl-kicker{color:#C7A982;font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding-top:10px;}
 .purple-pearl-content h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(46px,6vw,86px);line-height:.95;font-weight:400;letter-spacing:-.045em;color:#F5F5F3;}
@@ -4699,7 +4699,7 @@ html, body{
 
 .city-center-review-card footer span::before{content:'City Center · '; color:#C7A982;}
 
-.nectar-linked-footer{background:#241813;color:#F5F1E8;padding:62px clamp(24px,5vw,76px) 28px;margin:0;width:100%;box-sizing:border-box;font-family:Manrope,Arial,sans-serif}
+.nectar-linked-footer{background:#241813;color:#F5F1E8;padding:62px clamp(24px,5vw,76px) 28px;margin:0;width:100%;box-sizing:border-box;font-family:'Manrope Variable',Arial,sans-serif}
 .nectar-linked-footer a{color:inherit;text-decoration:none}
 .nectar-linked-footer__inner{max-width:1240px;margin:0 auto}
 .nectar-linked-footer__grid{display:grid;grid-template-columns:1.25fr .9fr .95fr .95fr 1.05fr;gap:38px;align-items:start}
@@ -4735,7 +4735,7 @@ html, body{
     margin-right:0!important;
     transform:none!important;
   }
-  .nectar-lang-switcher button{
+  .nectar-lang-switcher a{
     border:0!important;
     border-radius:999px!important;
     background:transparent!important;
@@ -4745,7 +4745,7 @@ html, body{
     padding:8px 9px!important;
     cursor:pointer!important;
   }
-  .nectar-lang-switcher button.is-active{background:#F5F0EA!important;color:#493425!important;}
+  .nectar-lang-switcher a.is-active{background:#F5F0EA!important;color:#493425!important;}
   html[dir="rtl"] body{direction:rtl!important;}
   html[dir="rtl"] .nectar-lang-switcher{left:auto!important;right:auto!important;margin-left:0!important;margin-right:14px!important;}
   html[dir="rtl"] input:not([dir="ltr"]), html[dir="rtl"] textarea:not([dir="ltr"]), html[dir="rtl"] select:not([dir="ltr"]){direction:rtl!important;text-align:right!important;} html[dir="rtl"] [dir="ltr"]{direction:ltr!important;text-align:left!important;unicode-bidi:isolate!important;}
@@ -4757,7 +4757,7 @@ html, body{
   footer .nectar-lang-switcher{display:none!important;}
   @media(max-width:980px){
     .nectar-lang-switcher{margin-left:8px!important;gap:3px!important;padding:4px!important;}
-    .nectar-lang-switcher button{font-size:10px!important;padding:7px 8px!important;}
+    .nectar-lang-switcher a{font-size:10px!important;padding:7px 8px!important;}
   }
   @media(max-width:640px){
     .nectar-lang-switcher{transform:none!important;position:static!important;margin:12px 0 0!important;width:max-content!important;}
@@ -4826,4 +4826,16 @@ html, body{
 .guide-card--data::before{
 	background-image:var(--guide-card-image) !important;
 	background-position:var(--guide-card-position, center) !important;
+}
+
+.sunset-search .sunset-search-btn{border:0;cursor:pointer;font-family:inherit}
+.sunset-search input:disabled{opacity:.75;cursor:default}
+.contact-photo-top .contact-photo-title{min-width:0}
+.contact-photo-top .contact-photo-title p{max-width:100%!important}
+.contact-photo-title h2{overflow-wrap:anywhere}
+.testimonials-section .nectar-section-head,.testimonials-section .testimonials-grid{padding-inline:clamp(22px,4vw,48px)!important;box-sizing:border-box!important}
+.guide-card.guide-card--medina::after{background:linear-gradient(#22150755,#221507ef)!important}
+@media(min-width:1101px) and (max-width:1280px){
+ .contact-photo-wrap .contact-photo-top,.contact-photo-wrap .contact-photo-body{grid-template-columns:minmax(0,1fr)!important;gap:36px!important}
+ .contact-photo-wrap .contact-photo-title h2{font-size:70px!important}
 }

@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
 	images: {
 		unoptimized: true,
 	},
+	async rewrites() {
+		return ['ar', 'en', 'es'].map((code) => ({ source: '/' + code + '/:path*', destination: '/:path*' }));
+	},
 	async headers() {
 		return [
 			{

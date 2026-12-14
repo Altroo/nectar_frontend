@@ -18,7 +18,7 @@ describe('EventPage', () => {
 	it('sorts and renders event ideas with their steps', () => {
 		render(<EventPage ideas={[fallbackEventIdeas[2], fallbackEventIdeas[0]]} contact={fallbackContent.contact} />);
 
-		expect(screen.getByText(fallbackEventIdeas[0].title)).toBeInTheDocument();
+		expect(screen.getByText('Décoration d’anniversaire')).toBeInTheDocument();
 		expect(screen.getByText(fallbackEventIdeas[0].bullet_points[0])).toBeInTheDocument();
 		expect(screen.getByText('event.steps.0')).toBeInTheDocument();
 	});

@@ -29,6 +29,17 @@ describe('website content route', () => {
 		await expect(response.json()).resolves.toEqual({ properties: [] });
 	});
 
+	it('removes legacy nightly prices without changing commercial categories', async () => {
+		const apartment = {
+			transaction: 'rent',
+			property_type: 'apartment',
+			price: '900 DH',
+			price_note: 'Prix indiqué pour octobre 2026.',
+		};
+		const shop = { transaction: 'rent', property_type: 'commercial', price_note: 'A' };
+		getApiMock.mockResolvedValue({ status: 200, data: { properties: [apartment, shop] } });
+		expect(await (await GET()).json()).toEqual({ properties: [{ ...apartment, price: '', price_note: '' }, shop] });
+	});
 	it('returns a gateway error when the API is unavailable', async () => {
 		allowAnyInstanceMock.mockImplementation(() => {
 			throw new Error('missing configuration');

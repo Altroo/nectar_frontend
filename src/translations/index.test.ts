@@ -47,3 +47,16 @@ describe('translations', () => {
 		expect(localizedPageTitle('fr', '/unknown')).toBe(localizedPageTitle('fr', '/'));
 	});
 });
+
+it('localizes photo captions and replaces expired prices across locales',()=>{
+	const p=fallbackContent.properties.find(row=>row.title.includes('302'))!;
+	expect(localizeProperty('fr',p).floor).toBe('Étage 3');
+	expect(localizeProperty('en',p).photos[0].alt_text).toBe('View from Marina apartment No. 302');
+	expect(localizeProperty('es',p).photos[0].alt_text).toContain('Vista desde el apartamento');
+	expect(localizeProperty('ar',p).photos[0].alt_text).toContain('إطلالة من شقة');
+	const rental={...fallbackContent.properties.find(row=>row.transaction==='rent')!,price:'900 DH',price_note:'Prix indiqué pour octobre 2026.'};
+	expect(localizeProperty('fr',rental)).toMatchObject({price:'Tarif par nuit sur demande',price_note:''});
+	for(const lang of ['en','es','ar'] as const){
+		expect(localizeProperty(lang,rental).price).not.toMatch(/900|DH|2026/);
+	}
+});

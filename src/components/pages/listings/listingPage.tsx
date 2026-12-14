@@ -3,13 +3,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { LinkedFooter, MainHeader } from '@/components/layouts/siteLayout';
 import { useTranslation } from '@/contexts/languageContext';
+import { commercialRentalCopies } from '@/data/rawData';
+import { copyFor, areaLabel, lotCopy } from '@/data/purplePearl';
+import { available, districtLabel, propertyPath, requestLink } from '@/utils/catalog';
+import { localizedPath } from '@/utils/locale';
 import { localizeProperty } from '@/translations';
 import type { GalleryImageVariant, ListingPageProps, Property, Transaction } from '@/types/siteTypes';
 import { readFavoriteIds, writeFavoriteIds } from '@/utils/favorites';
 
-const surfaceLabel = (surface: number | null) => (surface ? `${surface.toLocaleString('fr-FR')} m²` : '');
-const priceNumber = (price: string) => Number(price.replace(/[^\d]/g, '') || 0);
-const apartmentFavoriteStorageKey = (transaction: Transaction) => `nectar-${transaction === 'sale' ? 'vente' : 'location'}-appartement-favorites`;
+const apartmentFavoriteStorageKey = (transaction: Transaction) =>
+	`nectar-${transaction === 'sale' ? 'vente' : 'location'}-appartement-favorites`;
 
 const saleApartmentGroup = (property: Property) => {
 	if (property.is_sold) return 3;
@@ -18,7 +21,8 @@ const saleApartmentGroup = (property: Property) => {
 	return 2;
 };
 
-const albumAssetPattern = /^\/assets\/(?:city-center|erasmus|hilton-n03|hilton-n05|hilton-n11|hilton-n11-12th|hilton-n13|mandelson-n47|marina-n302|marina-n303|marina-n306|hilton-137m2)\//;
+const albumAssetPattern =
+	/^\/assets\/(?:city-center|erasmus|hilton-n03|hilton-n05|hilton-n11|hilton-n11-12th|hilton-n13|mandelson-n47|marina-n302|marina-n303|marina-n306|hilton-137m2)\//;
 
 const galleryImageVariant = (image: string, variant: GalleryImageVariant) => {
 	if (!albumAssetPattern.test(image)) {
@@ -33,6 +37,7 @@ const galleryImageVariant = (image: string, variant: GalleryImageVariant) => {
 };
 
 export const ListingPage = ({
+	initialFilters,
 	transaction,
 	propertyType,
 	title,
@@ -47,18 +52,19 @@ export const ListingPage = ({
 	const [residence, setResidence] = useState('');
 	const [rooms, setRooms] = useState('');
 	const [minSurface, setMinSurface] = useState('');
-	const [maxBudget, setMaxBudget] = useState('');
+	const [maxBudget, setMaxBudget] = useState(initialFilters?.budget ?? '');
+	const [district, setDistrict] = useState(initialFilters?.district ?? '');
+	const [availableOnly, setAvailableOnly] = useState(initialFilters?.availableOnly ?? false);
+	const [favoritesOnly, setFavoritesOnly] = useState(false);
 	const favoritesLoadedRef = useRef(false);
 	const [favoriteIds, setFavoriteIds] = useState<Set<number>>(new Set());
 	const { language, t } = useTranslation();
 	const pageKey = `listing.pages.${transaction}.${propertyType}`;
-	const favoriteStorageKey = apartmentFavoriteStorageKey(transaction);
+	const l = copyFor(language);
+	const favoriteStorageKey =
+		propertyType === 'commercial' ? 'nectar-vente-local-favorites' : apartmentFavoriteStorageKey(transaction);
 
 	useEffect(() => {
-		if (propertyType !== 'apartment') {
-			return;
-		}
-
 		favoritesLoadedRef.current = false;
 		const timer = window.setTimeout(() => {
 			setFavoriteIds(readFavoriteIds(favoriteStorageKey));
@@ -69,7 +75,7 @@ export const ListingPage = ({
 	}, [favoriteStorageKey, propertyType]);
 
 	useEffect(() => {
-		if (propertyType !== 'apartment' || !favoritesLoadedRef.current) {
+		if (!favoritesLoadedRef.current) {
 			return;
 		}
 
@@ -87,41 +93,64 @@ export const ListingPage = ({
 	};
 
 	const rows = properties
-				.filter((property) => property.transaction === transaction && property.property_type === propertyType)
-				.sort((a, b) => {
-					const groupOrder = transaction === 'sale' && propertyType === 'apartment' ? saleApartmentGroup(a) - saleApartmentGroup(b) : 0;
-					const soldOrder = propertyType === 'apartment' ? Number(a.is_sold) - Number(b.is_sold) : 0;
-					return soldOrder || groupOrder || a.sort_order - b.sort_order;
-				})
-				.map((property) => localizeProperty(language, property));
+		.filter((property) => property.transaction === transaction && property.property_type === propertyType)
+		.sort((a, b) => {
+			const groupOrder =
+				transaction === 'sale' && propertyType === 'apartment' ? saleApartmentGroup(a) - saleApartmentGroup(b) : 0;
+			const soldOrder = propertyType === 'apartment' ? Number(a.is_sold) - Number(b.is_sold) : 0;
+			return soldOrder || groupOrder || a.sort_order - b.sort_order;
+		})
+		.map((property) => localizeProperty(language, property));
 
 	const residences = Array.from(new Set(rows.map((property) => property.residence).filter(Boolean)));
-	const roomChoices = Array.from(new Set(rows.map((property) => property.bedrooms).filter((value): value is number => Boolean(value)))).sort((a, b) => a - b);
-	const commercialTypes = Array.from(new Set(rows.map((property) => property.price_note).filter(Boolean)));
-	const usesBudgetFilter = transaction === 'rent' && propertyType === 'apartment';
-	const usesCommercialTypeFilter = propertyType === 'commercial';
+	const roomChoices = Array.from(
+		new Set(rows.map((property) => property.bedrooms).filter((value): value is number => Boolean(value))),
+	).sort((a, b) => a - b);
+	const districts = Array.from(new Set(rows.map((p) => p.district).filter(Boolean)));
+	const usesBudgetFilter = rows.some((p) => p.lot);
 
 	const visibleRows = rows.filter((property) => {
-		const searchable = [property.title, property.tag, property.residence, property.district, property.address, property.description, property.unit_number]
+		const searchable = [
+			property.title,
+			property.tag,
+			property.residence,
+			property.district,
+			property.address,
+			property.description,
+			property.unit_number,
+		]
 			.join(' ')
 			.toLowerCase();
 		const matchesQuery = !query || searchable.includes(query.toLowerCase());
 		const matchesResidence = !residence || property.residence.toLowerCase() === residence.toLowerCase();
-		const matchesRooms = !rooms || String(property.bedrooms ?? property.price_note) === rooms;
+		const matchesRooms = !rooms || String(property.bedrooms) === rooms;
 		const matchesSurface = !minSurface || (property.surface_total ?? 0) >= Number(minSurface);
-		const matchesBudget = !usesBudgetFilter || !maxBudget || !property.price || priceNumber(property.price) <= Number(maxBudget);
-		return matchesQuery && matchesResidence && matchesRooms && matchesSurface && matchesBudget;
+		const matchesBudget = !usesBudgetFilter || !maxBudget || (property.lot && property.lot.price <= Number(maxBudget));
+		return (
+			(!district || property.district === district) &&
+			(!favoritesOnly || favoriteIds.has(property.id)) &&
+			(!availableOnly || available(property)) &&
+			matchesQuery &&
+			matchesResidence &&
+			matchesRooms &&
+			matchesSurface &&
+			matchesBudget
+		);
 	});
 
 	return (
 		<>
 			<MainHeader />
-			<section className="page-hero">
+			<section
+				className={
+					'page-hero ' + (propertyType === 'commercial' ? 'shop-hero' : transaction === 'rent' ? 'rent-hero' : '')
+				}
+			>
 				<span>{t(`${pageKey}.1`, kicker)}</span>
 				<h1>{t(`${pageKey}.0`, title)}</h1>
 				<p>{t(`${pageKey}.2`, description)}</p>
 			</section>
-			<main className={`list-section${propertyType === 'commercial' ? ' local' : ''}`}>
+			<main id="resultats" className={`list-section${propertyType === 'commercial' ? ' local' : ''}`}>
 				<div className="list-head">
 					<h2>{t(`${pageKey}.3`, sectionTitle)}</h2>
 					<p>{t(`${pageKey}.4`, sectionDescription)}</p>
@@ -129,57 +158,114 @@ export const ListingPage = ({
 				<div className="filters">
 					<label>
 						{t('listing.search')}
-						<input placeholder={propertyType === 'apartment' ? t('listing.searchApartmentPlaceholder') : t('listing.searchCommercialPlaceholder')} type="text" value={query} onChange={(event) => setQuery(event.target.value)} />
+						<input
+							placeholder={
+								propertyType === 'apartment'
+									? t('listing.searchApartmentPlaceholder')
+									: t('listing.searchCommercialPlaceholder')
+							}
+							type="text"
+							value={query}
+							onChange={(event) => setQuery(event.target.value)}
+						/>
 					</label>
 					<label>
-						{usesCommercialTypeFilter ? t('listing.type') : t('listing.residence')}
-						<select value={usesCommercialTypeFilter ? rooms : residence} onChange={(event) => (usesCommercialTypeFilter ? setRooms(event.target.value) : setResidence(event.target.value))}>
-							<option value="">{usesCommercialTypeFilter ? t('listing.all') : t('listing.allPlural')}</option>
-							{usesCommercialTypeFilter
-								? commercialTypes.map((type) => (
-										<option key={type} value={type}>
-											{t('listing.type')} {type}
-										</option>
-									))
-								: residences.map((item) => (
-										<option key={item} value={item}>
-											{item}
-										</option>
-									))}
+						{t('home.searchDistrict')}
+						<select value={district} onChange={(e) => setDistrict(e.target.value)}>
+							<option value="">{t('home.all')}</option>
+							{districts.map((d) => (
+								<option key={d} value={d}>
+									{districtLabel(d, language)}
+								</option>
+							))}
 						</select>
 					</label>
-					<label>
-						{propertyType === 'apartment' ? t('listing.bedrooms') : t('listing.residence')}
-						{propertyType === 'apartment' ? (
-							<select value={rooms} onChange={(event) => setRooms(event.target.value)}>
-								<option value="">{t('listing.allPlural')}</option>
-								{roomChoices.map((room) => (
-									<option key={room} value={room}>
-										{room} {room > 1 ? t('listing.bedroomsUnit') : t('listing.bedroom')}
-									</option>
-								))}
-							</select>
-						) : (
-							<select value={residence} onChange={(event) => setResidence(event.target.value)}>
+					{residences.length > 1 && (
+						<label>
+							{t('listing.residence')}
+							<select value={residence} onChange={(e) => setResidence(e.target.value)}>
 								<option value="">{t('listing.allPlural')}</option>
 								{residences.map((item) => (
 									<option key={item}>{item}</option>
 								))}
 							</select>
-						)}
+						</label>
+					)}
+					{roomChoices.length > 0 && (
+						<label>
+							{t('listing.bedrooms')}
+							<select value={rooms} onChange={(e) => setRooms(e.target.value)}>
+								<option value="">{t('listing.allPlural')}</option>
+								{roomChoices.map((room) => (
+									<option key={room} value={room}>
+										{lotCopy(language).rooms[room] ?? room + ' ' + t('listing.bedroomsUnit')}
+									</option>
+								))}
+							</select>
+						</label>
+					)}
+					{rows.some((p) => p.surface_total) && (
+						<label>
+							{t('listing.minSurface')}
+							<input
+								dir="ltr"
+								placeholder={language === 'ar' ? 'م²' : 'm²'}
+								type="number"
+								min="0"
+								value={minSurface}
+								onChange={(e) => setMinSurface(e.target.value)}
+							/>
+						</label>
+					)}
+					{usesBudgetFilter && (
+						<label>
+							{t('listing.budgetMax')}
+							<input
+								dir="ltr"
+								placeholder="MAD"
+								type="number"
+								min="1"
+								value={maxBudget}
+								onChange={(e) => setMaxBudget(e.target.value)}
+							/>
+						</label>
+					)}
+				</div>
+				<div className="result-actions">
+					<label>
+						<input type="checkbox" checked={availableOnly} onChange={(e) => setAvailableOnly(e.target.checked)} />{' '}
+						{l('Disponibles uniquement', 'Available only', 'Solo disponibles', 'المتاح فقط')}
 					</label>
 					<label>
-						{usesBudgetFilter ? t('listing.budgetMax') : t('listing.minSurface')}
-						<input
-							dir="ltr"
-							placeholder={usesBudgetFilter ? 'MAD' : 'm²'}
-							type="number"
-							value={usesBudgetFilter ? maxBudget : minSurface}
-							onChange={(event) => (usesBudgetFilter ? setMaxBudget(event.target.value) : setMinSurface(event.target.value))}
-						/>
+						<input type="checkbox" checked={favoritesOnly} onChange={(e) => setFavoritesOnly(e.target.checked)} />{' '}
+						{l('Mes favoris', 'My favorites', 'Mis favoritos', 'مفضلاتي')}
 					</label>
-					<button type="button">{t('listing.filter')}</button>
+					<button
+						type="button"
+						onClick={() => {
+							setDistrict('');
+							setMinSurface('');
+							setMaxBudget('');
+							setRooms('');
+							setResidence('');
+							setQuery('');
+							setAvailableOnly(false);
+							setFavoritesOnly(false);
+						}}
+					>
+						{l('Réinitialiser', 'Reset', 'Restablecer', 'إعادة الضبط')}
+					</button>
 				</div>
+				{maxBudget && usesBudgetFilter && (
+					<p>
+						{l(
+							'Seuls les biens dont le prix est publié sont inclus.',
+							'Only listings with published prices are included.',
+							'Solo se incluyen inmuebles con precio publicado.',
+							'تظهر فقط العقارات ذات الثمن المنشور.',
+						)}
+					</p>
+				)}
 				{transaction === 'rent' && propertyType === 'apartment' ? (
 					<p className="result-count">
 						<span>{visibleRows.length}</span> {t('listing.apartmentsShown')}
@@ -227,16 +313,45 @@ export const ListingPage = ({
 	);
 };
 
-const PropertyCard = ({ property, isFavorite, onToggleFavorite }: { property: Property; isFavorite: boolean; onToggleFavorite: (propertyId: number) => void }) => {
-	const { t } = useTranslation();
+export const PropertyCard = ({
+	property,
+	isFavorite,
+	onToggleFavorite,
+	detail = false,
+}: {
+	property: Property;
+	isFavorite?: boolean;
+	onToggleFavorite?: (propertyId: number) => void;
+	detail?: boolean;
+}) => {
+	const { language, t } = useTranslation();
+	const l = copyFor(language);
+	const labels = lotCopy(language);
+	const measure = (text: string) => {
+		const n = text.match(/\d+(?:[.,]\d+)?/)?.[0];
+		return n ? areaLabel(Number(n.replace(',', '.')), language) : '-';
+	};
+	const lot = property.lot;
+	const extra = lot?.balcony ?? lot?.terrace ?? lot?.mezzanine;
+	const link = localizedPath(language, propertyPath(property));
 	const isCommercial = property.property_type === 'commercial';
 	const isRentalApartment = property.transaction === 'rent' && property.property_type === 'apartment';
 	const isSaleApartment = property.transaction === 'sale' && property.property_type === 'apartment';
 	const isApartmentListing = isRentalApartment || isSaleApartment;
-	const albumPhotos = [...(property.photos ?? [])].filter((photo) => photo.image).sort((a, b) => a.sort_order - b.sort_order);
+	const albumPhotos = [...(property.photos ?? [])]
+		.filter((photo) => photo.image)
+		.sort((a, b) => a.sort_order - b.sort_order);
 	const primaryImage = property.image || albumPhotos[0]?.image || '';
-	const cardImage = primaryImage ? galleryImageVariant(primaryImage, 'card') : '';
+	const cardImage = detail ? primaryImage : primaryImage ? galleryImageVariant(primaryImage, 'card') : '';
 	const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
+	useEffect(() => {
+		if (activePhotoIndex === null) return;
+		const escape = (event: KeyboardEvent) => {
+			if (event.key === 'Escape') setActivePhotoIndex(null);
+		};
+		window.addEventListener('keydown', escape);
+		return () => window.removeEventListener('keydown', escape);
+	}, [activePhotoIndex]);
 	const activePhoto = activePhotoIndex === null ? null : albumPhotos[activePhotoIndex];
 	const activePhotoImage = activePhoto ? galleryImageVariant(activePhoto.image, 'large') : '';
 	const activePhotoCount = albumPhotos.length;
@@ -253,15 +368,48 @@ const PropertyCard = ({ property, isFavorite, onToggleFavorite }: { property: Pr
 		}
 		setActivePhotoIndex((activePhotoIndex + 1) % activePhotoCount);
 	};
-	const displayTag = property.is_sold && isApartmentListing ? t('listing.tags.apartmentSold') : isSaleApartment ? t('listing.tags.apartmentForSale') : isCommercial && property.transaction === 'rent' ? t('listing.tags.commercialForRent') : isCommercial && property.transaction === 'sale' ? t('listing.tags.commercialForSale') : property.tag;
-	const ctaLabel = property.transaction === 'sale' ? t('listing.requestPrice') : property.transaction === 'rent' ? t('listing.requestAvailability') : t('listing.request');
+	const displayTag = property.is_rented
+		? l('Loué', 'Rented', 'Alquilado', 'تم كراؤه')
+		: property.is_sold && isApartmentListing
+			? t('listing.tags.apartmentSold')
+			: isSaleApartment
+				? t('listing.tags.apartmentForSale')
+				: isCommercial && property.transaction === 'rent'
+					? t('listing.tags.commercialForRent')
+					: isCommercial && property.transaction === 'sale'
+						? t('listing.tags.commercialForSale')
+						: property.tag;
+	const ctaLabel = lot
+		? t('listing.requestAvailability')
+		: property.transaction === 'sale'
+			? t('listing.requestPrice')
+			: property.transaction === 'rent'
+				? t('listing.requestAvailability')
+				: t('listing.request');
 
 	return (
-		<article className={`card${isCommercial ? ' local' : ''}${isSaleApartment ? ' sale-apartment' : ''}${isApartmentListing && property.is_sold ? ' is-sold' : ''}`}>
-			<div className={`card-img${isApartmentListing ? ' apartment-card-image' : ''}`} style={cardImage ? { backgroundImage: `linear-gradient(135deg,rgba(73,52,37,.24),rgba(73,52,37,.04)),url('${cardImage}')` } : undefined}>
-				{isApartmentListing ? (
+		<article
+			className={`card${isCommercial ? ' local' : ''}${isSaleApartment ? ' sale-apartment' : ''}${isApartmentListing && property.is_sold ? ' is-sold' : ''}`}
+		>
+			<div
+				className="card-img apartment-card-image"
+				style={
+					cardImage
+						? { backgroundImage: `linear-gradient(135deg,rgba(73,52,37,.24),rgba(73,52,37,.04)),url('${cardImage}')` }
+						: undefined
+				}
+			>
+				{!detail && onToggleFavorite ? (
 					<>
-						<span className={`apartment-card-status${property.is_sold ? ' is-sold' : ''}`}>{t(property.is_sold ? 'listing.sold' : isSaleApartment ? 'listing.forSale' : 'listing.forRent')}</span>
+						<span className={`apartment-card-status${property.is_sold ? ' is-sold' : ''}`}>
+							{t(
+								property.is_sold
+									? 'listing.sold'
+									: property.transaction === 'sale'
+										? 'listing.forSale'
+										: 'listing.forRent',
+							)}
+						</span>
 						<button
 							className={`apartment-card-favorite${isFavorite ? ' is-favorite' : ''}`}
 							type="button"
@@ -269,44 +417,68 @@ const PropertyCard = ({ property, isFavorite, onToggleFavorite }: { property: Pr
 							aria-pressed={isFavorite}
 							onClick={() => onToggleFavorite(property.id)}
 						>
-							<HeartIcon filled={isFavorite} />
+							<HeartIcon filled={!!isFavorite} />
 						</button>
 					</>
 				) : null}
 			</div>
 			<div className="card-body">
 				<span className="tag">{displayTag}</span>
-				<h3>{property.title}</h3>
+				<h3>{detail ? property.title : <a href={link}>{property.title}</a>}</h3>
 				<p>{property.description}</p>
 				{property.price ? <span className="price">{property.price}</span> : null}
-				{property.price_note && isRentalApartment ? <p>{property.price_note}</p> : null}
+				{property.price_note && (isRentalApartment || lot) ? <p>{property.price_note}</p> : null}
 				<div className="meta">
-					{isRentalApartment ? (
+					{lot ? (
 						<>
-							<Meta label={t('listing.meta.bedrooms')} value={`${property.bedrooms ?? ''} ${property.bedrooms && property.bedrooms > 1 ? t('listing.bedroomsUnit') : t('listing.bedroom')}`} />
+							<Meta label={labels.level} value={labels.floor(lot.level)} />
+							<Meta
+								label={lot.mezzanine ? t('listing.meta.rdc') : labels.area}
+								value={areaLabel(lot.area, language, 2)}
+							/>
+							{extra && <Meta label={labels.extra(lot)} value={areaLabel(extra, language, 2)} />}
+							<Meta label={l('Lot', 'Unit', 'Unidad', 'الوحدة')} value={lot.code} />
+						</>
+					) : isRentalApartment ? (
+						<>
+							<Meta
+								label={t('listing.meta.bedrooms')}
+								value={
+									labels.rooms[property.bedrooms ?? 0] ?? String(property.bedrooms) + ' ' + t('listing.bedroomsUnit')
+								}
+							/>
 							<Meta label={t('listing.meta.floor')} value={property.floor} />
 							<Meta label={t('listing.meta.residence')} value={property.residence} />
 							<Meta label={t('listing.meta.unit')} value={property.unit_number} />
 						</>
 					) : isCommercial ? (
 						<>
-							<Meta label={t('listing.meta.globalSurface')} value={surfaceLabel(property.surface_total)} />
-							<Meta label={t('listing.meta.rdc')} value={property.project_label.replace(/^RDC /, '')} />
-							<Meta label={t('listing.meta.mezzanine')} value={property.mezzanine} />
-							<Meta label={t('listing.meta.totalSurface')} value={property.surface_sold} />
+							<Meta
+								label={t('listing.meta.globalSurface')}
+								value={property.surface_total ? areaLabel(property.surface_total, language) : ''}
+							/>
+							<Meta label={t('listing.meta.rdc')} value={measure(property.project_label)} />
+							<Meta label={t('listing.meta.mezzanine')} value={measure(property.mezzanine)} />
+							<Meta label={commercialRentalCopies[language].weightedSurface} value={measure(property.surface_sold)} />
 						</>
 					) : (
 						<>
 							<Meta label={t('listing.meta.floor')} value={property.floor} />
 							<Meta label={t('listing.meta.bedrooms')} value={String(property.bedrooms ?? '')} />
-							<Meta label={t('listing.meta.globalSurface')} value={surfaceLabel(property.surface_total)} />
+							<Meta
+								label={t('listing.meta.globalSurface')}
+								value={property.surface_total ? areaLabel(property.surface_total, language) : ''}
+							/>
 							<Meta label={t('listing.meta.soldSurface')} value={property.surface_sold} />
 						</>
 					)}
 				</div>
 				{activePhotoCount ? (
-					<div className={`property-album${property.is_sold ? ' is-sold' : ''}`} aria-label={`${t('listing.album')} ${property.title}`}>
-						{property.is_sold ? (
+					<div
+						className={`property-album${property.is_sold ? ' is-sold' : ''}`}
+						aria-label={`${t('listing.album')} ${property.title}`}
+					>
+						{!available(property) ? (
 							<div className="property-album__open">
 								{t('listing.album')}{' '}
 								<span>
@@ -314,7 +486,12 @@ const PropertyCard = ({ property, isFavorite, onToggleFavorite }: { property: Pr
 								</span>
 							</div>
 						) : (
-							<button className="property-album__open" type="button" onClick={() => showPhoto(0)} aria-label={t('listing.openAlbum', '', { title: property.title })}>
+							<button
+								className="property-album__open"
+								type="button"
+								onClick={() => showPhoto(0)}
+								aria-label={t('listing.openAlbum', '', { title: property.title })}
+							>
 								{t('listing.album')}{' '}
 								<span>
 									{activePhotoCount} {activePhotoCount > 1 ? t('listing.photos') : t('listing.photo')}
@@ -323,28 +500,70 @@ const PropertyCard = ({ property, isFavorite, onToggleFavorite }: { property: Pr
 						)}
 						<div className="property-album__thumbs">
 							{albumPhotos.slice(0, 4).map((photo, index) =>
-								property.is_sold ? (
+								!available(property) ? (
 									<span className="property-album__thumb" key={photo.id}>
-										<img src={galleryImageVariant(photo.image, 'thumb')} alt={photo.alt_text || photo.title} loading="lazy" decoding="async" width="180" height="180" />
+										<img
+											src={galleryImageVariant(photo.image, 'thumb')}
+											alt={photo.alt_text || photo.title}
+											loading="lazy"
+											decoding="async"
+											width="180"
+											height="180"
+										/>
 									</span>
 								) : (
-									<button className="property-album__thumb" type="button" key={photo.id} onClick={() => showPhoto(index)} aria-label={t('listing.viewPhoto', '', { title: photo.title })}>
-									<img src={galleryImageVariant(photo.image, 'thumb')} alt={photo.alt_text || photo.title} loading="lazy" decoding="async" width="180" height="180" />
+									<button
+										className="property-album__thumb"
+										type="button"
+										key={photo.id}
+										onClick={() => showPhoto(index)}
+										aria-label={t('listing.viewPhoto', '', { title: photo.title })}
+									>
+										<img
+											src={galleryImageVariant(photo.image, 'thumb')}
+											alt={photo.alt_text || photo.title}
+											loading="lazy"
+											decoding="async"
+											width="180"
+											height="180"
+										/>
 									</button>
 								),
 							)}
 						</div>
 					</div>
 				) : null}
-				<a className="cta" href="/#contact">
-					{ctaLabel}
-				</a>
+				{lot && (
+					<a className="project-info" href={localizedPath(language, '/purple-pearl#tarifs')}>
+						{l('Voir la grille de prix', 'View price list', 'Ver la lista de precios', 'عرض لائحة الأثمنة')}
+					</a>
+				)}
+				{available(property) && (
+					<a className="cta" href={localizedPath(language, requestLink(property))}>
+						{ctaLabel}
+					</a>
+				)}
 			</div>
-			{!property.is_sold && activePhoto ? (
-				<div className="property-album-modal" role="dialog" aria-modal="true" aria-label={`${t('listing.album')} ${property.title}`}>
-					<button className="property-album-modal__backdrop" type="button" aria-label={t('listing.closeAlbum')} onClick={() => setActivePhotoIndex(null)} />
+			{available(property) && activePhoto ? (
+				<div
+					className="property-album-modal"
+					role="dialog"
+					aria-modal="true"
+					aria-label={`${t('listing.album')} ${property.title}`}
+				>
+					<button
+						className="property-album-modal__backdrop"
+						type="button"
+						aria-label={t('listing.closeAlbum')}
+						onClick={() => setActivePhotoIndex(null)}
+					/>
 					<div className="property-album-modal__window">
-						<button className="property-album-modal__close" type="button" aria-label={t('listing.closeAlbum')} onClick={() => setActivePhotoIndex(null)}>
+						<button
+							className="property-album-modal__close"
+							type="button"
+							aria-label={t('listing.closeAlbum')}
+							onClick={() => setActivePhotoIndex(null)}
+						>
 							×
 						</button>
 						<img src={activePhotoImage} alt={activePhoto.alt_text || activePhoto.title} decoding="async" />
@@ -380,6 +599,9 @@ const Meta = ({ label, value }: { label: string; value: string }) => (
 
 const HeartIcon = ({ filled }: { filled: boolean }) => (
 	<svg aria-hidden="true" viewBox="0 0 24 24">
-		<path fill={filled ? 'currentColor' : 'none'} d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+		<path
+			fill={filled ? 'currentColor' : 'none'}
+			d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"
+		/>
 	</svg>
 );

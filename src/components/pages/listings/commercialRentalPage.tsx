@@ -1,5 +1,8 @@
 'use client';
 
+import {copyFor, areaLabel} from '@/data/purplePearl';
+import {localizedPath} from '@/utils/locale';
+import {propertyPath,districtLabel,available} from '@/utils/catalog';
 import { useEffect, useRef, useState } from 'react';
 import { LinkedFooter, MainHeader } from '@/components/layouts/siteLayout';
 import { useTranslation } from '@/contexts/languageContext';
@@ -17,15 +20,18 @@ const unitCardImage = (property: Property) => {
 	return code ? `/assets/erasmus/units/${code}.jpg` : property.image.replace(/-(large|card|thumb)\.jpg$/, '-card.jpg') || '/assets/erasmus/erasmus-tower-building.jpg';
 };
 const unitName = (title: string) => title.split('·')[0].trim();
-const surfaceLabel = (surface: number | null) => (surface ? `${surface.toLocaleString('fr-FR')} m²` : '—');
-const measurementLabel = (value: string) => value.match(/\d+(?:[.,]\d+)?\s*m²/i)?.[0] ?? '—';
-
-export const CommercialRentalPage = ({ properties, contact }: CommercialRentalPageProps) => {
+export const CommercialRentalPage = ({ properties,contact,initialFilters }: CommercialRentalPageProps) => {
 	const { language } = useTranslation();
 	const copy = commercialRentalCopies[language];
+	const l=copyFor(language);
+	const [favoritesOnly,setFavoritesOnly]=useState(false);
+	const [availableOnly,setAvailableOnly]=useState(initialFilters?.availableOnly??false);
+	const surfaceLabel=(n:number|null)=>n?areaLabel(n,language):'-';
+	const measurementLabel=(value:string)=>surfaceLabel(Number(value.match(/\d+(?:[.,]\d+)?/)?.[0].replace(',','.')));
+
 	const carouselRef = useRef<HTMLDivElement>(null);
 	const favoritesLoadedRef = useRef(false);
-	const [query, setQuery] = useState('');
+	const [query, setQuery] = useState(districtLabel(initialFilters?.district??'',language));
 	const [type, setType] = useState('');
 	const [residence, setResidence] = useState('');
 	const [minimumSurface, setMinimumSurface] = useState('');
@@ -71,9 +77,9 @@ export const CommercialRentalPage = ({ properties, contact }: CommercialRentalPa
 
 	const residences = Array.from(new Set(rows.map((property) => property.residence).filter(Boolean)));
 	const visibleRows = rows.filter((property) => {
-		const searchText = [property.title, property.residence, property.district, property.address, property.unit_number].join(' ').toLowerCase();
+		const searchText = [property.title, property.residence, property.district, districtLabel(property.district,language), property.address, property.unit_number].join(' ').toLowerCase();
 		return (
-			(!query || searchText.includes(query.trim().toLowerCase())) &&
+			(!availableOnly || available(property)) && (!favoritesOnly || favoriteIds.has(property.id)) && (!query || searchText.includes(query.trim().toLowerCase())) &&
 			(!type || unitType(property) === type) &&
 			(!residence || property.residence === residence) &&
 			(!minimumSurface || (property.surface_total ?? 0) >= Number(minimumSurface))
@@ -144,7 +150,7 @@ export const CommercialRentalPage = ({ properties, contact }: CommercialRentalPa
 							<a className="cr-button cr-button--solid" href="#locaux">
 								{copy.discover} <ArrowIcon />
 							</a>
-							<a className="cr-button cr-button--outline" href="/#contact">
+							<a className="cr-button cr-button--outline" href={localizedPath(language,'/?project=rent&type=commercial&ref=Erasmus+Tower#contact')}>
 								{copy.advisor} <ChatIcon />
 							</a>
 						</div>
@@ -153,7 +159,7 @@ export const CommercialRentalPage = ({ properties, contact }: CommercialRentalPa
 
 				<section className="cr-intro">
 					<div className="cr-container cr-intro__grid">
-						<img className="cr-intro__image" src="/assets/erasmus/erasmus-location-exception.jpg" alt="Erasmus Tower à Tanger" width="2200" height="1466" />
+						<img className="cr-intro__image" src="/assets/erasmus/erasmus-location-exception.webp" alt={l('Erasmus Tower à Tanger','Erasmus Tower in Tangier','Erasmus Tower en Tánger','برج إيراسموس في طنجة')} width="2200" height="1466" />
 						<div className="cr-intro__content">
 							<p className="cr-eyebrow">{copy.introEyebrow}</p>
 							<h2>{copy.introTitle}</h2>
@@ -225,7 +231,11 @@ export const CommercialRentalPage = ({ properties, contact }: CommercialRentalPa
 							</button>
 						</form>
 
-						<section className="cr-listing" aria-labelledby="cr-listing-title">
+						<div className="result-actions">
+							<label><input type="checkbox" checked={availableOnly} onChange={e=>setAvailableOnly(e.target.checked)}/> {l('Disponibles uniquement','Available only','Solo disponibles','المتاح فقط')}</label>
+							<label><input type="checkbox" checked={favoritesOnly} onChange={e=>setFavoritesOnly(e.target.checked)}/> {l('Mes favoris','My favorites','Mis favoritos','مفضلاتي')}</label>
+						</div>
+						<section className="cr-listing"  aria-labelledby="cr-listing-title">
 							<div className="cr-section-heading">
 								<h2 id="cr-listing-title">{copy.available}</h2>
 							</div>
@@ -263,11 +273,11 @@ export const CommercialRentalPage = ({ properties, contact }: CommercialRentalPa
 													</button>
 												</div>
 												<div className="cr-property-card__body">
-													<h3>{name}</h3>
+													<h3><a href={localizedPath(language,propertyPath(property))}>{name}</a></h3>
 													<p className="cr-property-card__location">
 														<strong>{property.residence}</strong>
 														<span>·</span>
-														{property.district}
+														{districtLabel(property.district,language)}
 														<span>·</span>
 														{copy.block} {unitCode(property).charAt(0)}
 													</p>
@@ -289,9 +299,9 @@ export const CommercialRentalPage = ({ properties, contact }: CommercialRentalPa
 																{copy.viewDetails} <ArrowIcon />
 															</button>
 														)}
-														<a className="cr-whatsapp-button" href={whatsappHref} target="_blank" rel="noopener">
+														{!property.is_rented && <a className="cr-whatsapp-button" href={whatsappHref} target="_blank" rel="noopener">
 															<WhatsAppIcon /> {copy.requestAvailability}
-														</a>
+														</a>}
 													</div>
 												</div>
 											</article>

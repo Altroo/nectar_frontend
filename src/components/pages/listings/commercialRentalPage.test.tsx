@@ -18,7 +18,7 @@ describe('CommercialRentalPage', () => {
 	const commercialProperties = fallbackContent.properties.filter((property) => property.transaction === 'rent' && property.property_type === 'commercial');
 
 	beforeEach(() => {
-		window.sessionStorage.clear();
+		window.localStorage.clear();
 		Object.defineProperty(HTMLElement.prototype, 'scrollBy', { configurable: true, value: jest.fn() });
 	});
 
@@ -59,7 +59,7 @@ describe('CommercialRentalPage', () => {
 		expect(screen.getByText('À louer')).toBeInTheDocument();
 		expect(screen.getByRole('img', { name: `Local ${unitNumber} · Erasmus Tower` }).closest('article')).not.toHaveClass('is-rented');
 
-		fireEvent.click(screen.getByRole('button', { name: /Voir les détails/i }));
+		fireEvent.click(screen.getByRole('button', { name: /Voir la photo/i }));
 		expect(screen.getByRole('dialog')).toBeInTheDocument();
 		fireEvent.click(screen.getAllByRole('button', { name: 'Fermer la galerie' })[0]);
 		expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -73,8 +73,8 @@ describe('CommercialRentalPage', () => {
 
 		expect(screen.getByText('Loué')).toBeInTheDocument();
 		expect(screen.getByRole('img', { name: `${title.split(' · ')[0]} · Erasmus Tower` }).closest('article')).toHaveClass('is-rented');
-		expect(screen.getByText('Voir les détails')).toHaveAttribute('aria-disabled', 'true');
-		expect(screen.queryByRole('button', { name: /Voir les détails/i })).not.toBeInTheDocument();
+		expect(screen.getByText('Voir la photo')).toHaveAttribute('aria-disabled', 'true');
+		expect(screen.queryByRole('button', { name: /Voir la photo/i })).not.toBeInTheDocument();
 		expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 	});
 });

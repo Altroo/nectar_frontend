@@ -184,7 +184,7 @@ html[dir='rtl'] .apartment-rental-video__copy a {
 	background: #f5f5f3;
 	color: #493425;
 	cursor: pointer;
-	font: 600 11px/1.2 Manrope, Arial, sans-serif;
+	font: 600 11px/1.2 'Manrope Variable', Arial, sans-serif;
 	letter-spacing: 0.14em;
 	padding: 13px 14px;
 	text-transform: uppercase;
@@ -315,7 +315,7 @@ html[dir='rtl'] .apartment-rental-video__copy a {
 	border-radius: 999px;
 	color: #fff;
 	cursor: pointer;
-	font: 600 11px/1 Manrope, Arial, sans-serif;
+	font: 600 11px/1 'Manrope Variable', Arial, sans-serif;
 	letter-spacing: 0.14em;
 	padding: 13px 18px;
 	text-transform: uppercase;

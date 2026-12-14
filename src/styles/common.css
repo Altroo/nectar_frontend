@@ -79,7 +79,7 @@ header.nectar-fixed-navbar.sunset-nav .nectar-dropdown-btn{
   text-decoration:none!important;
   background:transparent!important;
   border:0!important;
-  font-family:Manrope,Arial,sans-serif!important;
+  font-family:'Manrope Variable',Arial,sans-serif!important;
   font-size:15px!important;
   font-weight:600!important;
   line-height:15px!important;
@@ -154,7 +154,7 @@ header.nectar-fixed-navbar.sunset-nav .nectar-lang-switcher{
   box-shadow:none!important;
   transform:none!important;
 }
-header.nectar-fixed-navbar.sunset-nav .nectar-lang-switcher button{
+header.nectar-fixed-navbar.sunset-nav .nectar-lang-switcher a{
   border:0!important;
   border-radius:999px!important;
   background:transparent!important;
@@ -164,11 +164,11 @@ header.nectar-fixed-navbar.sunset-nav .nectar-lang-switcher button{
   letter-spacing:.08em!important;
   padding:8px 9px!important;
 }
-header.nectar-fixed-navbar.sunset-nav .nectar-lang-switcher button.is-active{
+header.nectar-fixed-navbar.sunset-nav .nectar-lang-switcher a.is-active{
   background:#F5F0EA!important;
   color:#493425!important;
 }
-.lang-switch button{
+.lang-switch a{
   width:38px!important;
   height:38px!important;
   border:0!important;
@@ -181,8 +181,8 @@ header.nectar-fixed-navbar.sunset-nav .nectar-lang-switcher button.is-active{
   font-weight:700!important;
   cursor:pointer!important;
 }
-.lang-switch button.is-active,
-.lang-switch button.active{
+.lang-switch a.is-active,
+.lang-switch a.active{
   background:#fff!important;
   color:var(--pp-mid)!important;
 }
@@ -222,7 +222,7 @@ header.nectar-fixed-navbar.sunset-nav.is-mobile-open .nectar-mobile-toggle span:
     max-height:44px!important;
   }
 }
-@media(max-width:1080px){
+@media(max-width:1279px){
   header.nectar-fixed-navbar.sunset-nav{
     height:74px!important;
     min-height:74px!important;
@@ -408,7 +408,7 @@ header.nectar-fixed-navbar.sunset-nav.is-mobile-open .nectar-mobile-toggle span:
     gap:3px!important;
     padding:4px!important;
   }
-  .site-header .lang-switch button{
+  .site-header .lang-switch a{
     width:30px!important;
     height:30px!important;
     font-size:11px!important;
@@ -454,7 +454,7 @@ header.nectar-fixed-navbar.sunset-nav.is-mobile-open .nectar-mobile-toggle span:
   margin:0!important;
   width:100%!important;
   box-sizing:border-box!important;
-  font-family:Manrope,Arial,sans-serif!important;
+  font-family:'Manrope Variable',Arial,sans-serif!important;
 }
 .nectar-linked-footer a{
   color:inherit!important;
@@ -649,3 +649,49 @@ header.nectar-fixed-navbar.sunset-nav.is-mobile-open .nectar-mobile-toggle span:
 	    left:18px!important;
 	  }
 	}
+
+.nectar-lang-switcher a,.lang-switch a{text-decoration:none;cursor:pointer}
+.phone-links{display:flex!important;flex-wrap:wrap;gap:6px 18px!important;line-height:1.7}
+.phone-links a{white-space:nowrap;letter-spacing:0!important}
+.result-actions{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap;margin:20px 0 30px;font-size:14px}
+.result-actions label,.result-actions button{display:flex;align-items:center;gap:7px;cursor:pointer}
+.result-actions input{accent-color:#493425}
+.result-actions button,.event-request{padding:8px;border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:inherit}
+#resultats,#contact,#visite,#locaux{scroll-margin-top:100px}
+.missing-page{background:#f5f1e8;color:#493425;min-height:100vh;text-align:center;box-sizing:border-box;padding:24vh 22px;font-family:'Manrope Variable',sans-serif}
+.missing-page a{color:inherit}
+.missing-page h1{font:400 clamp(40px,7vw,90px)/1 Georgia,serif}
+.missing-page p{font-size:34px;color:#825b34}
+@media(min-width:1280px) and (max-width:1599px){
+ header.nectar-fixed-navbar.sunset-nav{padding-inline:2.2vw!important;gap:12px!important}
+ header.nectar-fixed-navbar.sunset-nav nav.nectar-fixed-menu,.site-header .nav-wrap .main-nav{gap:clamp(10px,1.3vw,22px)!important}
+ header.nectar-fixed-navbar.sunset-nav nav.nectar-fixed-menu>a,header.nectar-fixed-navbar.sunset-nav nav.nectar-fixed-menu .nectar-dropdown-btn,.site-header .main-nav>a,.site-header .main-nav .nectar-dropdown-btn{font-size:13px!important}
+}
+html[dir=rtl] body :is(a,p,span,label,small,button,select,input,textarea,h1,h2,h3,h4,div,strong,li,th,td){font-family:'Noto Sans Arabic Variable','Manrope Variable',sans-serif!important;letter-spacing:0!important}
+html[dir=rtl] body :is(h1,h2,h3,h4){line-height:1.35!important}
+@media(max-width:1279px){
+ html[dir=rtl] body header nav .nectar-dropdown-menu,html[dir=rtl] body header nav .nectar-dropdown-menu a{align-items:flex-start!important;text-align:right!important;direction:rtl;justify-content:flex-start!important}
+}
+
+@media(max-width:1279px){
+ html body header nav .nectar-dropdown::after{display:none!important}
+ html body header.nectar-fixed-navbar.sunset-nav nav.nectar-fixed-menu .nectar-dropdown:is(:hover,:focus-within) .nectar-dropdown-menu,
+ html body header.site-header nav.main-nav .nectar-dropdown:is(:hover,:focus-within) .nectar-dropdown-menu{transform:none!important}
+}
+
+body:has(header.is-mobile-open) :is(.nectar-floating-whatsapp,.nectar-floating-newsletter){display:none!important}
+@media(max-width:1279px){
+ header.nectar-fixed-navbar.sunset-nav nav.nectar-fixed-menu .nectar-lang-switcher a,.site-header nav.main-nav .lang-switch a{text-align:center!important;justify-content:center!important;border:0!important;min-height:36px!important;padding:8px 4px!important;display:flex!important;align-items:center!important;box-sizing:border-box!important;flex:1 1 0!important}
+ html[dir=rtl] body header.nectar-fixed-navbar.sunset-nav nav.nectar-fixed-menu .nectar-dropdown-menu a,html[dir=rtl] body header.site-header nav.main-nav .nectar-dropdown-menu a{text-align:right!important}
+}
+
+/* Keep the form in the page flow, away from the appointment and listing controls. */
+body #floating-newsletter.nectar-floating-newsletter.is-visible {
+ position:relative!important;inset:auto!important;transform:none!important;z-index:1!important;
+ width:min(92vw,640px)!important;margin:40px auto!important;box-sizing:border-box!important;
+}
+@media(max-width:1279px){
+ header.nectar-fixed-navbar.sunset-nav nav.nectar-fixed-menu:not(.is-open),
+ header.site-header nav.main-nav:not(.is-open){display:none!important}
+ body:has(.sunset-search[data-in-view=true]) .nectar-floating-whatsapp{visibility:hidden!important}
+}

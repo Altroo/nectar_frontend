@@ -26,7 +26,7 @@ describe('website forms', () => {
 		const { container } = render(<ContactForm />);
 		fireEvent.change(container.querySelector('[name="full_name"]') as HTMLInputElement, { target: { value: 'Nectar Client' } });
 		fireEvent.change(container.querySelector('[name="phone"]') as HTMLInputElement, { target: { value: '0600000000' } });
-		fireEvent.change(container.querySelector('[name="preferred_date"]') as HTMLInputElement, { target: { value: '7/8/2026' } });
+		fireEvent.change(container.querySelector('[name="preferred_date"]') as HTMLInputElement, { target: { value: '2026-08-07' } });
 		fireEvent.submit(container.querySelector('form') as HTMLFormElement);
 
 		await waitFor(() =>
@@ -78,9 +78,15 @@ describe('website forms', () => {
 
 	it('lets users dismiss the floating newsletter', async () => {
 		const user = userEvent.setup();
-		render(<FloatingNewsletter />);
+		const first=render(<FloatingNewsletter />);
+		expect(screen.queryByText('forms.newsletter.title')).not.toBeInTheDocument();
+		Object.defineProperty(window,'scrollY',{value:1400,configurable:true});
+		fireEvent.scroll(window);
 
 		await user.click(screen.getByRole('button', { name: 'forms.newsletter.close' }));
+		first.unmount();
+		render(<FloatingNewsletter/>);
+		fireEvent.scroll(window);
 
 		expect(screen.queryByText('forms.newsletter.title')).not.toBeInTheDocument();
 	});

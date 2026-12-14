@@ -19,7 +19,7 @@ describe('ListingPage', () => {
 	const rentalProperties = fallbackContent.properties.filter((property) => property.transaction === 'rent' && property.property_type === 'apartment');
 
 	beforeEach(() => {
-		window.sessionStorage.clear();
+		window.localStorage.clear();
 	});
 
 	it('filters apartment listings and exposes an empty state', () => {
@@ -37,7 +37,7 @@ describe('ListingPage', () => {
 			/>,
 		);
 
-		expect(screen.getByText(saleProperties[0].title)).toBeInTheDocument();
+		expect(screen.getByText(saleProperties[0].title.replace("N°","N° "))).toBeInTheDocument();
 		fireEvent.change(screen.getByPlaceholderText('listing.searchApartmentPlaceholder'), {
 			target: { value: 'definitely missing' },
 		});
@@ -65,14 +65,14 @@ describe('ListingPage', () => {
 
 		const cards = screen.getAllByRole('article');
 		expect(cards.map((card) => card.querySelector('h3')?.textContent)).toEqual([
-			'MARINA BLOC B · N°302',
-			'MARINA BLOC B · N°303',
-			'MARINA BLOC B · N°306',
-			'HILTON · N°03',
+			'MARINA BLOC B · N° 302',
+			'MARINA BLOC B · N° 303',
+			'MARINA BLOC B · N° 306',
+			'HILTON · N° 03',
 			'HILTON N° 1',
-			'HILTON · N°11',
-			'HILTON · N°13',
-			'MANDELSON BLOC A · N°47',
+			'HILTON · N° 11',
+			'HILTON · N° 13',
+			'MANDELSON BLOC A · N° 47',
 		]);
 		for (const card of cards.slice(0, 5)) expect(card).not.toHaveClass('is-sold');
 		for (const card of cards.slice(5)) expect(card).toHaveClass('is-sold');
@@ -81,9 +81,9 @@ describe('ListingPage', () => {
 			target: { value: 'Marina' },
 		});
 		expect(screen.getAllByRole('article').map((card) => card.querySelector('h3')?.textContent)).toEqual([
-			'MARINA BLOC B · N°302',
-			'MARINA BLOC B · N°303',
-			'MARINA BLOC B · N°306',
+			'MARINA BLOC B · N° 302',
+			'MARINA BLOC B · N° 303',
+			'MARINA BLOC B · N° 306',
 		]);
 	});
 
@@ -101,12 +101,14 @@ describe('ListingPage', () => {
 				contact={fallbackContent.contact}
 			/>,
 		);
-		const favorite = screen.getByRole('button', { name: new RegExp(`listing.addFavorite.*${saleProperties[0].title}`) });
+		const favorite = screen.getByRole('button', { name: new RegExp(`listing.addFavorite.*${saleProperties[0].title.replace("N°","N° ")}`) });
 
 		fireEvent.click(favorite);
 		expect(favorite).toHaveAttribute('aria-pressed', 'true');
 		fireEvent.click(screen.getByRole('button', { name: 'listing.openAlbum' }));
 		expect(screen.getByRole('dialog')).toBeInTheDocument();
+		fireEvent.keyDown(window,{key:'Escape'});
+		expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 	});
 
 	it.each(['HILTON · N°11', 'HILTON · N°13', 'MANDELSON BLOC A · N°47'])('keeps %s thumbnails visible without album access', (title) => {
@@ -128,10 +130,10 @@ describe('ListingPage', () => {
 			/>,
 		);
 
-		expect(screen.getByText(soldProperty!.title)).toBeInTheDocument();
+		expect(screen.getByText(soldProperty!.title.replace("N°","N° "))).toBeInTheDocument();
 		expect(screen.getByText('listing.sold')).toBeInTheDocument();
 		expect(screen.getByText('listing.tags.apartmentSold')).toBeInTheDocument();
-		expect(screen.getByRole('img', { name: soldProperty!.photos[0].alt_text })).toBeInTheDocument();
+		expect(screen.getByRole('img', { name: soldProperty!.photos[0].alt_text.replace("N°","N° ") })).toBeInTheDocument();
 		expect(screen.queryByRole('button', { name: 'listing.openAlbum' })).not.toBeInTheDocument();
 		expect(screen.queryByRole('button', { name: 'listing.viewPhoto' })).not.toBeInTheDocument();
 		expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -154,11 +156,11 @@ describe('ListingPage', () => {
 
 		const cards = screen.getAllByRole('article');
 		expect(cards.map((card) => card.querySelector('h3')?.textContent)).toEqual([
-			'Appartement Hilton N°05',
-			'Appartement Hilton N°11 - Etage 12',
-			'Appartement City Center Ra1 N°B',
-			'Appartement Hilton N°11',
-			'Appartement Hilton N°13',
+			'Appartement Hilton N° 05',
+			'Appartement Hilton N° 11 - Étage 12',
+			'Appartement City Center Ra1 N° B',
+			'Appartement Hilton N° 11',
+			'Appartement Hilton N° 13',
 		]);
 		for (const card of cards.slice(0, 3)) expect(card).not.toHaveClass('is-sold');
 		for (const card of cards.slice(3)) expect(card).toHaveClass('is-sold');
@@ -167,10 +169,10 @@ describe('ListingPage', () => {
 			target: { value: 'Hilton' },
 		});
 		expect(screen.getAllByRole('article').map((card) => card.querySelector('h3')?.textContent)).toEqual([
-			'Appartement Hilton N°05',
-			'Appartement Hilton N°11 - Etage 12',
-			'Appartement Hilton N°11',
-			'Appartement Hilton N°13',
+			'Appartement Hilton N° 05',
+			'Appartement Hilton N° 11 - Étage 12',
+			'Appartement Hilton N° 11',
+			'Appartement Hilton N° 13',
 		]);
 	});
 
@@ -192,10 +194,10 @@ describe('ListingPage', () => {
 			/>,
 		);
 
-		expect(screen.getByText(soldRental!.title).closest('article')).toHaveClass('is-sold');
+		expect(screen.getByText(soldRental!.title.replace("N°","N° ")).closest('article')).toHaveClass('is-sold');
 		expect(screen.getByText('listing.sold')).toBeInTheDocument();
 		expect(screen.getByText('listing.tags.apartmentSold')).toBeInTheDocument();
-		expect(screen.getByRole('img', { name: soldRental!.photos[0].alt_text })).toBeInTheDocument();
+		expect(screen.getByRole('img', { name: soldRental!.photos[0].alt_text.replace("N°","N° ") })).toBeInTheDocument();
 		expect(screen.queryByRole('button', { name: 'listing.openAlbum' })).not.toBeInTheDocument();
 		expect(screen.queryByRole('button', { name: 'listing.viewPhoto' })).not.toBeInTheDocument();
 	});

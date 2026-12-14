@@ -46,6 +46,8 @@ describe('sitemap metadata', () => {
 
 		expect(urls).not.toContain('https://www.example.test/guide-tanger');
 		expect(urls).not.toContain('https://www.example.test/evenement');
-		expect(urls).not.toContain('https://www.example.test/purple-pearl');
+		expect(urls).toContain('https://www.example.test/purple-pearl');
+		expect(urls).toContain('https://www.example.test/ar/bien/purple-pearl-a30');
+		expect(routes.every(route=>!route.lastModified)).toBe(true);
 	});
 });

@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
-import { cookies } from 'next/headers';
+import { requestLocale } from '@/utils/serverTranslations';
+import '@fontsource-variable/manrope/wght.css';
+import '@fontsource-variable/noto-sans-arabic/wght.css';
 import type { ReactNode } from 'react';
 import GoogleAnalytics from '@/components/analytics/googleAnalytics';
 import { I18nProvider } from '@/contexts/languageContext';
-import { defaultLanguage, isLanguageCode, languageCookieName, languageDirection } from '@/translations';
+import { languageDirection } from '@/translations';
 import { getSiteRoot } from '@/utils/routes';
 import './globals.css';
 
 export const metadata: Metadata = {
 	metadataBase: new URL(getSiteRoot()),
-	title: 'Nectar immobilière',
-	description: 'Agence immobilière à Tanger spécialisée dans la vente, la location et la promotion immobilière.',
 	icons: {
 		icon: [{ url: '/favicon.png?v=nectar-logo', type: 'image/png' }],
 		shortcut: ['/favicon.png?v=nectar-logo'],
@@ -23,15 +23,28 @@ export const metadata: Metadata = {
 };
 
 const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
-	const cookieStore = await cookies();
-	const savedLanguage = cookieStore.get(languageCookieName)?.value;
-	const language = isLanguageCode(savedLanguage) ? savedLanguage : defaultLanguage;
+	const { language, path } = await requestLocale();
 
 	return (
 		<html lang={language} dir={languageDirection(language)}>
-			<body dir={languageDirection(language)}>
+			<body dir={languageDirection(language)} className={language === 'ar' ? 'is-rtl' : undefined}>
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{
+						__html: JSON.stringify({
+							'@context': 'https://schema.org',
+							'@type': 'RealEstateAgent',
+							name: 'Nectar Immobilière',
+							url: getSiteRoot(),
+							address: { '@type': 'PostalAddress', addressLocality: 'Tanger', addressCountry: 'MA' },
+							logo: getSiteRoot() + '/assets/nectar-logo-navbar.png',
+						}).replace(/</g, '\\u003c'),
+					}}
+				/>
 				<GoogleAnalytics measurementId={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID} />
-				<I18nProvider initialLanguage={language}>{children}</I18nProvider>
+				<I18nProvider initialLanguage={language} path={path}>
+					{children}
+				</I18nProvider>
 			</body>
 		</html>
 	);

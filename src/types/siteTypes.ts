@@ -1,3 +1,5 @@
+import type { Lot } from '@/data/purplePearl';
+import type { filtersFrom } from '@/utils/catalog';
 export type Transaction = 'sale' | 'rent';
 export type PropertyType = 'apartment' | 'commercial';
 
@@ -9,6 +11,8 @@ export type SiteContact = {
 };
 
 export type Property = {
+	lot?: Lot;
+	listingSlug?: string;
 	id: number;
 	transaction: Transaction;
 	property_type: PropertyType;
@@ -102,6 +106,7 @@ export type SiteContent = {
 };
 
 export type ListingPageProps = {
+	initialFilters?: ReturnType<typeof filtersFrom>;
 	transaction: Transaction;
 	propertyType: PropertyType;
 	title: string;
@@ -116,6 +121,7 @@ export type ListingPageProps = {
 export type GalleryImageVariant = 'large' | 'card' | 'thumb';
 
 export type CommercialRentalPageProps = {
+	initialFilters?: ReturnType<typeof filtersFrom>;
 	properties: Property[];
 	contact: SiteContact;
 };
