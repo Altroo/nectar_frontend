@@ -4833,7 +4833,25 @@ html, body{
 .contact-photo-top .contact-photo-title{min-width:0}
 .contact-photo-top .contact-photo-title p{max-width:100%!important}
 .contact-photo-title h2{overflow-wrap:anywhere}
-.testimonials-section .nectar-section-head,.testimonials-section .testimonials-grid{padding-inline:clamp(22px,4vw,48px)!important;box-sizing:border-box!important}
+/* Keep the gutter fixed as reviews move, including in the Arabic layout. */
+.testimonials-section .nectar-section-inner{
+  margin-inline:clamp(22px,4vw,48px)!important;
+  overflow:clip;
+}
+@media(max-width:1024px),(prefers-reduced-motion:reduce){
+  .testimonials-section .testimonials-grid{
+    width:100%!important;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    animation:none!important;
+    will-change:auto!important;
+  }
+  .testimonials-section .testimonial-card{
+    flex-basis:min(360px,100%)!important;
+    scroll-snap-align:start;
+  }
+  .testimonials-section .testimonial-card[aria-hidden="true"]{display:none!important}
+}
 .guide-card.guide-card--medina::after{background:linear-gradient(#22150755,#221507ef)!important}
 @media(min-width:1101px) and (max-width:1280px){
  .contact-photo-wrap .contact-photo-top,.contact-photo-wrap .contact-photo-body{grid-template-columns:minmax(0,1fr)!important;gap:36px!important}

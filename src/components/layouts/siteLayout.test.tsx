@@ -60,6 +60,18 @@ describe('site layout', () => {
 		expect(toggle).toHaveAttribute('aria-expanded', 'false');
 	});
 
+	it('keeps the Arabic agency name in the navigation and footer', () => {
+		render(
+			<I18nProvider initialLanguage="ar">
+				<MainHeader />
+				<LinkedFooter contact={fallbackContent.contact} />
+			</I18nProvider>,
+		);
+		expect(screen.getByAltText('شعار نكتار للعقار')).toBeInTheDocument();
+		expect(screen.getByText('نكتار')).toBeInTheDocument();
+		expect(screen.getByText('للعقار')).toBeInTheDocument();
+	});
+
 	it('renders localized contact and social links in the footer', () => {
 		render(
 			<I18nProvider initialLanguage="fr">

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { CommercialRentalPage } from '@/components/pages/listings/commercialRentalPage';
 import { fallbackContent } from '@/data/fallbackContent';
 
@@ -20,6 +20,24 @@ describe('CommercialRentalPage', () => {
 	beforeEach(() => {
 		window.localStorage.clear();
 		Object.defineProperty(HTMLElement.prototype, 'scrollBy', { configurable: true, value: jest.fn() });
+	});
+
+	it('restores favorites before enabling hearts and persists changes before leaving', async () => {
+		const key = 'nectar-location-local-favorites';
+		const property = commercialProperties[0];
+		window.localStorage.setItem(key, JSON.stringify([property.id]));
+		const { container } = render(<CommercialRentalPage properties={[property]} contact={fallbackContent.contact} />);
+		const heart = container.querySelector('.cr-favorite')!;
+		expect(heart).toBeDisabled();
+		await waitFor(() => expect(heart).toBeEnabled());
+		expect(heart).toHaveAttribute('aria-pressed', 'true');
+		fireEvent.click(heart);
+		expect(window.localStorage.getItem(key)).toBe('[]');
+		fireEvent.click(heart);
+		expect(window.localStorage.getItem(key)).toBe(JSON.stringify([property.id]));
+		window.localStorage.removeItem(key);
+		fireEvent(window, new StorageEvent('storage', { key }));
+		expect(heart).toHaveAttribute('aria-pressed', 'false');
 	});
 
 	it('filters commercial units by search text', () => {

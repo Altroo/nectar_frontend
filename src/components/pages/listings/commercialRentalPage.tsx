@@ -9,7 +9,7 @@ import { useTranslation } from '@/contexts/languageContext';
 import { localizeProperty } from '@/translations';
 import { commercialActivityImages, commercialRentalCopies } from '@/data/rawData';
 import type { CommercialRentalPageProps, Property, PropertyPhoto } from '@/types/siteTypes';
-import { readFavoriteIds, writeFavoriteIds } from '@/utils/favorites';
+import { useFavorites } from '@/utils/favorites';
 
 const favoriteStorageKey = 'nectar-location-local-favorites';
 
@@ -30,30 +30,13 @@ export const CommercialRentalPage = ({ properties,contact,initialFilters }: Comm
 	const measurementLabel=(value:string)=>surfaceLabel(Number(value.match(/\d+(?:[.,]\d+)?/)?.[0].replace(',','.')));
 
 	const carouselRef = useRef<HTMLDivElement>(null);
-	const favoritesLoadedRef = useRef(false);
 	const [query, setQuery] = useState(districtLabel(initialFilters?.district??'',language));
 	const [type, setType] = useState('');
 	const [residence, setResidence] = useState('');
 	const [minimumSurface, setMinimumSurface] = useState('');
-	const [favoriteIds, setFavoriteIds] = useState<Set<number>>(new Set());
 	const [gallery, setGallery] = useState<{ title: string; photos: PropertyPhoto[]; index: number } | null>(null);
 
-	useEffect(() => {
-		const timer = window.setTimeout(() => {
-			setFavoriteIds(readFavoriteIds(favoriteStorageKey));
-			favoritesLoadedRef.current = true;
-		}, 0);
-
-		return () => window.clearTimeout(timer);
-	}, []);
-
-	useEffect(() => {
-		if (!favoritesLoadedRef.current) {
-			return;
-		}
-
-		writeFavoriteIds(favoriteStorageKey, favoriteIds);
-	}, [favoriteIds]);
+	const { favoriteIds, toggleFavorite } = useFavorites(favoriteStorageKey);
 
 	useEffect(() => {
 		if (!gallery) {
@@ -79,7 +62,7 @@ export const CommercialRentalPage = ({ properties,contact,initialFilters }: Comm
 	const visibleRows = rows.filter((property) => {
 		const searchText = [property.title, property.residence, property.district, districtLabel(property.district,language), property.address, property.unit_number].join(' ').toLowerCase();
 		return (
-			(!availableOnly || available(property)) && (!favoritesOnly || favoriteIds.has(property.id)) && (!query || searchText.includes(query.trim().toLowerCase())) &&
+			(!availableOnly || available(property)) && (!favoritesOnly || favoriteIds?.has(property.id)) && (!query || searchText.includes(query.trim().toLowerCase())) &&
 			(!type || unitType(property) === type) &&
 			(!residence || property.residence === residence) &&
 			(!minimumSurface || (property.surface_total ?? 0) >= Number(minimumSurface))
@@ -96,16 +79,6 @@ export const CommercialRentalPage = ({ properties,contact,initialFilters }: Comm
 
 	const resetCarouselPosition = () => {
 		carouselRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
-	};
-
-	const toggleFavorite = (propertyId: number) => {
-		const next = new Set(favoriteIds);
-		if (next.has(propertyId)) {
-			next.delete(propertyId);
-		} else {
-			next.add(propertyId);
-		}
-		setFavoriteIds(next);
 	};
 
 	const openGallery = (property: Property) => {
@@ -233,7 +206,7 @@ export const CommercialRentalPage = ({ properties,contact,initialFilters }: Comm
 
 						<div className="result-actions">
 							<label><input type="checkbox" checked={availableOnly} onChange={e=>setAvailableOnly(e.target.checked)}/> {l('Disponibles uniquement','Available only','Solo disponibles','المتاح فقط')}</label>
-							<label><input type="checkbox" checked={favoritesOnly} onChange={e=>setFavoritesOnly(e.target.checked)}/> {l('Mes favoris','My favorites','Mis favoritos','مفضلاتي')}</label>
+							<label><input type="checkbox" disabled={!favoriteIds} checked={favoritesOnly} onChange={e=>setFavoritesOnly(e.target.checked)}/> {l('Mes favoris','My favorites','Mis favoritos','مفضلاتي')}</label>
 						</div>
 						<section className="cr-listing"  aria-labelledby="cr-listing-title">
 							<div className="cr-section-heading">
@@ -246,7 +219,7 @@ export const CommercialRentalPage = ({ properties,contact,initialFilters }: Comm
 									</button>
 									<div className="cr-carousel" ref={carouselRef}>
 										{visibleRows.map((property, index) => {
-										const isFavorite = favoriteIds.has(property.id);
+										const isFavorite = favoriteIds?.has(property.id) ?? false;
 										const name = unitName(property.title);
 										const cardImage = unitCardImage(property);
 										const whatsappHref = `https://wa.me/${contact.whatsapp_number}?text=${encodeURIComponent(`${copy.whatsappMessage} ${name} · Erasmus Tower.`)}`;
@@ -266,6 +239,7 @@ export const CommercialRentalPage = ({ properties,contact,initialFilters }: Comm
 														className={`cr-favorite${isFavorite ? ' is-favorite' : ''}`}
 														type="button"
 														aria-label={`${isFavorite ? copy.removeFavorite : copy.addFavorite} · ${name}`}
+														disabled={!favoriteIds}
 														aria-pressed={isFavorite}
 														onClick={() => toggleFavorite(property.id)}
 													>

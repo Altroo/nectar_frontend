@@ -70,8 +70,8 @@ export const MainHeader = () => {
 	return (
 		<>
 			<header className={`sunset-nav nectar-fixed-navbar${mobileOpen ? ' is-mobile-open' : ''}`}>
-				<a aria-label="Nectar immobilière" className="sunset-logo nectar-fixed-logo" href={localizedPath(language,'/#agence')} onClick={closeMobileMenu}>
-					<img alt="Logo Nectar immobilière" className="nectar-logo-image" src="/assets/nectar-logo-navbar.png" />
+				<a aria-label={language === 'ar' ? 'نكتار للعقار' : 'Nectar immobilière'} className="sunset-logo nectar-fixed-logo" href={localizedPath(language,'/#agence')} onClick={closeMobileMenu}>
+					<img alt={language === 'ar' ? 'شعار نكتار للعقار' : 'Logo Nectar immobilière'} className="nectar-logo-image" src="/assets/nectar-logo-navbar.png" />
 				</a>
 				<nav id="nectar-main-menu" aria-label={t('nav.main')} className={`sunset-menu nectar-fixed-menu${mobileOpen ? ' is-open' : ''}`}>
 					<a href={localizedPath(language,'/#agence')} onClick={closeMobileMenu}>
@@ -143,7 +143,7 @@ export const PurpleHeader = () => {
 			<header className={`site-header${mobileOpen ? ' is-mobile-open' : ''}`}>
 				<div className="container nav-wrap">
 					<a className="brand" href={localizedPath(language,'/')} onClick={closeMobileMenu}>
-						<img src="/assets/nectar-logo-navbar.png" alt="Nectar immobilière" />
+						<img src="/assets/nectar-logo-navbar.png" alt={language === 'ar' ? 'نكتار للعقار' : 'Nectar immobilière'} />
 					</a>
 					<nav id="purple-main-menu" className={`main-nav${mobileOpen ? ' is-open' : ''}`} aria-label={t('nav.main')}>
 						<a href={localizedPath(language,'/')} onClick={closeMobileMenu}>
@@ -219,8 +219,8 @@ export const LinkedFooter = ({ contact }: { contact: SiteContact }) => {
 					<div className="nectar-linked-footer__grid">
 						<div className="nectar-linked-footer__brand">
 							<a href={localizedPath(language,'/#agence')}>
-								<strong>Nectar</strong>
-								<span>Immobilière</span>
+								<strong>{language === 'ar' ? 'نكتار' : 'Nectar'}</strong>
+								<span>{language === 'ar' ? 'للعقار' : 'Immobilière'}</span>
 							</a>
 							<p>{t('footer.brandLine')}</p>
 						</div>
@@ -253,16 +253,16 @@ export const LinkedFooter = ({ contact }: { contact: SiteContact }) => {
 								{contactEmail}
 							</a>
 							<div className="nectar-linked-footer__socials">
-								<a aria-label="Instagram Nectar immobilière" href={socialLinks.nectarInstagram} rel="noopener" target="_blank">
+								<a aria-label={language === 'ar' ? 'Instagram نكتار للعقار' : 'Instagram Nectar immobilière'} href={socialLinks.nectarInstagram} rel="noopener" target="_blank">
 									<InstagramIcon />
 								</a>
-								<a aria-label="TikTok Nectar immobilière" href={socialLinks.nectarTikTok} rel="noopener" target="_blank">
+								<a aria-label={language === 'ar' ? 'TikTok نكتار للعقار' : 'TikTok Nectar immobilière'} href={socialLinks.nectarTikTok} rel="noopener" target="_blank">
 									<TikTokIcon />
 								</a>
-								<a aria-label="YouTube Nectar immobilière" href={socialLinks.nectarYoutube} rel="noopener" target="_blank">
+								<a aria-label={language === 'ar' ? 'YouTube نكتار للعقار' : 'YouTube Nectar immobilière'} href={socialLinks.nectarYoutube} rel="noopener" target="_blank">
 									<YouTubeIcon />
 								</a>
-								<a aria-label="WhatsApp Nectar immobilière" href={`https://wa.me/${contact.whatsapp_number}`} rel="noopener" target="_blank">
+								<a aria-label={language === 'ar' ? 'WhatsApp نكتار للعقار' : 'WhatsApp Nectar immobilière'} href={`https://wa.me/${contact.whatsapp_number}`} rel="noopener" target="_blank">
 									<WhatsAppIcon />
 								</a>
 							</div>
@@ -293,7 +293,7 @@ export const PurplePearlFooter = ({ contact }: { contact: SiteContact }) => {
 						<div className="nectar-linked-footer__brand">
 							<a href={localizedPath(language,'/purple-pearl')}>
 								<strong>Purple Pearl</strong>
-								<span>Tanger</span>
+								<span>{copyFor(language)('Tanger', 'Tangier', 'Tánger', 'طنجة')}</span>
 							</a>
 							<p>{t('footer.purpleLine')}</p>
 						</div>

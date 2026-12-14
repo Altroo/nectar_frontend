@@ -609,7 +609,7 @@ export const translations = {
 				messagePlaceholder: 'اكتب نوع الطلب، الحي المفضل أو تفاصيل العقار الذي ترغب في بيعه أو كرائه.',
 				submit: 'إرسال طلبي',
 				projects: ['شراء', 'بيع', 'كراء', 'إتمام ومتابعة'],
-				propertyTypes: ['شقة', 'فيلا', 'مكتب راق', 'محل راق', 'محل تجاري'],
+				propertyTypes: ['شقة', 'فيلا', 'مكتب', 'محل', 'محل تجاري'],
 				modes: ['مكالمة هاتفية', 'مكالمة فيديو', 'موعد في الوكالة', 'زيارة العقار'],
 			},
 			newsletter: {
@@ -873,7 +873,7 @@ export const translations = {
 			purpleCta: 'Request details',
 			guideKicker: 'Tourist guide',
 			guideTitle: 'Museums & historic monuments of Tangier',
-			guideCopy: 'Discover the emblematic places that tell the story and cultural identity of Tangier. From historic monuments and museums to the medina and architectural heritage, this guide offers a simple, inspiring way to explore the city.',
+			guideCopy: 'Explore Tangier’s landmarks and discover the city’s history and culture. From historic monuments and museums to the medina and architectural heritage, this guide offers a simple, inspiring way to explore the city.',
 			guideCta: 'View full guide',
 			guideItineraryTitle: 'Cultural walk in Tangier',
 			guideItineraryCopy: 'A simple route idea: medina, Kasbah, museum, Grand Socco and sunset at Cape Spartel.',
@@ -1053,7 +1053,7 @@ export const translations = {
 			openAlbum: 'Open photo album for {title}',
 			photos: 'photos',
 			photo: 'photo',
-			viewPhoto: 'View {title}',
+			viewPhoto: 'Open photo: {title}',
 			closeAlbum: 'Close album',
 			previous: 'Previous',
 			next: 'Next',
@@ -1061,7 +1061,7 @@ export const translations = {
 		guide: {
 			heroKicker: 'Tourist guide',
 			heroTitle: 'Museums & historic monuments of Tangier',
-			heroCopy: 'Discover the emblematic places that tell the story and cultural identity of Tangier. From historic monuments and museums to the medina and architectural heritage, this guide offers a simple and inspiring way to explore the city.',
+			heroCopy: 'Explore Tangier’s landmarks and discover the city’s history and culture. From historic monuments and museums to the medina and architectural heritage, this guide offers a simple and inspiring way to explore the city.',
 			monumentsNav: 'Historical monuments',
 			museumsNav: 'Museums',
 			itineraryNav: 'Route idea',
@@ -1555,10 +1555,12 @@ const localizeFloorValue = (language: LanguageCode, value: string) => {
 const localizeNumberMarker = (language: LanguageCode, value: string) => value.replace(/N°\s*/g, textMap(language, { ar: 'رقم ', en: 'No. ', es: 'N.º ' }, 'N° '));
 
 const localizePhotoText = (language: LanguageCode, value: string) => {
+	if (language === 'ar') value = value.replace(/\bMarina\b/gi, 'مارينا');
 	const l=copyFor(language);
 	value=value.replace(/Vue (sur la Méditerranée )?depuis l['’]appartement ([^ ]+)/g,(_,sea,name)=>l('Vue '+(sea??'')+'depuis l’appartement '+name,(sea?'Mediterranean view':'View')+' from '+name+' apartment','Vista '+(sea?'al Mediterráneo ':'')+'desde el apartamento '+name,'إطلالة '+(sea?'على البحر الأبيض المتوسط ':'')+'من شقة '+name));
 	const replacements: Array<[RegExp,string]> = [
 		[/Hall de la résidence/g,l('Hall de la résidence','Residence lobby','Vestíbulo de la residencia','بهو الإقامة')],
+		[/\bWC\b/g, l('WC', 'Restroom', 'Aseo', 'دورة المياه')],
 		[/Porte /g,l('Porte ','Front door ','Puerta de entrada ','باب ')],
 		[/Chambre parentale/g,l('Chambre parentale','Main bedroom','Dormitorio principal','غرفة النوم الرئيسية')],
 		[/Toilette parentale/g,l('Toilette parentale','En suite bathroom','Baño privado','حمام خاص')],

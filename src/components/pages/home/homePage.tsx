@@ -206,7 +206,7 @@ export const HomePage = ({
 					</div>
 					<div className="testimonials-grid hilton-reviews-grid">
 						{[...testimonials, ...testimonials].map((testimonial, index) => (
-							<TestimonialCard key={`${testimonial.id}-${index}`} testimonial={testimonial} />
+							<TestimonialCard key={`${testimonial.id}-${index}`} testimonial={testimonial} duplicate={index >= testimonials.length} />
 						))}
 					</div>
 				</div>
@@ -262,8 +262,9 @@ const GuideRecommendation = ({ label, title, copy }: { label: string; title: str
 	</div>
 );
 
-const TestimonialCard = ({ testimonial }: { testimonial: Testimonial }) => (
+const TestimonialCard = ({ testimonial, duplicate }: { testimonial: Testimonial; duplicate: boolean }) => (
 	<article
+		aria-hidden={duplicate || undefined}
 		className={`testimonial-card hilton-review-card${testimonial.highlight_city_center ? ' city-center-review-card' : ''}`}
 	>
 		<div className="testimonial-stars">{testimonial.rating}</div>

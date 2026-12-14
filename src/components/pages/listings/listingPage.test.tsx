@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { ListingPage } from '@/components/pages/listings/listingPage';
 import { fallbackContent } from '@/data/fallbackContent';
 
@@ -87,7 +87,7 @@ describe('ListingPage', () => {
 		]);
 	});
 
-	it('toggles favorites and opens a property album', () => {
+	it('toggles favorites and opens a property album', async () => {
 		render(
 			<ListingPage
 				transaction="sale"
@@ -103,6 +103,7 @@ describe('ListingPage', () => {
 		);
 		const favorite = screen.getByRole('button', { name: new RegExp(`listing.addFavorite.*${saleProperties[0].title.replace("N°","N° ")}`) });
 
+		await waitFor(() => expect(favorite).toBeEnabled());
 		fireEvent.click(favorite);
 		expect(favorite).toHaveAttribute('aria-pressed', 'true');
 		fireEvent.click(screen.getByRole('button', { name: 'listing.openAlbum' }));

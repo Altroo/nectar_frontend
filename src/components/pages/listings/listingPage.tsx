@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LinkedFooter, MainHeader } from '@/components/layouts/siteLayout';
 import { useTranslation } from '@/contexts/languageContext';
 import { commercialRentalCopies } from '@/data/rawData';
@@ -9,7 +9,7 @@ import { available, districtLabel, propertyPath, requestLink } from '@/utils/cat
 import { localizedPath } from '@/utils/locale';
 import { localizeProperty } from '@/translations';
 import type { GalleryImageVariant, ListingPageProps, Property, Transaction } from '@/types/siteTypes';
-import { readFavoriteIds, writeFavoriteIds } from '@/utils/favorites';
+import { useFavorites } from '@/utils/favorites';
 
 const apartmentFavoriteStorageKey = (transaction: Transaction) =>
 	`nectar-${transaction === 'sale' ? 'vente' : 'location'}-appartement-favorites`;
@@ -56,41 +56,13 @@ export const ListingPage = ({
 	const [district, setDistrict] = useState(initialFilters?.district ?? '');
 	const [availableOnly, setAvailableOnly] = useState(initialFilters?.availableOnly ?? false);
 	const [favoritesOnly, setFavoritesOnly] = useState(false);
-	const favoritesLoadedRef = useRef(false);
-	const [favoriteIds, setFavoriteIds] = useState<Set<number>>(new Set());
 	const { language, t } = useTranslation();
 	const pageKey = `listing.pages.${transaction}.${propertyType}`;
 	const l = copyFor(language);
 	const favoriteStorageKey =
 		propertyType === 'commercial' ? 'nectar-vente-local-favorites' : apartmentFavoriteStorageKey(transaction);
 
-	useEffect(() => {
-		favoritesLoadedRef.current = false;
-		const timer = window.setTimeout(() => {
-			setFavoriteIds(readFavoriteIds(favoriteStorageKey));
-			favoritesLoadedRef.current = true;
-		}, 0);
-
-		return () => window.clearTimeout(timer);
-	}, [favoriteStorageKey, propertyType]);
-
-	useEffect(() => {
-		if (!favoritesLoadedRef.current) {
-			return;
-		}
-
-		writeFavoriteIds(favoriteStorageKey, favoriteIds);
-	}, [favoriteIds, favoriteStorageKey, propertyType]);
-
-	const toggleFavorite = (propertyId: number) => {
-		const next = new Set(favoriteIds);
-		if (next.has(propertyId)) {
-			next.delete(propertyId);
-		} else {
-			next.add(propertyId);
-		}
-		setFavoriteIds(next);
-	};
+	const { favoriteIds, toggleFavorite } = useFavorites(favoriteStorageKey);
 
 	const rows = properties
 		.filter((property) => property.transaction === transaction && property.property_type === propertyType)
@@ -128,7 +100,7 @@ export const ListingPage = ({
 		const matchesBudget = !usesBudgetFilter || !maxBudget || (property.lot && property.lot.price <= Number(maxBudget));
 		return (
 			(!district || property.district === district) &&
-			(!favoritesOnly || favoriteIds.has(property.id)) &&
+			(!favoritesOnly || favoriteIds?.has(property.id)) &&
 			(!availableOnly || available(property)) &&
 			matchesQuery &&
 			matchesResidence &&
@@ -237,7 +209,7 @@ export const ListingPage = ({
 						{l('Disponibles uniquement', 'Available only', 'Solo disponibles', 'المتاح فقط')}
 					</label>
 					<label>
-						<input type="checkbox" checked={favoritesOnly} onChange={(e) => setFavoritesOnly(e.target.checked)} />{' '}
+						<input type="checkbox" disabled={!favoriteIds} checked={favoritesOnly} onChange={(e) => setFavoritesOnly(e.target.checked)} />{' '}
 						{l('Mes favoris', 'My favorites', 'Mis favoritos', 'مفضلاتي')}
 					</label>
 					<button
@@ -276,7 +248,7 @@ export const ListingPage = ({
 						<PropertyCard
 							key={property.id}
 							property={property}
-							isFavorite={favoriteIds.has(property.id)}
+							isFavorite={favoriteIds?.has(property.id)}
 							onToggleFavorite={toggleFavorite}
 						/>
 					))}
@@ -414,7 +386,8 @@ export const PropertyCard = ({
 							className={`apartment-card-favorite${isFavorite ? ' is-favorite' : ''}`}
 							type="button"
 							aria-label={`${isFavorite ? t('listing.removeFavorite') : t('listing.addFavorite')} · ${property.title}`}
-							aria-pressed={isFavorite}
+							disabled={isFavorite === undefined}
+							aria-pressed={!!isFavorite}
 							onClick={() => onToggleFavorite(property.id)}
 						>
 							<HeartIcon filled={!!isFavorite} />

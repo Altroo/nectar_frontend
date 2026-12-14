@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+
 export const readFavoriteIds = (key: string): Set<number> => {
 	try {
 		const stored = JSON.parse(window.localStorage.getItem(key) ?? '[]');
@@ -18,4 +20,35 @@ export const writeFavoriteIds = (key: string, ids: Set<number>) => {
 	} catch {
 		// Favorites remain usable until the page is closed if storage is unavailable.
 	}
+};
+
+// Keep the controls disabled until hydration restores the corresponding list.
+// Save on the click itself so immediate navigation cannot lose the last change.
+export const useFavorites = (key: string) => {
+	const [saved, setSaved] = useState<{ key: string; ids: Set<number> } | null>(null);
+
+	useEffect(() => {
+		const restore = () => setSaved({ key, ids: readFavoriteIds(key) });
+		const onStorage = (event: StorageEvent) => {
+			if (event.key === key || event.key === null) restore();
+		};
+		const timer = window.setTimeout(restore, 0);
+		window.addEventListener('storage', onStorage);
+		return () => {
+			window.clearTimeout(timer);
+			window.removeEventListener('storage', onStorage);
+		};
+	}, [key]);
+
+	const favoriteIds = saved?.key === key ? saved.ids : undefined;
+	const toggleFavorite = (id: number) => {
+		if (!favoriteIds) return;
+		const ids = new Set(favoriteIds);
+		if (ids.has(id)) ids.delete(id);
+		else ids.add(id);
+		writeFavoriteIds(key, ids);
+		setSaved({ key, ids });
+	};
+
+	return { favoriteIds, toggleFavorite };
 };
