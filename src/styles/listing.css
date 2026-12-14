@@ -76,8 +76,7 @@
 .page-hero.rent-hero{background-image:linear-gradient(90deg,#281e19e0,#281e1966),url('/assets/hilton-n05/hilton-n05-salon-large.jpg')}
 .list-section .filters,.list-section.local .filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
 .list-section .filters :is(input,select){min-width:0;width:100%}
-.card h3 a,.listing-detail>a,.project-info,.cr-property-card h3 a{color:inherit;text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px}
-.project-info{display:inline-block;margin:12px 0;font-size:14px}
+.card h3 a,.listing-detail>a,.cr-property-card h3 a{color:inherit;text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px}
 .card-img{position:relative}
 .card .meta>div{min-width:0;overflow-wrap:anywhere}
 .card .price{font-size:20px;line-height:1.4}
@@ -87,7 +86,6 @@
 .listing-detail .card-body{padding:clamp(20px,4vw,42px)}
 
 .page-hero.shop-hero,.card.local .card-img{background-position:center bottom}
-.project-info{display:block;width:fit-content}
 .card .price{font-weight:700}
 
 /* Keep the action at the bottom even in browsers without subgrid. */
@@ -144,7 +142,7 @@
   }
 }
 
-/* A cover and twelve shared body rows per group of neighboring cards.
+/* A cover and eleven shared body rows per group of neighboring cards.
    Empty optional rows collapse when no card in the group uses them. */
 @supports (grid-template-rows: subgrid) {
   .apartment-grid {
@@ -152,7 +150,7 @@
   }
   .apartment-grid .card {
     display: grid;
-    grid-row: span 13;
+    grid-row: span 12;
     grid-template-rows: subgrid;
     grid-template-columns: minmax(0, 1fr);
     margin-bottom: 22px;
@@ -162,7 +160,7 @@
     grid-row: 2 / -1;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: subgrid [tag] [title] [description] [price] [note]
-      [details] [] [] [] [album] [project] [action];
+      [details] [] [] [] [album] [action];
   }
   .apartment-grid .tag { grid-row: tag; }
   .apartment-grid h3 { grid-row: title; }
@@ -172,9 +170,6 @@
     margin-bottom: 0;
   }
   .apartment-grid .price { grid-row: price; }
-  /* Keep the sale amount next to its date when a longer unpriced description
-     spans both rows. Nightly rates share a starting line even if one wraps. */
-  .apartment-grid .sale-apartment .price { align-self: end; }
   .apartment-grid .price-note {
     grid-row: note;
     margin: 0;
@@ -195,10 +190,6 @@
   .apartment-grid .meta > div:nth-child(n+3) { margin-top: 10px; }
   .apartment-grid .property-album {
     grid-row: album;
-    margin-top: 0;
-  }
-  .apartment-grid .project-info {
-    grid-row: project;
     margin-top: 0;
   }
   .apartment-grid .cta {

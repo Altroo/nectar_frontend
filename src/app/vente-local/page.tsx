@@ -19,7 +19,7 @@ const Page = async ({ searchParams }: { searchParams: Promise<Search> }) => {
 			kicker="Vente · Local commercial"
 			description="Découvrez nos locaux commerciaux à vendre à Tanger."
 			sectionTitle="Biens disponibles"
-			sectionDescription="Trouvez le bien qui correspond à vos critères de quartier, de surface et de budget."
+			sectionDescription="Trouvez le bien qui correspond à vos critères : quartier, surface et budget."
 			initialFilters={filtersFrom(await searchParams)}
 			properties={catalog(content.properties).filter(
 				(p) => p.transaction === 'sale' && p.property_type === 'commercial',

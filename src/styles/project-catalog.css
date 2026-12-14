@@ -1,5 +1,4 @@
-.pp-catalog,
-.pp-catalog #tarifs {
+.pp-catalog {
 	scroll-margin-top: 105px;
 }
 .pp-catalog .pp-location-note {
@@ -76,18 +75,6 @@
 	font: 400 clamp(42px, 5vw, 78px)/1.1 var(--pp-font-display);
 	margin: 14px 0;
 }
-.pp-model-price {
-	border-block: 1px solid var(--pp-line);
-	padding: 14px 0;
-	margin: 22px 0;
-	font-size: clamp(22px, 2.3vw, 32px);
-	font-weight: 700;
-}
-.pp-model-price small {
-	display: block;
-	font-size: 13px;
-	font-weight: 500;
-}
 .pp-thumbs {
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -119,56 +106,8 @@
 	font-size: 14px;
 	line-height: 1.7;
 }
-.pp-catalog #tarifs {
-	padding-top: 20px;
-}
-.pp-catalog details {
-	border-radius: 16px;
-	overflow: hidden;
-	background: white;
-	margin: 24px 0;
-	border: 1px solid var(--pp-border);
-}
-.pp-catalog summary {
-	cursor: pointer;
-	padding: 20px;
-	background: var(--pp-plum);
-	color: white;
-	font-weight: 650;
-}
-.pp-prices {
-	width: 100%;
-	border-collapse: collapse;
-	font-size: 14px;
-	text-align: start;
-}
-.pp-prices :is(th, td) {
-	padding: 15px 12px;
-	text-align: start;
-	line-height: 1.55;
-}
-.pp-prices thead,
-.pp-prices tr:nth-child(even),
-.pp-parking {
-	background: var(--pp-lavender);
-}
-.pp-prices a {
-	text-underline-offset: 4px;
-	color: var(--pp-purple);
-}
-.pp-prices td:last-child {
-	font-weight: 750;
-	white-space: nowrap;
-}
-.pp-parking {
-	padding: 22px;
-	border-radius: 16px;
-	line-height: 1.6;
-}
-.pp-catalog #tarifs .pp-btn--secondary {
-	border-color: var(--pp-purple);
-	color: var(--pp-plum);
-	background: white;
+.pp-catalog .pp-actions {
+	justify-content: center;
 }
 @media (max-width: 900px) {
 	.pp-catalog .pp-spread {
@@ -177,42 +116,5 @@
 	.pp-spread figure {
 		min-height: 0;
 		aspect-ratio: 1/1;
-	}
-	.pp-prices,
-	.pp-prices tbody,
-	.pp-prices tr {
-		display: block;
-	}
-	.pp-prices thead {
-		position: absolute;
-		clip-path: inset(50%);
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-	}
-	.pp-prices tr {
-		padding: 14px;
-	}
-	.pp-prices td,
-	.pp-prices th {
-		display: flex;
-		padding: 5px;
-		gap: 15px;
-		justify-content: space-between;
-		text-align: end;
-	}
-	.pp-prices td:before {
-		content: attr(data-label);
-		text-align: start;
-		flex: 0 0 35%;
-		color: #655474;
-		font-size: 12px;
-		white-space: normal;
-	}
-	.pp-prices th {
-		font-size: 22px;
-	}
-	.pp-prices td:last-child {
-		font-size: 16px;
 	}
 }

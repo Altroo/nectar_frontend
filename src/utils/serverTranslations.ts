@@ -62,10 +62,10 @@ export const generateLocalizedMetadata = async (
 		),
 		'/evenement': translate(language, 'event.copy'),
 		'/purple-pearl': l(
-			'Résidence Purple Pearl à Aouama, Tanger. Parcourez les plans, les perspectives et les prix TTC des 30 appartements et des trois magasins.',
-			'Explore Purple Pearl in Aouama, Tangier. See floor plans, interior renderings and prices including tax for 30 apartments and three retail units.',
-			'Descubra Purple Pearl en Aouama, Tánger. Consulte los planos, las imágenes de interiores y los precios de 30 apartamentos y tres locales.',
-			'اكتشف إقامة Purple Pearl بالعوامة في طنجة. تصفح التصاميم والصور الداخلية وأثمنة 30 شقة وثلاثة محلات.',
+			'Résidence Purple Pearl à Aouama, Tanger. Découvrez les appartements, leurs surfaces, les plans et les perspectives intérieures.',
+			'Explore apartments at Purple Pearl in Aouama, Tangier. Compare living areas, floor plans and interior renderings.',
+			'Descubra los apartamentos de Purple Pearl en Aouama, Tánger. Compare superficies, planos e imágenes de los interiores.',
+			'اكتشف شقق إقامة Purple Pearl بالعوامة في طنجة، وقارن بين المساحات والتصاميم والصور الداخلية.',
 		),
 	};
 	const title = detail?.title || localizedPageTitle(language, path);

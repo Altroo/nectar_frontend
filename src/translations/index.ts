@@ -16,7 +16,7 @@ export const languages: ReadonlyArray<{ code: LanguageCode; label: string; short
 const guidePlaces = {
 	fr: {
 		'La Kasbah de Tanger': ['La Kasbah de Tanger', 'Ancien quartier fortifié en hauteur, connu pour ses ruelles, ses portes anciennes et ses vues sur la médina et le détroit.'],
-		'La Médina de Tanger': ['La Médina de Tanger', 'Le cœur ancien de la ville : souks, ruelles, maisons traditionnelles et atmosphère culturelle unique.'],
+		'La Médina de Tanger': ['La Médina de Tanger', 'Le cœur ancien de la ville : souks, ruelles, maisons traditionnelles et atmosphère culturelle unique.'],
 		'Grand Socco — Place du 9 Avril 1947': ['Grand Socco — Place du 9 Avril 1947', 'Place emblématique entre la ville moderne et la médina, souvent considérée comme l’entrée du vieux Tanger.'],
 		'Palais de la Kasbah — Dar El Makhzen': ['Palais de la Kasbah — Dar El Makhzen', 'Ancien palais du sultan, aujourd’hui lié au patrimoine culturel et architectural de Tanger.'],
 		'Cap Spartel et son phare': ['Cap Spartel et son phare', 'Site naturel et historique à l’entrée du détroit de Gibraltar, symbole du patrimoine maritime tangérois.'],
@@ -75,7 +75,7 @@ const guidePlaces = {
 const eventIdeas = {
 	fr: {
 		Anniversaire: ['Anniversaire', 'Décoration d’anniversaire', 'Une décoration chaleureuse avec ballons, gâteau, bougies, message personnalisé et coin photo.', ['Ballons premium et arche légère', 'Table surprise avec gâteau', 'Message personnalisé avec le prénom']],
-		Amoureux: ['Amoureux', 'Soirée romantique', 'Une ambiance douce pour couples : pétales, bougies LED, lumière tamisée et détails raffinés.', ['Chemin de pétales et bougies', 'Plateau gourmand ou fleurs', 'Option demande en mariage ou surprise']],
+		Amoureux: ['Amoureux', 'Soirée romantique', 'Une ambiance douce pour couples : pétales, bougies LED, lumière tamisée et détails raffinés.', ['Chemin de pétales et bougies', 'Plateau gourmand ou fleurs', 'Option demande en mariage ou surprise']],
 		'Bride to be': ['Future mariée', 'Décoration future mariée', 'Une mise en scène chic pour la future mariée, photos entre amies et préparation avant mariage.', ['Ballons blancs, dorés ou or rose', 'Lettrage personnalisé', 'Coin photo élégant']],
 		'Dîner privé': ['Dîner privé', 'Dîner privé', 'Une table intime dans l’appartement avec décoration florale, lumière chaude et service sur demande.', ['Dressage de table premium', 'Fleurs et ambiance lumineuse', 'Option chef / pâtisserie locale']],
 	},
@@ -299,8 +299,8 @@ export const translations = {
 		listing: {
 			pages: {
 				sale: {
-					apartment: ['Appartements à vendre à Tanger', 'Vente · Appartement', 'Découvrez nos appartements à vendre à Tanger, situés dans des emplacements privilégiés et sécurisés, au cœur de quartiers agréables à vivre.', 'Biens disponibles', 'Trouvez le bien qui correspond à vos critères de quartier, de surface et de budget.'],
-					commercial: ['Locaux à vendre à Tanger', 'Vente · Local commercial', 'Découvrez nos locaux commerciaux à vendre à Tanger.', 'Biens disponibles', 'Trouvez le bien qui correspond à vos critères de quartier, de surface et de budget.'],
+					apartment: ['Appartements à vendre à Tanger', 'Vente · Appartement', 'Découvrez nos appartements à vendre à Tanger, situés dans des emplacements privilégiés et sécurisés, au cœur de quartiers agréables à vivre.', 'Biens disponibles', 'Trouvez le bien qui correspond à vos critères : quartier, surface et budget.'],
+					commercial: ['Locaux à vendre à Tanger', 'Vente · Local commercial', 'Découvrez nos locaux commerciaux à vendre à Tanger.', 'Biens disponibles', 'Trouvez le bien qui correspond à vos critères : quartier, surface et budget.'],
 				},
 				rent: {
 					apartment: ['Appartements à louer à Tanger', 'Location · Appartement', 'Découvrez nos appartements à louer au centre-ville de Tanger, avec vue sur la Méditerranée. Profitez d’un séjour sécurisé, confortable et inoubliable, pensé pour vivre pleinement votre expérience à Tanger.', 'Appartements disponibles à la location', 'Utilisez les filtres pour trouver rapidement un appartement par résidence ou nombre de chambres.'],
@@ -644,8 +644,8 @@ export const translations = {
 		listing: {
 			pages: {
 				sale: {
-					apartment: ['شقق للبيع في طنجة', 'بيع · شقة', 'اكتشف شققنا للبيع في طنجة، الواقعة في مواقع مميزة وآمنة داخل أحياء مريحة ومناسبة للعيش.', 'العقارات المتوفرة', 'استعمل الفلاتر للوصول بسرعة إلى العقار الذي يناسب الموقع والمساحة والميزانية.'],
-					commercial: ['محلات للبيع في طنجة', 'بيع · محل تجاري', 'تصفح المحلات التجارية المعروضة للبيع، مع بحث حسب الحي والمساحة.', 'العقارات المتوفرة', 'استعمل الفلاتر للوصول بسرعة إلى المحل المناسب حسب النشاط والمساحة والموقع.'],
+					apartment: ['شقق للبيع في طنجة', 'بيع · شقة', 'اكتشف شققنا للبيع في طنجة، الواقعة في مواقع مميزة وآمنة داخل أحياء مريحة ومناسبة للعيش.', 'العقارات المتوفرة', 'اعثر على العقار الذي يناسبك حسب الحي والمساحة والميزانية.'],
+					commercial: ['محلات للبيع في طنجة', 'بيع · محل تجاري', 'تصفح المحلات التجارية المعروضة للبيع، مع بحث حسب الحي والمساحة.', 'العقارات المتوفرة', 'اعثر على العقار الذي يناسبك حسب الحي والمساحة والميزانية.'],
 				},
 				rent: {
 					apartment: ['شقق للكراء في طنجة', 'كراء · شقة', 'اكتشف شققنا للكراء في وسط مدينة طنجة، بإطلالة على البحر الأبيض المتوسط. استمتع بإقامة آمنة ومريحة ولا تنسى، مصممة لتعيش تجربتك في طنجة بالكامل.', 'الشقق المتوفرة للكراء', 'استعمل الفلاتر للوصول بسرعة إلى شقة حسب الإقامة أو عدد الغرف.'],
@@ -989,8 +989,8 @@ export const translations = {
 		listing: {
 			pages: {
 				sale: {
-					apartment: ['Apartments for sale in Tangier', 'Sale · Apartment', 'Discover our apartments for sale in Tangier, set in privileged, secure locations at the heart of pleasant residential districts.', 'Available properties', 'Use the filters to quickly find a property that matches the area, size and budget you need.'],
-					commercial: ['Retail units for sale in Tangier', 'Sale · Retail unit', 'Explore the retail units for sale at Purple Pearl in Tangier.', 'Available properties', 'Use the filters to quickly find a unit that fits the activity, size and location you need.'],
+					apartment: ['Apartments for sale in Tangier', 'Sale · Apartment', 'Discover our apartments for sale in Tangier, set in privileged, secure locations at the heart of pleasant residential districts.', 'Available properties', 'Find a property that matches your preferred neighborhood, floor area and budget.'],
+					commercial: ['Retail units for sale in Tangier', 'Sale · Retail unit', 'Explore the retail units for sale at Purple Pearl in Tangier.', 'Available properties', 'Find a property that matches your preferred neighborhood, floor area and budget.'],
 				},
 				rent: {
 					apartment: ['Apartments for rent in Tangier', 'Rental · Apartment', 'Discover our apartments for rent in central Tangier, with Mediterranean views. Enjoy a secure, comfortable and unforgettable stay designed to help you fully experience Tangier.', 'Rental availability', 'Use the filters to quickly find an apartment by residence or number of bedrooms.'],
@@ -1334,8 +1334,8 @@ export const translations = {
 		listing: {
 			pages: {
 				sale: {
-					apartment: ['Apartamentos en venta en Tánger', 'Venta · Apartamento', 'Descubra nuestros apartamentos en venta en Tánger, situados en ubicaciones privilegiadas y seguras, en barrios agradables para vivir.', 'Propiedades disponibles', 'Use los filtros para encontrar rápidamente una propiedad que encaje con la zona, superficie y presupuesto que necesita.'],
-					commercial: ['Locales en venta en Tánger', 'Venta · Local comercial', 'Descubra los locales en venta en Purple Pearl, Tánger.', 'Propiedades disponibles', 'Use los filtros para encontrar rápidamente un local que encaje con la actividad, superficie y ubicación que necesita.'],
+					apartment: ['Apartamentos en venta en Tánger', 'Venta · Apartamento', 'Descubra nuestros apartamentos en venta en Tánger, situados en ubicaciones privilegiadas y seguras, en barrios agradables para vivir.', 'Propiedades disponibles', 'Encuentre un inmueble que se ajuste a sus preferencias de zona, superficie y presupuesto.'],
+					commercial: ['Locales en venta en Tánger', 'Venta · Local comercial', 'Descubra los locales en venta en Purple Pearl, Tánger.', 'Propiedades disponibles', 'Encuentre un inmueble que se ajuste a sus preferencias de zona, superficie y presupuesto.'],
 				},
 				rent: {
 					apartment: ['Apartamentos en alquiler en Tánger', 'Alquiler · Apartamento', 'Descubra nuestros apartamentos en alquiler en el centro de Tánger, con vistas al Mediterráneo. Disfrute de una estancia segura, cómoda e inolvidable, pensada para vivir plenamente su experiencia en Tánger.', 'Disponibilidad de alquiler', 'Use los filtros para encontrar rápidamente un apartamento por residencia o número de habitaciones.'],
@@ -1376,7 +1376,7 @@ export const translations = {
 				unit: 'N.º apto.',
 				globalSurface: 'Superficie total',
 				rdc: 'Planta baja',
-				mezzanine: 'Entrepiso',
+				mezzanine: 'Entreplanta',
 				totalSurface: 'Superficie total',
 				soldSurface: 'Superficie habitable',
 			},
@@ -1500,10 +1500,13 @@ const interpolate = (value: string, params?: Record<string, string | number>) =>
 	return Object.entries(params).reduce((result, [key, replacement]) => result.replaceAll(`{${key}}`, String(replacement)), value);
 };
 
+const spacePunctuation = (language: LanguageCode, text: string) =>
+	language === 'fr' ? text.replace(/ (?=[!?;:])/g, '\u00a0') : text;
+
 export const translate = (language: LanguageCode, key: string, fallback = '', params?: Record<string, string | number>) => {
 	const value = nestedValue(translations[language] as TranslationValue, key) ?? nestedValue(translations[defaultLanguage] as TranslationValue, key);
 	const text=typeof value === 'string' ? interpolate(value, params) : fallback;
-	return language==='fr'?text.replace(/ (?=[!?;:])/g,'\u00a0'):text;
+	return spacePunctuation(language, text);
 };
 
 const localizedTuple = (items: Record<LanguageCode, Record<string, readonly unknown[]>>, language: LanguageCode, key: string) => items[language][key] ?? items[defaultLanguage][key];
@@ -1876,7 +1879,8 @@ export const localizeTestimonial = (language: LanguageCode, testimonial: Testimo
 	sourceUrl: testimonial.client_name === 'Audrey' && testimonial.quote.includes('I stayed for 7 days, it was worth the price')
 		? 'https://www.booking.com/hotel/ma/apartment-hilton-tangier-ndeg11.html'
 		: undefined,
-	quote: textMap(language, testimonialQuotes[testimonial.quote] ?? {}, testimonial.quote).replace('100%',language==='fr'?'100 %':'100%'),
+	quote: spacePunctuation(language, textMap(language, testimonialQuotes[testimonial.quote] ?? {}, testimonial.quote))
+		.replace('100%', language === 'fr' ? '100 %' : '100%'),
 	details: localizeTestimonialDetails(language, testimonial.details),
 });
 
@@ -1901,7 +1905,7 @@ const purplePlanTitles: Record<LanguageCode, Record<string, { button: string; ti
 		facade:{button:'Façade',title:'',description:'',image3dTitle:'Vue 3D',image3dSecondaryTitle:'Vue 3D'},
 		'plan-coupe':{button:'Plan de coupe',title:'Plan de coupe',description:''},
 		'plan-sous-sol':{button:'Plan du sous-sol',title:'Plan du sous-sol',description:''},
-		'plan-rdc-bas-magasins': { button: 'RDC bas : magasins', title: 'RDC bas : magasins', description: 'Plan RDC bas avec magasins.' },
+		'plan-rdc-bas-magasins': { button: 'RDC bas : magasins', title: 'RDC bas : magasins', description: 'Plan RDC bas avec magasins.' },
 	},
 	ar: {
 		facade: { button: 'الواجهة', title: '', description: '', image3dTitle: 'عرض ثلاثي الأبعاد', image3dSecondaryTitle: 'عرض ثلاثي الأبعاد' },
@@ -1937,17 +1941,18 @@ const purplePlanTitles: Record<LanguageCode, Record<string, { button: string; ti
 
 export const localizePurplePlan = (language: LanguageCode, plan: PurplePearlPlan): PurplePearlPlan => {
 	const localized = purplePlanTitles[language][plan.key];
+	const label = spacePunctuation(language, localized?.button ?? plan.button_label);
 	const plan3dLabel = translations[language].purple.planLabels.plan3d;
 	const secondary3dLabel = translations[language].purple.planLabels.secondary3d;
 	return {
 		...plan,
-		button_label: localized?.button ?? plan.button_label,
-		title: localized?.title ?? plan.title,
-		description: localized?.description ?? plan.description,
-		alt_text:localized?.button??plan.alt_text,
+		button_label: label,
+		title: spacePunctuation(language, localized?.title ?? plan.title),
+		description: spacePunctuation(language, localized?.description ?? plan.description),
+		alt_text: spacePunctuation(language, localized?.button ?? plan.alt_text),
 		image_3d_title: (localized?.image3dTitle ?? plan3dLabel)+(plan.image_3d_secondary?' 1':''),
-		image_3d_alt_text:(localized?.button??plan.button_label)+' · '+(localized?.image3dTitle??plan3dLabel)+' 1',
+		image_3d_alt_text:label + ' · '+(localized?.image3dTitle??plan3dLabel)+' 1',
 		image_3d_secondary_title: (localized?.image3dSecondaryTitle ?? secondary3dLabel)+' 2',
-		image_3d_secondary_alt_text:(localized?.button??plan.button_label)+' · '+(localized?.image3dSecondaryTitle??secondary3dLabel)+' 2',
+		image_3d_secondary_alt_text:label + ' · '+(localized?.image3dSecondaryTitle??secondary3dLabel)+' 2',
 	};
 };

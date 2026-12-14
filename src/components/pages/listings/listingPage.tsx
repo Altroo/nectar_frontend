@@ -81,19 +81,21 @@ export const ListingPage = ({
 	const districts = Array.from(new Set(rows.map((p) => p.district).filter(Boolean)));
 	const usesBudgetFilter = rows.some((p) => publishedAmount(p));
 
+	const searchTerm = query.trim().toLowerCase();
 	const visibleRows = rows.filter((property) => {
 		const searchable = [
 			property.title,
 			property.tag,
 			property.residence,
 			property.district,
+			districtLabel(property.district, language),
 			property.address,
 			property.description,
 			property.unit_number,
 		]
 			.join(' ')
 			.toLowerCase();
-		const matchesQuery = !query || searchable.includes(query.toLowerCase());
+		const matchesQuery = !searchTerm || searchable.includes(searchTerm);
 		const matchesResidence = !residence || property.residence.toLowerCase() === residence.toLowerCase();
 		const matchesRooms = !rooms || String(property.bedrooms) === rooms;
 		const matchesSurface = !minSurface || (property.surface_total ?? 0) >= Number(minSurface);
@@ -354,13 +356,13 @@ export const PropertyCard = ({
 	const status = property.is_rented
 		? displayTag
 		: t(property.is_sold ? 'listing.sold' : property.transaction === 'sale' ? 'listing.forSale' : 'listing.forRent');
-	const ctaLabel = lot
-		? t('listing.requestAvailability')
-		: property.transaction === 'sale'
-			? t('listing.requestPrice')
-			: property.transaction === 'rent'
-				? t('listing.requestAvailability')
-				: t('listing.request');
+	const ctaLabel = property.transaction === 'sale' && !property.price
+		? t('listing.requestPrice')
+		: t('listing.requestAvailability');
+	// Keep the full description on the linked detail page and in the search index.
+	const summary = isSaleApartment && !detail && !lot && !property.is_sold
+		? property.description.split(/(?<=\.)\s+/, 1)[0]
+		: property.description;
 
 	return (
 		<article
@@ -395,22 +397,28 @@ export const PropertyCard = ({
 			<div className="card-body">
 				<span className="tag">{displayTag}</span>
 				<h3>{detail ? property.title : <a href={link}>{property.title}</a>}</h3>
-				<p className="card-description">{property.description}</p>
+				<p className="card-description">{summary}</p>
 				{property.price ? <span className="price">{property.price}</span> : null}
 				{property.price_note && (isRentalApartment || lot) ? <p className="price-note">{property.price_note}</p> : null}
 				<div className="meta">
-					{lot ? (
+					{lot && isSaleApartment && !detail ? (
+						<>
+							<Meta label={labels.level} value={labels.floor(lot.level)} />
+							<Meta label={t('listing.meta.bedrooms')} value={String(lot.rooms)} />
+							<Meta
+								label={extra ? labels.extra(lot) : l('Extérieur', 'Outdoor area', 'Exterior', 'المساحة الخارجية')}
+								value={extra ? areaLabel(extra, language, 2) : '-'}
+							/>
+							<Meta label={labels.area} value={areaLabel(lot.area, language, 2)} />
+						</>
+					) : lot ? (
 						<>
 							<Meta label={labels.level} value={labels.floor(lot.level)} />
 							<Meta
 								label={lot.mezzanine ? t('listing.meta.rdc') : labels.area}
 								value={areaLabel(lot.area, language, 2)}
 							/>
-							{extra ? (
-								<Meta label={labels.extra(lot)} value={areaLabel(extra, language, 2)} />
-							) : !detail && isSaleApartment ? (
-								<Meta label={l('Extérieur', 'Outdoor area', 'Exterior', 'المساحة الخارجية')} value="-" />
-							) : null}
+							{extra && <Meta label={labels.extra(lot)} value={areaLabel(extra, language, 2)} />}
 							<Meta label={l('Lot', 'Unit', 'Unidad', 'الوحدة')} value={lot.code} />
 						</>
 					) : isRentalApartment ? (
@@ -507,11 +515,6 @@ export const PropertyCard = ({
 						</div>
 					</div>
 				) : null}
-				{lot && (
-					<a className="project-info" href={localizedPath(language, '/purple-pearl#tarifs')}>
-						{l('Voir la grille de prix', 'View price list', 'Ver la lista de precios', 'عرض لائحة الأثمنة')}
-					</a>
-				)}
 				{available(property) && (
 					<a className="cta" href={localizedPath(language, requestLink(property))}>
 						{ctaLabel}

@@ -4,19 +4,13 @@ it('matches the dated schedule, including the two setback floors and separate sh
 	expect(apartments[24]).toMatchObject({ code: 'A25', baths: 2 });
 	expect(apartments.filter((l) => l.terrace)).toHaveLength(6);
 	expect(apartments.filter((l) => l.model === 2).map((l) => l.code)).toEqual(['A4', 'A9', 'A14', 'A19']);
-	expect(apartments.map((l) => l.price)).toEqual([
-		1268000,
-		1068300,
-		...Array(4).fill([1175500, 962900, 804500, 1445200, 1510300]).flat(),
-		1464900,
-		1087900,
-		1199200,
-		1380300,
-		911100,
-		1011900,
-		1178400,
-		876800,
-	]);
+	for (const apartment of projectListings.filter((row) => row.property_type === 'apartment')) {
+		expect(apartment.lot).not.toHaveProperty('price');
+		expect(apartment.price).toBe('');
+		for (const lang of ['fr', 'ar', 'en', 'es'] as const) {
+			expect(localizeLot(apartment, apartment.lot!, lang)).toMatchObject({ price: '', price_note: '' });
+		}
+	}
 	expect(shops.map((l) => [l.area, l.mezzanine, l.price])).toEqual([
 		[168.99, 52.79, 3907700],
 		[125.61, 30.89, 2821100],

@@ -2,12 +2,12 @@ import type { LanguageCode } from '@/translations';
 import type { Property } from '@/types/siteTypes';
 
 // Résidence Purple Pearl, price schedule dated 12 December 2026, pp. 9 and 10.
-// Interior areas exclude balconies, terraces and mezzanines. Prices include tax.
+// Only the shops publish tax-inclusive prices. Apartments are quoted on request.
 export type Lot = {
 	code: string;
 	level: number;
 	area: number;
-	price: number;
+	price?: number;
 	rooms: number;
 	baths: number;
 	suite?: boolean;
@@ -22,26 +22,26 @@ export type Lot = {
 const standardFloor = (level: number): Lot[] => {
 	const code = (n: number) => 'A' + ((level - 1) * 5 + n + 2);
 	return [
-		{ code: code(1), level, rooms: 2, baths: 1, lounge: true, area: 82.85, balcony: 2.23, price: 1175500 },
-		{ code: code(2), level, rooms: 2, baths: 1, laundry: true, area: 68.78, price: 962900, model: 2 },
-		{ code: code(3), level, rooms: 2, baths: 1, area: 56.35, balcony: 2.23, price: 804500 },
-		{ code: code(4), level, rooms: 3, baths: 2, suite: true, area: 103.23, price: 1445200, model: 4 },
-		{ code: code(5), level, rooms: 3, baths: 2, suite: true, lounge: true, area: 107.88, price: 1510300, model: 5 },
+		{ code: code(1), level, rooms: 2, baths: 1, lounge: true, area: 82.85, balcony: 2.23 },
+		{ code: code(2), level, rooms: 2, baths: 1, laundry: true, area: 68.78, model: 2 },
+		{ code: code(3), level, rooms: 2, baths: 1, area: 56.35, balcony: 2.23 },
+		{ code: code(4), level, rooms: 3, baths: 2, suite: true, area: 103.23, model: 4 },
+		{ code: code(5), level, rooms: 3, baths: 2, suite: true, lounge: true, area: 107.88, model: 5 },
 	];
 };
 
 export const apartments: Lot[] = [
-	{ code: 'A1', level: 0, rooms: 3, baths: 1, lounge: true, area: 90.57, price: 1268000 },
-	{ code: 'A2', level: 0, rooms: 3, baths: 1, area: 76.31, price: 1068300 },
+	{ code: 'A1', level: 0, rooms: 3, baths: 1, lounge: true, area: 90.57 },
+	{ code: 'A2', level: 0, rooms: 3, baths: 1, area: 76.31 },
 	...[1, 2, 3, 4].flatMap(standardFloor),
-	{ code: 'A23', level: 5, rooms: 2, baths: 2, area: 84.11, terrace: 41.05, price: 1464900 },
-	{ code: 'A24', level: 5, rooms: 2, baths: 1, lounge: true, area: 62.58, terrace: 30.25, price: 1087900 },
-	{ code: 'A25', level: 5, rooms: 2, baths: 2, suite: true, area: 72.59, terrace: 26.14, price: 1199200 },
-	{ code: 'A26', level: 5, rooms: 2, baths: 2, suite: true, lounge: true, area: 87.5, terrace: 22.19, price: 1380300 },
-	{ code: 'A27', level: 6, rooms: 1, baths: 1, area: 53.88, terrace: 22.39, price: 911100 },
-	{ code: 'A28', level: 6, rooms: 1, baths: 1, area: 57.67, terrace: 29.22, price: 1011900 },
-	{ code: 'A29', level: 6, rooms: 2, baths: 2, area: 84.17, price: 1178400 },
-	{ code: 'A30', level: 6, rooms: 2, baths: 1, lounge: true, area: 62.63, price: 876800 },
+	{ code: 'A23', level: 5, rooms: 2, baths: 2, area: 84.11, terrace: 41.05 },
+	{ code: 'A24', level: 5, rooms: 2, baths: 1, lounge: true, area: 62.58, terrace: 30.25 },
+	{ code: 'A25', level: 5, rooms: 2, baths: 2, suite: true, area: 72.59, terrace: 26.14 },
+	{ code: 'A26', level: 5, rooms: 2, baths: 2, suite: true, lounge: true, area: 87.5, terrace: 22.19 },
+	{ code: 'A27', level: 6, rooms: 1, baths: 1, area: 53.88, terrace: 22.39 },
+	{ code: 'A28', level: 6, rooms: 1, baths: 1, area: 57.67, terrace: 29.22 },
+	{ code: 'A29', level: 6, rooms: 2, baths: 2, area: 84.17 },
+	{ code: 'A30', level: 6, rooms: 2, baths: 1, lounge: true, area: 62.63 },
 ];
 export const shops: Lot[] = [
 	{ code: 'M1', level: 0, rooms: 0, baths: 0, area: 168.99, mezzanine: 52.79, price: 3907700 },
@@ -85,7 +85,6 @@ export const lotCopy = (language: LanguageCode) => {
 					: lot.mezzanine
 						? l('Mezzanine', 'Mezzanine', 'Entreplanta', 'الميزانين')
 						: '',
-		price: l('Prix TTC', 'Price incl. tax', 'Precio con impuestos', 'الثمن شامل الضرائب'),
 		date: l(
 			'Prix TTC au 12 décembre 2026',
 			'Prices incl. tax as of December 12, 2026',
@@ -167,7 +166,7 @@ export const projectListings: Property[] = lots.map((lot, index) => ({
 	surface_sold: '',
 	mezzanine: '',
 	project_label: '',
-	price: String(lot.price),
+	price: lot.price?.toString() ?? '',
 	price_note: '',
 	cta_label: '',
 }));
@@ -188,8 +187,8 @@ export const localizeLot = (property: Property, lot: Lot, language: LanguageCode
 		...property,
 		description: composition(lot, language),
 		floor: labels.floor(lot.level),
-		price: money(lot.price, language),
-		price_note: labels.date,
+		price: lot.price === undefined ? '' : money(lot.price, language),
+		price_note: lot.price === undefined ? '' : labels.date,
 		address: l(
 			'Aouama, Bni Makada, Tanger',
 			'Aouama, Bni Makada, Tangier',

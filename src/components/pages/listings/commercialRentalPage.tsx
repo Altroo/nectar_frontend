@@ -194,7 +194,7 @@ export const CommercialRentalPage = ({ properties,contact,initialFilters }: Comm
 									<option value="">{copy.allSurfaces}</option>
 									{[200, 250, 300, 400].map((surface) => (
 										<option key={surface} value={surface}>
-											{surface} m²
+											{surfaceLabel(surface)}
 										</option>
 									))}
 								</select>
@@ -214,7 +214,7 @@ export const CommercialRentalPage = ({ properties,contact,initialFilters }: Comm
 							</div>
 							{visibleRows.length ? (
 								<div className="cr-carousel-shell">
-									<button className="cr-carousel-arrow cr-carousel-arrow--left" type="button" aria-label={copy.previousUnits} onClick={() => scrollCarousel(-1)}>
+									<button className="cr-carousel-arrow cr-carousel-arrow--left" type="button" aria-label={language === 'ar' ? copy.nextUnits : copy.previousUnits} onClick={() => scrollCarousel(-1)}>
 										<ChevronIcon direction="left" />
 									</button>
 									<div className="cr-carousel" ref={carouselRef}>
@@ -282,7 +282,7 @@ export const CommercialRentalPage = ({ properties,contact,initialFilters }: Comm
 										);
 										})}
 									</div>
-									<button className="cr-carousel-arrow cr-carousel-arrow--right" type="button" aria-label={copy.nextUnits} onClick={() => scrollCarousel(1)}>
+									<button className="cr-carousel-arrow cr-carousel-arrow--right" type="button" aria-label={language === 'ar' ? copy.previousUnits : copy.nextUnits} onClick={() => scrollCarousel(1)}>
 										<ChevronIcon direction="right" />
 									</button>
 								</div>

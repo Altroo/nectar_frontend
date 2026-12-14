@@ -56,7 +56,7 @@ export default async function PropertyDetail({ params }: Props) {
 				? { '@type': 'QuantitativeValue', value: property.surface_total, unitCode: 'MTK' }
 				: undefined,
 		},
-		offers: property.lot ? { '@type': 'Offer', price: property.lot.price, priceCurrency: 'MAD' } : undefined,
+		offers: property.lot?.price !== undefined ? { '@type': 'Offer', price: property.lot.price, priceCurrency: 'MAD' } : undefined,
 	};
 	return (
 		<>

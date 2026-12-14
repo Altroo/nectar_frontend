@@ -2,6 +2,8 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { CommercialRentalPage } from '@/components/pages/listings/commercialRentalPage';
 import { fallbackContent } from '@/data/fallbackContent';
 
+let mockLanguage = 'fr';
+
 jest.mock('@/components/layouts/siteLayout', () => ({
 	MainHeader: () => <header>Header</header>,
 	LinkedFooter: () => <footer>Footer</footer>,
@@ -9,7 +11,7 @@ jest.mock('@/components/layouts/siteLayout', () => ({
 
 jest.mock('@/contexts/languageContext', () => ({
 	useTranslation: () => ({
-		language: 'fr',
+		language: mockLanguage,
 		t: (key: string, fallback = '') => fallback || key,
 	}),
 }));
@@ -19,6 +21,7 @@ describe('CommercialRentalPage', () => {
 
 	beforeEach(() => {
 		window.localStorage.clear();
+		mockLanguage = 'fr';
 		Object.defineProperty(HTMLElement.prototype, 'scrollBy', { configurable: true, value: jest.fn() });
 	});
 
@@ -40,11 +43,19 @@ describe('CommercialRentalPage', () => {
 		expect(heart).toHaveAttribute('aria-pressed', 'false');
 	});
 
+	it('localizes the surface filter and carousel direction in Arabic', () => {
+		mockLanguage = 'ar';
+		const { container } = render(<CommercialRentalPage properties={commercialProperties} contact={fallbackContent.contact} />);
+		expect(screen.getByRole('option', { name: /200\s*م²/ })).toBeInTheDocument();
+		expect(container.querySelector('.cr-carousel-arrow--left')).toHaveAccessibleName('عرض المحلات التالية');
+		expect(container.querySelector('.cr-carousel-arrow--right')).toHaveAccessibleName('عرض المحلات السابقة');
+	});
+
 	it('filters commercial units by search text', () => {
 		render(<CommercialRentalPage properties={commercialProperties} contact={fallbackContent.contact} />);
 
 		expect(screen.getByText('Locaux disponibles')).toBeInTheDocument();
-		fireEvent.change(screen.getByPlaceholderText('Ex : Local A1, Local B3...'), {
+		fireEvent.change(screen.getByPlaceholderText(/Ex\s: Local A1, Local B3/), {
 			target: { value: 'missing unit' },
 		});
 		expect(screen.getByText('Aucun local ne correspond aux filtres sélectionnés.')).toBeInTheDocument();

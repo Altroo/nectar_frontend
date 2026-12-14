@@ -37,12 +37,7 @@ export const PurplePearlPage = ({ plans, contact }: { plans: PurplePearlPlan[]; 
 							<p className="pp-hero-text">{t('purple.heroCopy')}</p>
 							<div className="pp-actions">
 								<a className="pp-btn pp-btn--primary" href="#appartements">
-									{copyFor(language)(
-										'Appartements et prix',
-										'Apartments and prices',
-										'Apartamentos y precios',
-										'الشقق والأثمنة',
-									)}{' '}
+									{copyFor(language)('Les appartements', 'Apartments', 'Apartamentos', 'الشقق')}{' '}
 									<span aria-hidden="true">{arrow}</span>
 								</a>
 								<a className="pp-btn pp-btn--secondary" href="#voir-projet">

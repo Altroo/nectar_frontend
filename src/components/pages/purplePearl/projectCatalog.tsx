@@ -2,18 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslation } from '@/contexts/languageContext';
-import {
-	apartments,
-	shops,
-	areaLabel,
-	money,
-	modelImage,
-	lotCopy,
-	copyFor,
-	composition,
-	type Lot,
-} from '@/data/purplePearl';
-import { localizedPath } from '@/utils/locale';
+import { apartments, areaLabel, modelImage, lotCopy, copyFor, composition } from '@/data/purplePearl';
 
 export const ProjectCatalog = () => {
 	const { language } = useTranslation();
@@ -26,8 +15,6 @@ export const ProjectCatalog = () => {
 	const type = l('Type', 'Type', 'Tipo', 'النموذج');
 	const lotLabel = l('Lot', 'Unit', 'Unidad', 'الوحدة');
 	const forSale = l('Appartements', 'Apartments', 'Apartamentos', 'الشقق');
-	const stores = l('Magasins', 'Retail units', 'Locales', 'المحلات');
-	const tariff = l('Grille de prix', 'Price list', 'Lista de precios', 'لائحة الأثمنة');
 	const view = l('Découvrir les appartements', 'Explore the apartments', 'Descubra los apartamentos', 'اكتشف الشقق');
 	const roomName = (i: number) =>
 		i === 4 && model !== 2
@@ -40,57 +27,6 @@ export const ProjectCatalog = () => {
 						'غرفة المعيشة والطعام',
 					)
 				: labels.images[i];
-	const table = (rows: Lot[]) => {
-		const shop = !!rows[0].mezzanine;
-		const columns = [
-			lotLabel,
-			labels.level,
-			l('Composition', 'Layout', 'Distribución', 'المكونات'),
-			shop ? l('Magasin', 'Retail unit', 'Local', 'المحل') : labels.area,
-			shop ? labels.extra(rows[0]) : l('Extérieur', 'Outdoor area', 'Exterior', 'المساحة الخارجية'),
-			labels.price,
-		];
-		return (
-			<table className="pp-prices" aria-label={shop ? stores : forSale}>
-				<thead>
-					<tr>
-						{columns.map((c) => (
-							<th key={c} scope="col">
-								{c}
-							</th>
-						))}
-					</tr>
-				</thead>
-				<tbody>
-					{rows.map((row) => {
-						const extra = row.balcony ?? row.terrace ?? row.mezzanine;
-						return (
-							<tr key={row.code}>
-								<th scope="row">
-									<a href={localizedPath(language, '/bien/purple-pearl-' + row.code.toLowerCase())}>{row.code}</a>
-								</th>
-								<td data-label={columns[1]}>{labels.floor(row.level)}</td>
-								<td data-label={columns[2]}>{composition(row, language)}</td>
-								<td data-label={columns[3]}>{areaLabel(row.area, language, 2)}</td>
-								<td data-label={columns[4]}>
-									{extra ? (
-										<>
-											{!shop && labels.extra(row)} {areaLabel(extra, language, 2)}
-										</>
-									) : (
-										'-'
-									)}
-								</td>
-								<td data-label={columns[5]}>
-									<bdi dir="ltr">{money(row.price, language)}</bdi>
-								</td>
-							</tr>
-						);
-					})}
-				</tbody>
-			</table>
-		);
-	};
 	return (
 		<section className="pp-section pp-section--compact pp-catalog" id="appartements">
 			<div className="pp-container">
@@ -144,10 +80,6 @@ export const ProjectCatalog = () => {
 						<p>
 							{lotLabel} <bdi dir="ltr">{group.map((a) => a.code).join(' · ')}</bdi>
 						</p>
-						<div className="pp-model-price">
-							<bdi dir="ltr">{money(unit.price, language)}</bdi>
-							<small>{labels.date}</small>
-						</div>
 						<div className="pp-thumbs">
 							{labels.images.map((_, i) => (
 								<button
@@ -166,6 +98,14 @@ export const ProjectCatalog = () => {
 						</button>
 					</div>
 				</div>
+				<p className="pp-location-note">
+					{l(
+						'11 places de parking en sous-sol, vendues séparément.',
+						'11 underground parking spaces, sold separately.',
+						'11 plazas de aparcamiento en el sótano, vendidas por separado.',
+						'11 موقفا للسيارات بالطابق السفلي تباع بشكل منفصل.',
+					)}
+				</p>
 				<p className="pp-legal">
 					{l(
 						'Perspectives et plans indicatifs, non contractuels. Le mobilier, la décoration, les luminaires, les rideaux, les appareils électroménagers et les aménagements sur mesure ne sont pas compris dans le prix. Seule la notice descriptive annexée au contrat précise les prestations livrées.',
@@ -174,51 +114,18 @@ export const ProjectCatalog = () => {
 						'الصور والتصاميم توضيحية وغير تعاقدية. لا يشمل الثمن الأثاث والديكور والإنارة والستائر والأجهزة المنزلية والتجهيزات حسب الطلب. يحدد البيان الوصفي الملحق بالعقد ما يتم تسليمه.',
 					)}
 				</p>
-				<div id="tarifs">
-					<h2 className="pp-title-line">{tariff}</h2>
-					<p>
-						{labels.date} ·{' '}
-						{l(
-							'Disponibilités à confirmer',
-							'Please confirm availability',
-							'Disponibilidad por confirmar',
-							'يرجى تأكيد التوفر',
-						)}
-					</p>
-					<details open>
-						<summary>{forSale} · 30</summary>
-						{table(apartments)}
-					</details>
-					<details open>
-						<summary>{stores} · 3</summary>
-						{table(shops)}
-					</details>
-					<p className="pp-parking">
-						{l(
-							'11 places de parking en sous-sol, vendues séparément',
-							'11 basement parking spaces, sold separately',
-							'11 plazas de aparcamiento en el sótano, vendidas por separado',
-							'11 موقفا للسيارات بالطابق السفلي تباع بشكل منفصل',
-						)}{' '}
-						· <bdi dir="ltr">{money(150000, language)}</bdi>{' '}
-						{l('TTC par place', 'per space incl. tax', 'por plaza con impuestos', 'للموقف شامل الضرائب')}
-					</p>
-					<p className="pp-legal">
-						{l(
-							'Balcons, terrasses et mezzanines sont comptés à part. Les surfaces définitives seront celles de l’état descriptif de division et des titres fonciers. Plans détaillés et notice descriptive sur demande.',
-							'Balconies, terraces and mezzanines are listed separately. The division documents and title deeds determine final areas. Detailed plans and specifications are available on request.',
-							'Los balcones, terrazas y entreplantas se indican por separado. Las superficies definitivas serán las que consten en la división horizontal y los títulos de propiedad. Planos y memoria disponibles previa solicitud.',
-							'تحتسب الشرفات والتراسات والميزانين بشكل منفصل. تعتمد المساحات النهائية الواردة في البيان الوصفي للتقسيم والرسوم العقارية. التصاميم المفصلة والبيان الوصفي متاحان عند الطلب.',
-						)}
-					</p>
-					<div className="pp-actions">
-						<a className="pp-btn pp-btn--primary" href="#visite">
-							{l('Demander une visite', 'Request a viewing', 'Solicitar una visita', 'طلب زيارة')}
-						</a>
-						<a className="pp-btn pp-btn--secondary" href="/assets/purple-pearl/presentation-2026-12.pdf" download>
-							{l('Télécharger la brochure', 'Download brochure', 'Descargar el folleto', 'تحميل الكتيب')} (PDF · FR)
-						</a>
-					</div>
+				<p className="pp-legal">
+					{l(
+						'Les surfaces habitables sont établies d’après les plans du projet. Les balcons, terrasses et mezzanines sont comptés à part. Les surfaces définitives seront celles de l’état descriptif de division et des titres fonciers. Plans détaillés et notice descriptive sur demande.',
+						'Living areas are based on the project plans. Balconies, terraces and mezzanines are measured separately. The division documents and title deeds determine the final areas. Detailed plans and specifications are available on request.',
+						'Las superficies habitables se basan en los planos del proyecto. Los balcones, terrazas y entreplantas se contabilizan por separado. Las superficies definitivas serán las que consten en la división horizontal y los títulos de propiedad. Planos detallados y memoria de calidades disponibles previa solicitud.',
+						'تستند المساحات السكنية إلى تصاميم المشروع. وتُحتسب الشرفات والتراسات والميزانين بشكل منفصل. تُعتمد المساحات النهائية الواردة في البيان الوصفي للتقسيم والرسوم العقارية. التصاميم المفصلة والبيان الوصفي متاحان عند الطلب.',
+					)}
+				</p>
+				<div className="pp-actions">
+					<a className="pp-btn pp-btn--primary" href="#visite">
+						{l('Demander une visite', 'Request a viewing', 'Solicitar una visita', 'طلب زيارة')}
+					</a>
 				</div>
 			</div>
 		</section>

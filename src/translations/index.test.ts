@@ -21,6 +21,20 @@ describe('translations', () => {
 		expect(languageDirection('en')).toBe('ltr');
 	});
 
+	it('uses the same Spanish term for mezzanines on detail pages and in the project', () => {
+		expect(translate('es', 'listing.meta.mezzanine')).toBe('Entreplanta');
+	});
+
+	it('keeps French punctuation on the same line in text coming from the catalogue', () => {
+		const texts = [
+			...fallbackEventIdeas.map((item) => localizeEventIdea('fr', item).description),
+			...fallbackGuidePlaces.map((item) => localizeGuidePlace('fr', item).description),
+			...fallbackTestimonials.map((item) => localizeTestimonial('fr', item).quote),
+			...fallbackPurplePearlPlans.map((item) => localizePurplePlan('fr', item).button_label),
+		];
+		for (const text of texts) expect(text).not.toMatch(/ [?!;:]/);
+	});
+
 	it('resolves nested values, interpolation, and fallbacks', () => {
 		expect(translate('en', 'listing.openAlbum', '', { title: 'Hilton' })).toBe('Open photo album for Hilton');
 		expect(translate('es', 'missing.key', 'Fallback')).toBe('Fallback');

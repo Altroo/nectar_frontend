@@ -11,7 +11,7 @@ export const HomeProcessSection = () => {
 		vente: null,
 		location: null,
 	});
-	const { t } = useTranslation();
+	const { language, t } = useTranslation();
 	const processPanels: Record<ProcessPanelKey, { label: string; tabLabel: string; copy: string; ariaLabel: string; steps: ProcessStepItem[] }> = {
 		vente: {
 			label: t('process.vente.label'),
@@ -36,7 +36,7 @@ export const HomeProcessSection = () => {
 			})),
 		},
 	};
-	const scrollProcessSteps = (key: ProcessPanelKey, direction: 'previous' | 'next') => {
+	const scrollProcessSteps = (key: ProcessPanelKey, direction: 'left' | 'right') => {
 		const steps = processStepRefs.current[key];
 		const firstStep = steps?.querySelector<HTMLElement>('.process-step');
 
@@ -47,7 +47,7 @@ export const HomeProcessSection = () => {
 		const distance = (firstStep?.getBoundingClientRect().width ?? steps.clientWidth * 0.84) + 16;
 		steps.scrollBy({
 			behavior: 'smooth',
-			left: (direction === 'next' ? 1 : -1) * distance,
+			left: (direction === 'right' ? 1 : -1) * distance,
 		});
 	};
 
@@ -96,12 +96,12 @@ export const HomeProcessSection = () => {
 								<p>{panel.copy}</p>
 							</div>
 							<div aria-label={panel.ariaLabel} className="process-mobile-controls">
-								<button aria-label={t('listing.previous')} type="button" onClick={() => scrollProcessSteps(key, 'previous')}>
+								<button aria-label={t(language === 'ar' ? 'listing.next' : 'listing.previous')} type="button" onClick={() => scrollProcessSteps(key, 'left')}>
 									<svg aria-hidden="true" viewBox="0 0 24 24">
 										<path d="m15 18-6-6 6-6" />
 									</svg>
 								</button>
-								<button aria-label={t('listing.next')} type="button" onClick={() => scrollProcessSteps(key, 'next')}>
+								<button aria-label={t(language === 'ar' ? 'listing.previous' : 'listing.next')} type="button" onClick={() => scrollProcessSteps(key, 'right')}>
 									<svg aria-hidden="true" viewBox="0 0 24 24">
 										<path d="m9 18 6-6-6-6" />
 									</svg>

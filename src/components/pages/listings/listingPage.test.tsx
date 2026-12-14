@@ -2,6 +2,9 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { ListingPage } from '@/components/pages/listings/listingPage';
 import { fallbackContent } from '@/data/fallbackContent';
 import { projectListings } from '@/data/purplePearl';
+import type { LanguageCode } from '@/translations';
+
+let mockLanguage: LanguageCode = 'fr';
 
 jest.mock('@/components/layouts/siteLayout', () => ({
 	MainHeader: () => <header>Header</header>,
@@ -10,7 +13,7 @@ jest.mock('@/components/layouts/siteLayout', () => ({
 
 jest.mock('@/contexts/languageContext', () => ({
 	useTranslation: () => ({
-		language: 'fr',
+		language: mockLanguage,
 		t: (key: string, fallback = '') => fallback || key,
 	}),
 }));
@@ -21,6 +24,28 @@ describe('ListingPage', () => {
 
 	beforeEach(() => {
 		window.localStorage.clear();
+		mockLanguage = 'fr';
+	});
+
+	it('finds the same apartments by the Arabic neighborhood name as the district filter', () => {
+		mockLanguage = 'ar';
+		render(
+			<ListingPage
+				transaction="sale"
+				propertyType="apartment"
+				title="Sale"
+				kicker="Sale kicker"
+				description="Sale description"
+				sectionTitle="Properties"
+				sectionDescription="Available properties"
+				properties={saleProperties}
+				contact={fallbackContent.contact}
+			/>,
+		);
+		fireEvent.change(screen.getByPlaceholderText('listing.searchApartmentPlaceholder'), {
+			target: { value: '  المارينا  ' },
+		});
+		expect(screen.getAllByRole('article')).toHaveLength(3);
 	});
 
 	it('filters apartment listings and exposes an empty state', () => {
@@ -109,11 +134,13 @@ describe('ListingPage', () => {
 			'Balcon',
 			'Extérieur',
 		]);
-		expect(cards.map((card) => card.querySelector('.meta > :nth-child(4) strong')?.textContent)).toEqual([
-			'A2',
-			'A3',
-			'A4',
-		]);
+		expect(cards.map((card) => card.querySelector('.meta > :nth-child(2) strong')?.textContent)).toEqual(['3', '2', '2']);
+		for (const card of cards) {
+			expect(card.querySelector('.meta > :nth-child(4) small')).toHaveTextContent('Surface habitable');
+			expect(card.querySelector('.cta')).toHaveTextContent('listing.requestPrice');
+			expect(card.querySelector('.price, .price-note, a[href*="#tarifs"]')).toBeNull();
+		}
+		expect(screen.queryByPlaceholderText('MAD')).not.toBeInTheDocument();
 		expect(cards.map((card) => Boolean(card.querySelector('.property-album')))).toEqual([false, false, true]);
 	});
 
