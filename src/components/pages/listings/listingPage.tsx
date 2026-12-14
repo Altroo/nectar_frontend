@@ -243,7 +243,7 @@ export const ListingPage = ({
 						<span>{visibleRows.length}</span> {t('listing.apartmentsShown')}
 					</p>
 				) : null}
-				<div className="grid" id="cards">
+				<div className={propertyType === 'apartment' ? 'grid apartment-grid' : 'grid'} id="cards">
 					{visibleRows.map((property) => (
 						<PropertyCard
 							key={property.id}
@@ -351,6 +351,9 @@ export const PropertyCard = ({
 					: isCommercial && property.transaction === 'sale'
 						? t('listing.tags.commercialForSale')
 						: property.tag;
+	const status = property.is_rented
+		? displayTag
+		: t(property.is_sold ? 'listing.sold' : property.transaction === 'sale' ? 'listing.forSale' : 'listing.forRent');
 	const ctaLabel = lot
 		? t('listing.requestAvailability')
 		: property.transaction === 'sale'
@@ -374,13 +377,7 @@ export const PropertyCard = ({
 				{!detail && onToggleFavorite ? (
 					<>
 						<span className={`apartment-card-status${property.is_sold ? ' is-sold' : ''}`}>
-							{t(
-								property.is_sold
-									? 'listing.sold'
-									: property.transaction === 'sale'
-										? 'listing.forSale'
-										: 'listing.forRent',
-							)}
+							{status}
 						</span>
 						<button
 							className={`apartment-card-favorite${isFavorite ? ' is-favorite' : ''}`}
@@ -398,9 +395,9 @@ export const PropertyCard = ({
 			<div className="card-body">
 				<span className="tag">{displayTag}</span>
 				<h3>{detail ? property.title : <a href={link}>{property.title}</a>}</h3>
-				<p>{property.description}</p>
+				<p className="card-description">{property.description}</p>
 				{property.price ? <span className="price">{property.price}</span> : null}
-				{property.price_note && (isRentalApartment || lot) ? <p>{property.price_note}</p> : null}
+				{property.price_note && (isRentalApartment || lot) ? <p className="price-note">{property.price_note}</p> : null}
 				<div className="meta">
 					{lot ? (
 						<>
@@ -409,7 +406,11 @@ export const PropertyCard = ({
 								label={lot.mezzanine ? t('listing.meta.rdc') : labels.area}
 								value={areaLabel(lot.area, language, 2)}
 							/>
-							{extra && <Meta label={labels.extra(lot)} value={areaLabel(extra, language, 2)} />}
+							{extra ? (
+								<Meta label={labels.extra(lot)} value={areaLabel(extra, language, 2)} />
+							) : !detail && isSaleApartment ? (
+								<Meta label={l('Extérieur', 'Outdoor area', 'Exterior', 'المساحة الخارجية')} value="-" />
+							) : null}
 							<Meta label={l('Lot', 'Unit', 'Unidad', 'الوحدة')} value={lot.code} />
 						</>
 					) : isRentalApartment ? (
@@ -448,7 +449,7 @@ export const PropertyCard = ({
 				</div>
 				{activePhotoCount ? (
 					<div
-						className={`property-album${property.is_sold ? ' is-sold' : ''}`}
+						className={`property-album${available(property) ? '' : ' is-unavailable'}`}
 						aria-label={`${t('listing.album')} ${property.title}`}
 					>
 						{!available(property) ? (

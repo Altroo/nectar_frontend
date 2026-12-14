@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { ListingPage } from '@/components/pages/listings/listingPage';
 import { fallbackContent } from '@/data/fallbackContent';
+import { projectListings } from '@/data/purplePearl';
 
 jest.mock('@/components/layouts/siteLayout', () => ({
 	MainHeader: () => <header>Header</header>,
@@ -87,6 +88,35 @@ describe('ListingPage', () => {
 		]);
 	});
 
+	it('keeps the same fact positions for apartments with and without a balcony or album', () => {
+		render(
+			<ListingPage
+				transaction="sale"
+				propertyType="apartment"
+				title="Sale"
+				kicker="Sale kicker"
+				description="Sale description"
+				sectionTitle="Properties"
+				sectionDescription="Available properties"
+				properties={projectListings.slice(1, 4)}
+				contact={fallbackContent.contact}
+			/>,
+		);
+
+		const cards = screen.getAllByRole('article');
+		expect(cards.map((card) => card.querySelector('.meta > :nth-child(3) small')?.textContent)).toEqual([
+			'Extérieur',
+			'Balcon',
+			'Extérieur',
+		]);
+		expect(cards.map((card) => card.querySelector('.meta > :nth-child(4) strong')?.textContent)).toEqual([
+			'A2',
+			'A3',
+			'A4',
+		]);
+		expect(cards.map((card) => Boolean(card.querySelector('.property-album')))).toEqual([false, false, true]);
+	});
+
 	it('toggles favorites and opens a property album', async () => {
 		render(
 			<ListingPage
@@ -138,6 +168,35 @@ describe('ListingPage', () => {
 		expect(screen.queryByRole('button', { name: 'listing.openAlbum' })).not.toBeInTheDocument();
 		expect(screen.queryByRole('button', { name: 'listing.viewPhoto' })).not.toBeInTheDocument();
 		expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+	});
+
+	it('keeps dated, on-request and unavailable rentals distinct within the same row', () => {
+		const [priced, onRequest, rented] = rentalProperties.filter((property) => !property.is_sold && !property.is_rented);
+		render(
+			<ListingPage
+				transaction="rent"
+				propertyType="apartment"
+				title="Rent"
+				kicker="Rent kicker"
+				description="Rent description"
+				sectionTitle="Properties"
+				sectionDescription="Available properties"
+				properties={[
+					{ ...priced, nightly_rate: { mad: 900, start: '2027-01-01', end: '2027-01-31' } },
+					{ ...onRequest, nightly_rate: null },
+					{ ...rented, is_rented: true },
+				]}
+				contact={fallbackContent.contact}
+			/>,
+		);
+
+		const datedCard = screen.getByText(/900\s*MAD par nuit/).closest('article');
+		expect(datedCard?.querySelector('.price-note')).toHaveTextContent('2027');
+		expect(screen.getByText('Tarif par nuit sur demande').closest('article')?.querySelector('.price-note')).toBeNull();
+		const rentedCard = screen.getAllByText('Loué')[0].closest('article');
+		expect(rentedCard?.querySelector('.apartment-card-status')).toHaveTextContent('Loué');
+		expect(rentedCard?.querySelector('.tag')).toHaveTextContent('Loué');
+		expect(rentedCard?.querySelector('.price, .cta, button.property-album__open')).toBeNull();
 	});
 
 	it('shows available rentals first and sold rentals last, including after filtering', () => {

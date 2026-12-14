@@ -89,3 +89,120 @@
 .page-hero.shop-hero,.card.local .card-img{background-position:center bottom}
 .project-info{display:block;width:fit-content}
 .card .price{font-weight:700}
+
+/* Keep the action at the bottom even in browsers without subgrid. */
+.apartment-grid .card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(16px, 1.75vw, 24px);
+  overflow-wrap: anywhere;
+}
+.apartment-grid .cta {
+  margin-top: auto;
+  padding-inline: 10px;
+  justify-content: center;
+  text-align: center;
+  text-wrap: balance;
+}
+.apartment-grid h3,
+.apartment-grid .price {
+  text-wrap: balance;
+}
+.apartment-grid h3 { line-height: 1.15; }
+.apartment-grid .property-album__thumbs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (min-width: 981px) {
+  .apartment-grid h3 { font-size: clamp(24px, 2.15vw, 31px); }
+}
+
+/* Leave room for four thumbnails without a tall empty strip on neighboring
+   cards that have no gallery. Keep the full-sized album on single-column pages. */
+@media (min-width: 681px) {
+  .apartment-grid .property-album {
+    grid-template-columns: minmax(84px, 1fr) minmax(0, 2fr);
+    gap: 6px;
+  }
+  .apartment-grid .property-album__open {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 4px;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: .08em;
+  }
+  .apartment-grid .property-album__open span { letter-spacing: .04em; }
+  .apartment-grid .property-album__thumbs { gap: 6px; }
+  .apartment-grid .property-album__thumb {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+}
+
+/* A cover and twelve shared body rows per group of neighboring cards.
+   Empty optional rows collapse when no card in the group uses them. */
+@supports (grid-template-rows: subgrid) {
+  .apartment-grid {
+    row-gap: 0;
+  }
+  .apartment-grid .card {
+    display: grid;
+    grid-row: span 13;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 22px;
+  }
+  .apartment-grid .card-body {
+    display: grid;
+    grid-row: 2 / -1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid [tag] [title] [description] [price] [note]
+      [details] [] [] [] [album] [project] [action];
+  }
+  .apartment-grid .tag { grid-row: tag; }
+  .apartment-grid h3 { grid-row: title; }
+  .apartment-grid .card-description { grid-row: description; }
+  .apartment-grid .card-body:not(:has(.price, .price-note)) .card-description {
+    grid-row: description / details;
+    margin-bottom: 0;
+  }
+  .apartment-grid .price { grid-row: price; }
+  /* Keep the sale amount next to its date when a longer unpriced description
+     spans both rows. Nightly rates share a starting line even if one wraps. */
+  .apartment-grid .sale-apartment .price { align-self: end; }
+  .apartment-grid .price-note {
+    grid-row: note;
+    margin: 0;
+  }
+
+  /* Each pair of facts shares a label row and a value row, including wrapped text. */
+  .apartment-grid .meta {
+    grid-row: details / album;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    margin: 16px 0;
+  }
+  .apartment-grid .meta > div {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+  .apartment-grid .meta > div:nth-child(n+3) { margin-top: 10px; }
+  .apartment-grid .property-album {
+    grid-row: album;
+    margin-top: 0;
+  }
+  .apartment-grid .project-info {
+    grid-row: project;
+    margin-top: 0;
+  }
+  .apartment-grid .cta {
+    grid-row: action;
+    margin-top: 0;
+  }
+}

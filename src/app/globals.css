@@ -219,8 +219,8 @@ html[dir='rtl'] .apartment-rental-video__copy a {
 	width: 100%;
 }
 
-.property-album.is-sold .property-album__open,
-.property-album.is-sold .property-album__thumb {
+.property-album.is-unavailable .property-album__open,
+.property-album.is-unavailable .property-album__thumb {
 	cursor: default;
 }
 
