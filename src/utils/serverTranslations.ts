@@ -83,7 +83,15 @@ export const generateLocalizedMetadata = async (
 			url,
 			siteName: 'Nectar Immobilière',
 			locale: { fr: 'fr_MA', ar: 'ar_MA', es: 'es_ES', en: 'en_US' }[language],
-			images: [{ url: image, alt: title }],
+			images: [{
+				url: image,
+				alt: title,
+				...(!detail?.image || detail.image === images['/vente-local'] ? {
+					type: 'image/jpeg',
+					width: image.endsWith('/purple-pearl-building-new.jpg') ? 925 : 1200,
+					height: image.endsWith('/purple-pearl-building-new.jpg') ? 730 : 630,
+				} : {}),
+			}],
 		},
 		twitter: { card: 'summary_large_image', title, description, images: [image] },
 	};

@@ -5,7 +5,7 @@ import {localizedPath} from '@/utils/locale';
 import {PhoneLinks} from './phoneLinks';
 import {copyFor} from '@/data/purplePearl';
 import { useTranslation } from '@/contexts/languageContext';
-import { contactEmail, socialLinks } from '@/data/rawData';
+import { agency, contactEmail, socialLinks } from '@/data/rawData';
 import { localizeContact } from '@/translations';
 import type { SiteContact } from '@/types/siteTypes';
 
@@ -247,7 +247,7 @@ export const LinkedFooter = ({ contact }: { contact: SiteContact }) => {
 						</div>
 						<div className="nectar-linked-footer__col">
 							<h4>{t('footer.contact')}</h4>
-							<p>{localizedContact.address}</p>
+							<a href={agency.profile} target="_blank" rel="noopener">{localizedContact.address}</a>
 							<PhoneLinks contact={localizedContact}/>
 							<a dir="ltr" href={`mailto:${contactEmail}`}>
 								{contactEmail}
@@ -321,7 +321,7 @@ export const PurplePearlFooter = ({ contact }: { contact: SiteContact }) => {
 						</div>
 						<div className="nectar-linked-footer__col">
 							<h4>{t('footer.contact')}</h4>
-							<p>{localizedContact.address}</p>
+							<a href={agency.profile} target="_blank" rel="noopener">{localizedContact.address}</a>
 							<PhoneLinks contact={localizedContact}/>
 							<a dir="ltr" href={`mailto:${contactEmail}`}>
 								{contactEmail}

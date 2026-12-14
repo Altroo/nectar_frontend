@@ -250,3 +250,12 @@ export const baseRoutes = [
 	{ path: '/guide-tanger', changeFrequency: 'monthly' as const, priority: 0.7 },
 	{ path: '/evenement', changeFrequency: 'monthly' as const, priority: 0.65 },
 ];
+
+// Agency profile verified against the public website and phone on 14 December 2026.
+export const agency = {
+	profile: 'https://www.google.com/maps?cid=15502985162704666238',
+	map: 'https://www.google.com/maps?q=35.7745563,-5.7983602&z=17&output=embed',
+	street: '148, avenue Mohammed V',
+	geo: { '@type': 'GeoCoordinates', latitude: 35.7745563, longitude: -5.7983602 },
+	openingHours: ['Mo-Fr 10:00-17:00', 'Sa 10:00-14:00'],
+};

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from '@/contexts/languageContext';
-import { available, type SearchRow, districtLabel, listingPath } from '@/utils/catalog';
+import { available, publishedAmount, type SearchRow, districtLabel, listingPath } from '@/utils/catalog';
 import { localizedPath } from '@/utils/locale';
 import { copyFor, projectListings } from '@/data/purplePearl';
 import type { PropertyType, Transaction } from '@/types/siteTypes';
@@ -27,7 +27,7 @@ export const PropertySearch = ({ properties }: { properties: SearchRow[] }) => {
 	);
 	const districts = Array.from(new Set(rows.map((p) => p.district).filter(Boolean)));
 	const [district, setDistrict] = useState('');
-	const priced = rows.some((p) => p.lot && (!district || p.district === district));
+	const priced = rows.some((p) => publishedAmount(p) && (!district || p.district === district));
 	const path = localizedPath(language, listingPath(transaction, type));
 
 	return (
@@ -78,13 +78,13 @@ export const PropertySearch = ({ properties }: { properties: SearchRow[] }) => {
 				</select>
 			</div>
 			<div className="sunset-field">
-				<label htmlFor="search-budget">{t('home.searchBudget')} (MAD)</label>
+				<label htmlFor="search-budget">{transaction === 'rent' && type === 'apartment' ? l('Budget par nuit', 'Nightly budget', 'Presupuesto por noche', 'ميزانية الليلة') : t('home.searchBudget')} (MAD)</label>
 				<input
 					id="search-budget"
 					dir={language === 'ar' ? 'rtl' : 'ltr'}
 					name="budget"
 					disabled={!priced}
-					key={String(priced)}
+					key={`${transaction}-${type}-${priced}`}
 					type="number"
 					min="1"
 					inputMode="numeric"

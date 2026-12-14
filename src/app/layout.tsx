@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import GoogleAnalytics from '@/components/analytics/googleAnalytics';
 import { I18nProvider } from '@/contexts/languageContext';
 import { languageDirection } from '@/translations';
+import { agency, contactEmail } from '@/data/rawData';
 import { getSiteRoot } from '@/utils/routes';
 import './globals.css';
 
@@ -36,7 +37,12 @@ const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
 							'@type': 'RealEstateAgent',
 							name: 'Nectar Immobilière',
 							url: getSiteRoot(),
-							address: { '@type': 'PostalAddress', addressLocality: 'Tanger', addressCountry: 'MA' },
+							address: { '@type': 'PostalAddress', streetAddress: agency.street, postalCode: '90000', addressLocality: 'Tanger', addressCountry: 'MA' },
+							geo: agency.geo,
+							hasMap: agency.profile,
+							openingHours: agency.openingHours,
+							telephone: '+212773863585',
+							email: contactEmail,
 							logo: getSiteRoot() + '/assets/nectar-logo-navbar.png',
 						}).replace(/</g, '\\u003c'),
 					}}

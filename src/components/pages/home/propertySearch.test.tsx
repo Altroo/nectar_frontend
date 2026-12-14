@@ -19,3 +19,13 @@ it('only suggests districts with inventory and sends the selected transaction an
 	expect(district).toHaveTextContent('Malabata');
 	expect(container.querySelector('form')).toHaveAttribute('action', '/en/location-local#locaux');
 });
+
+it('resets the amount when switching from sale to a priced nightly rental', () => {
+	const properties = fallbackContent.properties.map(p => p.transaction === 'rent'
+		? { ...p, nightly_rate: { mad: 800, start: '2027-01-01', end: '2027-01-31' } } : p);
+	render(<I18nProvider initialLanguage="en"><PropertySearch properties={properties} /></I18nProvider>);
+	fireEvent.change(screen.getByRole('spinbutton'), { target: { value: '1000000' } });
+	fireEvent.change(screen.getAllByRole('combobox')[1], { target: { value: 'rent' } });
+	expect(screen.getByRole('spinbutton')).toBeEnabled();
+	expect(screen.getByRole('spinbutton')).toHaveValue(null);
+});

@@ -42,7 +42,7 @@ describe('translations', () => {
 	});
 
 	it('localizes contact addresses and page titles', () => {
-		expect(localizeContact('en', fallbackContent.contact).address).toBe('Tangier, Morocco');
+		expect(localizeContact('en', fallbackContent.contact).address).toBe('148 Avenue Mohammed V, 90000 Tangier, Morocco');
 		expect(localizedPageTitle('en', '/vente-appartement')).toContain('Apartments');
 		expect(localizedPageTitle('fr', '/unknown')).toBe(localizedPageTitle('fr', '/'));
 	});
@@ -62,4 +62,18 @@ it('localizes photo captions and replaces expired prices across locales',()=>{
 	for(const lang of ['en','es','ar'] as const){
 		expect(localizeProperty(lang,rental).price).not.toMatch(/900|DH|2026/);
 	}
+});
+
+it('labels active nightly rates in all languages and links only a matched review', () => {
+	const apartment = fallbackContent.properties.find(p => p.transaction === 'rent' && p.property_type === 'apartment' && !p.is_sold)!;
+	const nightly_rate = { mad: 1050, start: '2027-02-01', end: '2027-02-28' };
+	for (const lang of ['fr','ar','en','es'] as const) {
+		const unit = localizeProperty(lang, { ...apartment, nightly_rate });
+		expect(unit.price).toContain('MAD');
+		expect(unit.price_note).toContain('2027');
+		expect(localizeProperty(lang, { ...apartment, nightly_rate, is_sold: true }).price).toBe('');
+		expect(localizeContact(lang, fallbackContent.contact).address).toContain('148');
+	}
+	const reviews = fallbackTestimonials.map(t => localizeTestimonial('fr',t));
+	expect(reviews.filter(t => t.sourceUrl).map(t => t.client_name)).toEqual(['Audrey']);
 });

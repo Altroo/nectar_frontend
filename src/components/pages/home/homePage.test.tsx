@@ -30,6 +30,9 @@ describe('HomePage', () => {
 		expect(screen.getByText(fallbackContent.guidePlaces[0].title)).toBeInTheDocument();
 		expect(screen.getAllByText(fallbackContent.testimonials[0].client_name).length).toBeGreaterThan(0);
 		expect(screen.getByRole('form', { name: 'contact-form' })).toBeInTheDocument();
+		expect(screen.getByTitle('Plan d’accès à l’agence')).toHaveAttribute('loading','lazy');
+		expect(screen.getByText('Voir sur Google Maps')).toHaveAttribute('href', 'https://www.google.com/maps?cid=15502985162704666238');
+		expect(screen.getByText('10:00 - 14:00')).toBeInTheDocument();
 		expect(screen.getByText('Newsletter')).toBeInTheDocument();
 	});
 });

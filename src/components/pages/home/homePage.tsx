@@ -11,7 +11,8 @@ import { HomeProcessSection } from '@/components/pages/home/homeProcess';
 import { useTranslation } from '@/contexts/languageContext';
 import { localizeContact, localizeGuidePlace, localizeTestimonial } from '@/translations';
 import type { GuidePlace, SiteContent, Testimonial } from '@/types/siteTypes';
-import { contactEmail } from '@/data/rawData';
+import { copyFor } from '@/data/purplePearl';
+import { agency, contactEmail } from '@/data/rawData';
 
 export const HomePage = ({
 	content,
@@ -25,6 +26,7 @@ export const HomePage = ({
 	propertyType?: string;
 }) => {
 	const { language, t } = useTranslation();
+	const l = copyFor(language);
 	const guidePlaces = [...content.guidePlaces].sort((a, b) => a.sort_order - b.sort_order);
 	const featuredMonument = guidePlaces.find((place) => place.section === 'monuments');
 	const featuredMuseum = guidePlaces.find((place) => place.section === 'musees');
@@ -180,7 +182,20 @@ export const HomePage = ({
 								<h4>{language === 'ar' ? 'نكتار للعقار' : 'Nectar immobilière'}</h4>
 								<div className="contact-direct-item">
 									<span>{t('home.address')}</span>
-									<strong>{contact.address}</strong>
+									<div>
+										<strong>{contact.address}</strong>
+										<a className="agency-map-link" href={agency.profile} target="_blank" rel="noopener">
+											{l('Voir sur Google Maps', 'View on Google Maps', 'Ver en Google Maps', 'عرض على خرائط Google')}
+										</a>
+									</div>
+								</div>
+								<div className="contact-direct-item">
+									<span>{l('Horaires', 'Hours', 'Horario', 'أوقات العمل')}</span>
+									<strong className="agency-hours">
+										{l('Lun. au ven.', 'Mon to Fri', 'Lun. a vie.', 'الاثنين إلى الجمعة')} <bdi dir="ltr">10:00 - 17:00</bdi><br />
+										{l('Samedi', 'Saturday', 'Sábado', 'السبت')} <bdi dir="ltr">10:00 - 14:00</bdi><br />
+										{l('Fermé le dimanche', 'Closed on Sundays', 'Domingo cerrado', 'مغلق يوم الأحد')}
+									</strong>
 								</div>
 								<div className="contact-direct-item">
 									<span>{t('home.phone')}</span>
@@ -190,6 +205,13 @@ export const HomePage = ({
 									<span>{t('home.email')}</span>
 									<a href={`mailto:${contactEmail}`}>{contactEmail}</a>
 								</div>
+								<iframe
+									className="agency-map"
+									title={l('Plan d’accès à l’agence', 'Agency location', 'Ubicación de la agencia', 'موقع الوكالة')}
+									loading="lazy"
+									referrerPolicy="no-referrer-when-downgrade"
+									src={agency.map + '&hl=' + language}
+								/>
 							</div>
 						</aside>
 					</div>
@@ -202,6 +224,11 @@ export const HomePage = ({
 						<div className="nectar-section-title">
 							<h2>{t('home.testimonialsTitle')}</h2>
 							<p>{t('home.testimonialsCopy')}</p>
+							{testimonials.filter(review => review.sourceUrl).map(review => (
+								<a key={review.id} className="review-source" href={review.sourceUrl} target="_blank" rel="noopener">
+									{l(`Avis de ${review.client_name} sur Booking.com`, `${review.client_name}’s review on Booking.com`, `Opinión de ${review.client_name} en Booking.com`, `تقييم ${review.client_name} على Booking.com`)}
+								</a>
+							))}
 						</div>
 					</div>
 					<div className="testimonials-grid hilton-reviews-grid">

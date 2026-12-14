@@ -1,4 +1,4 @@
-import {copyFor,localizeLot} from '@/data/purplePearl';
+import {copyFor,localizeLot,money} from '@/data/purplePearl';
 import type { EventIdea, GuidePlace, Property, PropertyPhoto, PurplePearlPlan, SiteContact, Testimonial } from '@/types/siteTypes';
 
 export type LanguageCode = 'fr' | 'ar' | 'en' | 'es';
@@ -1539,7 +1539,14 @@ const localizeAddressText = (language: LanguageCode, value: string) =>
 
 export const localizeContact = (language: LanguageCode, contact: SiteContact): SiteContact => ({
 	...contact,
-	address: localizeAddressText(language, contact.address),
+	address: contact.address === 'Tanger, Maroc' || !contact.address
+		? copyFor(language)(
+			'148, avenue Mohammed V, 90000 Tanger, Maroc',
+			'148 Avenue Mohammed V, 90000 Tangier, Morocco',
+			'148, avenida Mohammed V, 90000 Tánger, Marruecos',
+			'148 شارع محمد الخامس، 90000 طنجة، المغرب',
+		)
+		: localizeAddressText(language, contact.address),
 });
 
 const localizeFloorValue = (language: LanguageCode, value: string) => {
@@ -1725,9 +1732,26 @@ const localizePropertyDescription = (language: LanguageCode, property: Property,
 	return translate(language, descriptionKey, property.description, { address });
 };
 
+const rentalLabels = (language: LanguageCode, property: Property) => {
+	const l = copyFor(language);
+	if (property.is_sold || property.is_rented) return { price: '', price_note: '' };
+	// Django only returns the approved rate during its local Casablanca validity window.
+	const rate = property.nightly_rate;
+	if (!rate) return {
+		price: l('Tarif par nuit sur demande','Nightly rate on request','Tarifa por noche bajo consulta','ثمن الليلة عند الطلب'),
+		price_note: '',
+	};
+	const dates = new Intl.DateTimeFormat(language === 'ar' ? 'ar-MA' : language, {
+		day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+	});
+	return {
+		price: money(rate.mad, language) + ' ' + l('par nuit', 'per night', 'por noche', 'لليلة'),
+		price_note: dates.formatRange(new Date(rate.start), new Date(rate.end)).replace(/\s+/gu, ' '),
+	};
+};
+
 export const localizeProperty = (language: LanguageCode, property: Property): Property => {
 	if(property.lot) return localizeLot(property,property.lot,language);
-	const l=copyFor(language);
 	const rental=property.transaction==='rent'&&property.property_type==='apartment';
 	const address = localizeAddressText(language, property.address).replaceAll(', ',language==='ar'?'، ':', ');
 	const descriptionKey =
@@ -1748,8 +1772,7 @@ export const localizeProperty = (language: LanguageCode, property: Property): Pr
 		unit_number: localizeNumberMarker(language, property.unit_number),
 		project_label: localizeFloorValue(language, property.project_label),
 		surface_sold: localizeFloorValue(language, property.surface_sold).replace('m²',language==='ar'?'م²':'m²').replace(',',language==='en'?'.':','),
-		price:rental&&!property.is_sold?l('Tarif par nuit sur demande','Nightly rate on request','Tarifa por noche bajo consulta','ثمن الليلة عند الطلب'):rental?'':property.price,
-		price_note:rental?'':property.price_note,
+		...(rental ? rentalLabels(language, property) : {}),
 		cta_label: property.transaction === 'sale' ? translate(language, 'listing.requestPrice') : translate(language, 'listing.requestAvailability'),
 		photos: property.photos.map((photo) => localizePhoto(language, photo)),
 	};
@@ -1850,6 +1873,9 @@ const localizeTestimonialDetails = (language: LanguageCode, value: string) => {
 
 export const localizeTestimonial = (language: LanguageCode, testimonial: Testimonial): Testimonial => ({
 	...testimonial,
+	sourceUrl: testimonial.client_name === 'Audrey' && testimonial.quote.includes('I stayed for 7 days, it was worth the price')
+		? 'https://www.booking.com/hotel/ma/apartment-hilton-tangier-ndeg11.html'
+		: undefined,
 	quote: textMap(language, testimonialQuotes[testimonial.quote] ?? {}, testimonial.quote).replace('100%',language==='fr'?'100 %':'100%'),
 	details: localizeTestimonialDetails(language, testimonial.details),
 });

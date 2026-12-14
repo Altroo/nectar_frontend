@@ -5,7 +5,7 @@ import { LinkedFooter, MainHeader } from '@/components/layouts/siteLayout';
 import { useTranslation } from '@/contexts/languageContext';
 import { commercialRentalCopies } from '@/data/rawData';
 import { copyFor, areaLabel, lotCopy } from '@/data/purplePearl';
-import { available, districtLabel, propertyPath, requestLink } from '@/utils/catalog';
+import { available, publishedAmount, districtLabel, propertyPath, requestLink } from '@/utils/catalog';
 import { localizedPath } from '@/utils/locale';
 import { localizeProperty } from '@/translations';
 import type { GalleryImageVariant, ListingPageProps, Property, Transaction } from '@/types/siteTypes';
@@ -79,7 +79,7 @@ export const ListingPage = ({
 		new Set(rows.map((property) => property.bedrooms).filter((value): value is number => Boolean(value))),
 	).sort((a, b) => a - b);
 	const districts = Array.from(new Set(rows.map((p) => p.district).filter(Boolean)));
-	const usesBudgetFilter = rows.some((p) => p.lot);
+	const usesBudgetFilter = rows.some((p) => publishedAmount(p));
 
 	const visibleRows = rows.filter((property) => {
 		const searchable = [
@@ -97,7 +97,7 @@ export const ListingPage = ({
 		const matchesResidence = !residence || property.residence.toLowerCase() === residence.toLowerCase();
 		const matchesRooms = !rooms || String(property.bedrooms) === rooms;
 		const matchesSurface = !minSurface || (property.surface_total ?? 0) >= Number(minSurface);
-		const matchesBudget = !usesBudgetFilter || !maxBudget || (property.lot && property.lot.price <= Number(maxBudget));
+		const matchesBudget = !usesBudgetFilter || !maxBudget || (publishedAmount(property) ?? Infinity) <= Number(maxBudget);
 		return (
 			(!district || property.district === district) &&
 			(!favoritesOnly || favoriteIds?.has(property.id)) &&
@@ -191,7 +191,7 @@ export const ListingPage = ({
 					)}
 					{usesBudgetFilter && (
 						<label>
-							{t('listing.budgetMax')}
+							{transaction === 'rent' ? l('Budget max. par nuit', 'Max. per night', 'Máximo por noche', 'الحد الأقصى لليلة') : t('listing.budgetMax')}
 							<input
 								dir="ltr"
 								placeholder="MAD"

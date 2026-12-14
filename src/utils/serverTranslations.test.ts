@@ -15,7 +15,9 @@ it.each(['en', 'ar', 'es', 'fr', 'invalid'])('sets page-specific SEO for %s', as
 				: '/' + code + (baseRoutes[i].path === '/' ? '' : baseRoutes[i].path));
 		expect(page.alternates?.canonical).toBe(url);
 		expect(page.openGraph?.url).toBe(url);
-		expect(page.openGraph?.images).toBeTruthy();
+		expect(page.openGraph?.images).toEqual([
+			expect.objectContaining({ type:'image/jpeg', width:expect.any(Number), height:expect.any(Number) }),
+		]);
 		expect(page.description).toBeTruthy();
 		expect(Object.keys(page.alternates?.languages ?? {})).toHaveLength(5);
 	}

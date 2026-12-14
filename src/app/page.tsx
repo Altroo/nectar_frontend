@@ -13,12 +13,13 @@ const Page = async ({ searchParams }: { searchParams: Promise<Search> }) => {
 		testimonials,
 		guidePlaces,
 		contact,
-		properties: properties.map(({ district, transaction, property_type, is_sold, is_rented }) => ({
+		properties: properties.map(({ district, transaction, property_type, is_sold, is_rented, nightly_rate }) => ({
 			district,
 			transaction,
 			property_type,
 			is_sold,
 			is_rented,
+			nightly_rate,
 		})),
 	};
 	return (

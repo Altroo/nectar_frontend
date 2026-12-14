@@ -4,6 +4,7 @@ export type Transaction = 'sale' | 'rent';
 export type PropertyType = 'apartment' | 'commercial';
 
 export type SiteContact = {
+	updated_at?: string;
 	address: string;
 	phone_display: string;
 	whatsapp_number: string;
@@ -11,7 +12,10 @@ export type SiteContact = {
 };
 
 export type Property = {
+	updated_at?: string;
 	lot?: Lot;
+	rate_changed_on?: string | null;
+	nightly_rate?: { mad: number; start: string; end: string } | null;
 	listingSlug?: string;
 	id: number;
 	transaction: Transaction;
@@ -42,6 +46,7 @@ export type Property = {
 };
 
 export type PropertyPhoto = {
+	updated_at?: string;
 	id: number;
 	title: string;
 	alt_text: string;
@@ -50,6 +55,7 @@ export type PropertyPhoto = {
 };
 
 export type GuidePlace = {
+	updated_at?: string;
 	id: number;
 	section: 'monuments' | 'musees';
 	title: string;
@@ -59,6 +65,7 @@ export type GuidePlace = {
 };
 
 export type EventIdea = {
+	updated_at?: string;
 	id: number;
 	category: string;
 	title: string;
@@ -69,6 +76,7 @@ export type EventIdea = {
 };
 
 export type PurplePearlPlan = {
+	updated_at?: string;
 	id: number;
 	key: string;
 	button_label: string;
@@ -86,12 +94,14 @@ export type PurplePearlPlan = {
 };
 
 export type Testimonial = {
+	updated_at?: string;
 	id: number;
 	rating: string;
 	quote: string;
 	client_name: string;
 	details: string;
 	highlight_city_center: boolean;
+	sourceUrl?: string;
 	sort_order: number;
 };
 

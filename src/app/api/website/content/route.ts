@@ -6,7 +6,7 @@ import { WEBSITE_CONTENT_API } from '@/utils/routes';
 export async function GET(): Promise<Response> {
 	try {
 		const response = await getApi<SiteContent>(WEBSITE_CONTENT_API, allowAnyInstance());
-		// The upstream rental amounts are expired. Keep them out of both HTML and the public response.
+		// Only the structured, date-checked nightly_rate may be published. Ignore legacy free text.
 		const properties = response.data.properties.map((p) =>
 			p.transaction === 'rent' && p.property_type === 'apartment' ? { ...p, price: '', price_note: '' } : p,
 		);
