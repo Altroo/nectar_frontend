@@ -226,7 +226,7 @@ export const HomePage = ({
 							<p>{t('home.testimonialsCopy')}</p>
 							{testimonials.filter(review => review.sourceUrl).map(review => (
 								<a key={review.id} className="review-source" href={review.sourceUrl} target="_blank" rel="noopener">
-									{l(`Avis de ${review.client_name} sur Booking.com`, `${review.client_name}’s review on Booking.com`, `Opinión de ${review.client_name} en Booking.com`, `تقييم ${review.client_name} على Booking.com`)}
+									{l(`Avis d’${review.client_name} sur Booking.com`, `${review.client_name}’s review on Booking.com`, `Opinión de ${review.client_name} en Booking.com`, `تقييم ${review.client_name} على Booking.com`)}
 								</a>
 							))}
 						</div>
